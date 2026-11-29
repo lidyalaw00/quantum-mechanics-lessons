@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow, noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Coherent states in phase space · Quantum mechanics</title><style>
+:root{color-scheme:light;--ink:#203340;--muted:#536773;--teal:#087b70;--blue:#3b649c;--amber:#a85c23;--paper:#f7f8f6;--line:#dbe4df;--mint:#e8f4ef;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}[hidden]{display:none!important}header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}.top{max-width:840px;margin:auto;padding:12px 23px;display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow,.brand{font-size:.68rem;letter-spacing:.13em;font-weight:750;text-transform:uppercase;color:var(--teal)}.progress{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.77rem;white-space:nowrap}.track{width:76px;height:5px;background:#e1e9e4;border-radius:12px;overflow:hidden}.track span{display:block;width:0;height:100%;background:var(--teal);transition:width .2s}main{max-width:840px;margin:auto;padding:36px 23px 48px}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.035em;line-height:1.14}h1{font-size:clamp(2.5rem,6.6vw,3.75rem);margin:9px 0 16px}h2{font-size:clamp(1.75rem,4.5vw,2.45rem);margin:7px 0 15px}h3{font-size:1.05rem;line-height:1.45}p{margin:11px 0}.intro{padding-bottom:24px;border-bottom:1px solid var(--line)}.intro p{color:var(--muted);max-width:680px}.stage{padding:28px 0;border-bottom:1px solid var(--line)}.eq{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:clamp(1.04rem,2.8vw,1.28rem);line-height:1.7;background:white;border:1px solid var(--line);border-radius:9px;margin:15px 0;padding:12px 13px;text-align:center;overflow-x:auto}.eq.key{background:var(--mint);border-color:#c4dbd1}.eq .line{display:block}.eq .small{font-size:.9em}.nowrap{white-space:nowrap}.note{font-size:.85rem;color:var(--muted)}.callout{border-left:3px solid #92b9ac;padding:2px 13px;margin:16px 0}.demo{border:1px solid var(--line);background:white;border-radius:12px;padding:18px;margin:19px 0}.demo h3{margin:0 0 4px}.demo p{margin:7px 0}.controls{display:grid;gap:13px;margin:13px 0}.control label{font-size:.85rem;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:10px}.control output{font-variant-numeric:tabular-nums;color:var(--teal)}input[type=range]{width:100%;accent-color:var(--teal);margin:7px 0 0;cursor:pointer}button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bd853b;outline-offset:3px}.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:7px 13px;border-radius:8px;font-weight:650;font-size:.86rem}.btn:hover{background:#f3f7f5}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn:disabled{opacity:.4;cursor:default}.button-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.spacer{flex:1}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.derivative{border:1px solid var(--line);border-radius:8px;padding:10px 8px;background:#f8faf9;min-width:0;text-align:center;opacity:.46}.derivative.active{background:var(--mint);border-color:#a8cfc0;opacity:1}.derivative.past{opacity:1}.derivative .label{font-size:.73rem;color:var(--muted)}.derivative .math{font:1.05rem/1.5 "Cambria Math",Georgia,serif;overflow-wrap:anywhere}.derivative small{display:block;font-size:.7rem;color:var(--muted)}.detail{min-height:88px;border-radius:8px;background:#f5f8f6;padding:10px 12px}.detail .math{font:1.08rem/1.65 "Cambria Math",Georgia,serif}.plot{display:block;width:100%;height:auto;margin:6px 0}.plot text{font-family:system-ui,sans-serif;fill:#536773;font-size:12px}.legend{display:flex;gap:10px 18px;flex-wrap:wrap;justify-content:center;font-size:.76rem;color:var(--muted)}.legend i{display:inline-block;width:16px;height:3px;margin-right:5px;vertical-align:middle;border-radius:2px}.values{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 0}.value{border:1px solid var(--line);border-radius:8px;padding:9px 12px}.value small{display:block;color:var(--muted);font-size:.75rem}.value strong{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}.quiz{padding:18px;background:#fffaf1;border:1px solid #e8d6b7;border-radius:12px;margin-top:23px}.quiz .eyebrow{font-size:11px;letter-spacing:.12em;font-weight:750;color:#8b652e;margin-bottom:7px}.quiz h3{margin:6px 0 12px}.options{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;font-size:.94rem;line-height:1.5;color:var(--ink);background:#fffefa;border:1px solid #dfd4c2;border-radius:8px}.option:hover:not(:disabled){background:#f5eddf;border-color:#af9167}.letter{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:#8c7558;font-size:.76rem;font-weight:750;border:1px solid #dfd4c2;border-radius:4px}.option.correct{background:var(--mint);border-color:#7ab6a4}.option.wrong{background:#fceee4;border-color:#e0af93}.option:disabled{cursor:default}.feedback{font-size:.9rem;padding:11px 12px;border-radius:7px;margin-top:10px}.feedback.good{background:var(--mint);color:#145c4f}.feedback.bad{background:#fbe8dc;color:#8b3e1c}.complete{border:1px solid #b8d6ca;background:var(--mint);padding:22px;border-radius:12px;margin:24px 0}.complete h2{font-size:1.9rem}.complete p{margin:9px 0}footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:24px;color:var(--muted);font-size:.78rem}details{border:1px solid var(--line);background:white;border-radius:8px;padding:11px 13px;margin:12px 0}summary{cursor:pointer;font-weight:650;font-size:.9rem}details p{font-size:.91rem}.math{font-family:"Cambria Math",Georgia,serif}sup,sub{line-height:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:520px){main{padding:24px 15px 36px}.top{padding:11px 15px}.track{width:46px}.brand{max-width:160px;line-height:1.3}.stage{padding:23px 0}.demo,.quiz{padding:13px}.steps{grid-template-columns:repeat(2,1fr)}.eq{padding:10px 8px}.detail{min-height:0}.plot text{font-size:14px}footer{align-items:flex-start}.values{gap:6px}.value{padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.phase-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:center;margin-top:10px}.phase-plot,.density-plot{display:block;width:100%;height:auto;min-width:0}.phase-plot text,.density-plot text{font:10px system-ui,sans-serif;fill:#536773}.phase-plot .axis-title{font-size:14px;font-weight:650}.phase-plot .axis-label,.density-plot .axis-label{font-size:11px;font-weight:550}.phase-controls{display:grid;gap:16px;min-width:0}.control label{flex-wrap:wrap}.readout{display:grid;grid-template-columns:1fr 1fr;gap:7px}.readout>div{border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}.readout small{display:block;font-size:.73rem;color:var(--muted);line-height:1.4}.readout strong{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums;line-height:1.6}.product{background:var(--mint);border:1px solid #c4dbd1;padding:10px 13px;border-radius:8px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:#145c4f}.product span{font-size:.8rem;font-weight:600}.product strong{font:600 1.55rem/1.3 var(--serif)}.legend i.dashed{height:0;border-top:2px dashed #81958e;background:none}.legend{margin:8px 0 4px}.n-control{margin:14px 0 17px}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare-panel{min-width:0;border:1px solid var(--line);border-radius:9px;padding:12px 9px;background:#fcfdfc}.panel-label{font-weight:700;font-size:.83rem;margin:0 4px 7px}.eigen-label{color:var(--blue)}.coherent-label{color:var(--teal)}.compare-readout{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.8rem;padding:8px 6px 0;color:var(--muted)}.compare-readout strong{color:var(--ink);font-variant-numeric:tabular-nums;margin-left:3px}.compare-panel .note{margin:3px 6px}.density-plot{background:white;border-radius:5px}button[aria-pressed="true"]{background:#11564e;border-color:#11564e}.intro h1{max-width:760px}
+@media(max-width:620px){.phase-layout,.compare-grid{grid-template-columns:1fr}.phase-plot{max-width:420px;margin:auto}.phase-controls{gap:13px}.compare-panel{padding:10px}.density-plot{max-width:460px;margin:auto}.compare-readout{padding:5px 7px}.compare-panel .note{margin:4px 7px}.legend{justify-content:flex-start}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">Quantum mechanics · Tutorial</div><div class="progress"><span id="progressLabel">0 / 3 complete</span><div class="track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="progressFill"></span></div></div></div></header>
+<main>
+<section class="intro">
+<div class="eyebrow">Interactive lesson · Coherent states</div>
+<h1>Why does a coherent state keep its minimum uncertainty?</h1>
+<p>Imagine a Gaussian wave packet moving in a harmonic potential. Its center oscillates, yet its position and momentum uncertainties remain unchanged. The phase-space picture makes this surprisingly simple.</p>
+</section>
+<section class="stage" id="step1">
+<div class="eyebrow">01 · The shape of a quantum state</div>
+<h2>From the ground state to a coherent state</h2>
+<p><strong>Phase space</strong> is a representation in which one axis corresponds to position and the other to momentum. To compare the two on equal footing, we use dimensionless coordinates:</p>
+<div class="eq"><span class="nowrap">x̃ = √(mω/ℏ) x</span> &nbsp;·&nbsp; <span class="nowrap">p̃ = p / √(mℏω)</span></div>
+<p>The ground state of a harmonic oscillator has zero average position and momentum. Its phase-space Gaussian has circular contours because its uncertainties are equal along these scaled axes.</p>
+<div class="eq">σ<sub>x̃</sub> = σ<sub>p̃</sub> = 1/√2 &nbsp; ⟹ &nbsp; σ<sub>x</sub>σ<sub>p</sub> = ℏ/2</div>
+<p>The <strong>center</strong> represents the average position and momentum, while the <strong>widths</strong> along each axis represent their uncertainties. A coherent state is a ground state displaced in phase space. What happens if we shift its center?</p>
+<div class="demo">
+<h3>Try displacing the ground state</h3>
+<p class="note">Move the sliders to change the average position and momentum. The dashed circle marks the original ground state.</p>
+<div class="phase-layout">
+<svg class="phase-plot" id="displacePlot" viewBox="0 0 370 350" role="img" aria-label="Scaled phase space showing a displaced Gaussian and its ground-state reference"></svg>
+<div class="phase-controls">
+<div class="control"><label for="x0">Initial mean position ⟨x̃⟩ <output id="x0Out" for="x0"></output></label><input id="x0" type="range" min="-2.5" max="2.5" step="0.1" value="2"></div>
+<div class="control"><label for="p0">Initial mean momentum ⟨p̃⟩ <output id="p0Out" for="p0"></output></label><input id="p0" type="range" min="-2.5" max="2.5" step="0.1" value="0.5"></div>
+<div class="button-row"><button class="btn" id="groundBtn">Ground state</button><button class="btn" id="shiftBtn">Displace</button></div>
+<div class="readout"><div><small>Position width σ<sub>x̃</sub></small><strong>0.707</strong></div><div><small>Momentum width σ<sub>p̃</sub></small><strong>0.707</strong></div></div>
+<div class="product"><span>Uncertainty product</span><strong>ℏ/2</strong></div>
+</div></div>
+<div class="legend"><span><i style="background:#087b70"></i>Position width</span><span><i style="background:#3b649c"></i>Momentum width</span><span><i class="dashed"></i>Ground-state reference</span></div>
+<p class="note">The circle is a contour of the Gaussian Wigner function, not a hard boundary. The colored lines extend one standard deviation on either side of its center.</p>
+</div>
+<p>Displacing the Gaussian changes the average values, but not its shape or size. Therefore, <strong>a coherent state has the same minimum uncertainty product as the ground state.</strong></p>
+<div class="quiz" data-quiz="0"><div class="eyebrow">Concept check 01</div><h3>When you displace the ground state in phase space without changing its shape, what happens to its uncertainties?</h3><div class="options"><button class="option" data-choice="0"><span class="letter">A</span>Both uncertainties increase because the state is no longer centered at the origin.</button><button class="option" data-choice="1"><span class="letter">B</span>The average values change, but both uncertainties remain unchanged.</button><button class="option" data-choice="2"><span class="letter">C</span>The position uncertainty changes, but the momentum uncertainty does not.</button></div><div class="feedback" aria-live="polite" hidden></div></div>
+</section>
+<section class="stage" id="step2" hidden>
+<div class="eyebrow">02 · Time evolution</div><h2>The harmonic oscillator rotates phase space</h2>
+<p>Recall that a coherent state is an eigenstate of the annihilation operator:</p>
+<div class="eq">â|α⟩ = α|α⟩ &nbsp;·&nbsp; <span class="nowrap">α = (⟨x̃⟩ + i⟨p̃⟩)/√2</span></div>
+<p>The real and imaginary parts of α determine the average position and momentum, respectively. Using the harmonic oscillator Hamiltonian and the Heisenberg equation of motion, we find</p>
+<div class="eq key">α(t) = α(0)e<sup>−iωt</sup></div>
+<p>Multiplying by e<sup>−iωt</sup> rotates α clockwise in the complex plane. For a harmonic oscillator, this rotation applies to the entire phase-space Gaussian: the state remains coherent, with only α changing.</p>
+<details><summary>Why does α rotate? A short ladder-operator derivation</summary>
+<p>The Hamiltonian is Ĥ = ℏω(â<sup>†</sup>â + ½). Using [â, â<sup>†</sup>] = 1, we get [â, Ĥ] = ℏωâ.</p>
+<div class="eq"><span class="line">dâ<sub>H</sub>/dt = (1/iℏ)[â<sub>H</sub>, Ĥ] = −iωâ<sub>H</sub></span><span class="line">â<sub>H</sub>(t) = e<sup>−iωt</sup>â</span></div>
+<p>Taking the expectation value gives α(t) = α(0)e<sup>−iωt</sup>. Moreover, with U(t) = e<sup>−iĤt/ℏ</sup>, the operator identity U<sup>†</sup>âU = e<sup>−iωt</sup>â implies</p>
+<div class="eq">â U(t)|α(0)⟩ = α(0)e<sup>−iωt</sup> U(t)|α(0)⟩.</div>
+<p>The evolved state is still an eigenstate of â. Thus the entire Gaussian retains its shape, not just the motion of its center.</p></details>
+<div class="demo"><h3>Watch the circle rotate</h3><p class="note">This uses the displacement you chose above. Play the motion or drag the time slider.</p>
+<div class="phase-layout">
+<svg class="phase-plot" id="rotatePlot" viewBox="0 0 370 350" role="img" aria-label="Coherent-state Gaussian rotating clockwise around the origin with fixed widths"></svg>
+<div class="phase-controls">
+<div class="control"><label for="time1">Time ωt <output id="time1Out" for="time1"></output></label><input id="time1" type="range" min="0" max="6.283185307" step="0.001" value="0"></div>
+<div class="button-row"><button class="btn primary play" aria-pressed="false">Play motion</button><button class="btn resetTime">Reset time</button></div>
+<div class="readout"><div><small>Mean position ⟨x̃⟩</small><strong id="meanX"></strong></div><div><small>Mean momentum ⟨p̃⟩</small><strong id="meanP"></strong></div></div>
+<div class="readout"><div><small>Position width σ<sub>x̃</sub></small><strong>0.707</strong></div><div><small>Momentum width σ<sub>p̃</sub></small><strong>0.707</strong></div></div>
+<div class="product"><span>Uncertainty product</span><strong>ℏ/2</strong></div>
+</div></div>
+<div class="legend"><span><i style="background:#087b70"></i>Position width</span><span><i style="background:#3b649c"></i>Momentum width</span><span><i class="dashed"></i>Orbit of the center</span></div>
+</div>
+<p>Think about rotating a circle around the origin. Its center moves, but the widths measured along the horizontal and vertical axes remain the same. <strong>Both uncertainties remain constant, and their product stays at ℏ/2 throughout the time evolution.</strong></p>
+<div class="callout"><strong>Why does the Hamiltonian matter?</strong> Minimum uncertainty is a property of the coherent state. The harmonic oscillator Hamiltonian preserves that state’s Gaussian shape as it evolves. An arbitrary Hamiltonian need not do so.</div>
+<div class="quiz" data-quiz="1"><div class="eyebrow">Concept check 02</div><h3>Why does the uncertainty product stay at ℏ/2 as the coherent state rotates?</h3><div class="options"><button class="option" data-choice="0"><span class="letter">A</span>The phase-space rotation changes the center but not the widths of the circular Gaussian.</button><button class="option" data-choice="1"><span class="letter">B</span>The average position and momentum both stay at zero.</button><button class="option" data-choice="2"><span class="letter">C</span>The position and momentum uncertainties change, but always cancel each other.</button></div><div class="feedback" aria-live="polite" hidden></div></div>
+</section>
+<section class="stage" id="step3" hidden>
+<div class="eyebrow">03 · Compare the two states</div><h2>How does this differ from an energy eigenstate?</h2>
+<p>An energy eigenstate |n⟩ acquires only a global phase under harmonic oscillator time evolution:</p>
+<div class="eq">|n(t)⟩ = e<sup>−iE<sub>n</sub>t/ℏ</sup>|n⟩</div>
+<p>A global phase does not change any measurement statistics. Thus the average position and momentum, and their respective uncertainties, remain unchanged. But <strong>having constant uncertainties does not necessarily mean having minimum uncertainty.</strong></p>
+<div class="eq key">σ<sub>x</sub>σ<sub>p</sub> = ℏ(n + ½)</div>
+<p>Only the ground state (n = 0) reaches the minimum product ℏ/2 among energy eigenstates. A coherent state, on the other hand, is generally a superposition of energy eigenstates. Their relative phases evolve so that its average position and momentum oscillate while the widths stay constant.</p>
+<div class="quiz" data-quiz="2"><div class="eyebrow">Concept check 03</div><h3>Which statement correctly compares energy eigenstates and coherent states in a harmonic oscillator?</h3><div class="options"><button class="option" data-choice="0"><span class="letter">A</span>Every energy eigenstate has minimum uncertainty because its distribution is stationary.</button><button class="option" data-choice="1"><span class="letter">B</span>A coherent state must be stationary because it has minimum uncertainty.</button><button class="option" data-choice="2"><span class="letter">C</span>Both have constant uncertainties, but a coherent state can oscillate while maintaining minimum uncertainty.</button></div><div class="feedback" aria-live="polite" hidden></div></div>
+</section>
+<section class="complete" id="complete" hidden><div class="eyebrow">Lesson complete</div><h2>The center moves. The widths stay the same.</h2><p>A coherent state is a displaced ground state. In a harmonic oscillator, time evolution rotates its circular phase-space Gaussian without changing its shape, preserving its minimum uncertainty.</p><div class="eq">σ<sub>x</sub>σ<sub>p</sub> = ℏ/2 &nbsp; <span class="small">at all times</span></div><p>Energy eigenstates, by contrast, have stationary probability distributions. Only the ground state reaches minimum uncertainty among them.</p><p class="note">You can revisit any section, change the displacement, or replay the motion.</p></section>
+<footer><span>Quantum mechanics · Interactive concept lesson</span><button class="btn" id="restart">Restart lesson</button></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), tau=2*Math.PI, sigma=1/Math.sqrt(2);
+const state={x0:2,p0:.5,t:0,playing:false,last:null,frame:null};
+const solved=new Set();
+const quizData=[
+{correct:1,feedback:['Uncertainties measure spread around the mean, not distance from the origin. The circle has not grown.','Exactly. The center changes, but the widths remain the same. The uncertainty product is still ℏ/2.','A displacement shifts the center without changing either width.']},
+{correct:0,feedback:['Exactly. The circular Gaussian is rotated without being deformed. Its widths remain unchanged.','Try playing the motion: the means generally oscillate. They remain zero only for the ground state.','For this circular Gaussian, each uncertainty remains constant individually.']},
+{correct:2,feedback:['Stationarity means the uncertainties do not change, not that they are minimal. For example, an excited state has an uncertainty product greater than ℏ/2.','Minimum uncertainty concerns the widths, not whether the center moves.','Exactly. Both have constant uncertainties, but the displaced coherent state can move while preserving ℏ/2.']}
+];
+function progress(){ $('progressLabel').textContent=`${solved.size} / ${quizData.length} complete`;$('progressFill').style.width=`${100*solved.size/quizData.length}%`;document.querySelector('.track').setAttribute('aria-valuenow',solved.size); }
+document.querySelectorAll('.quiz').forEach(q=>{
+ const i=Number(q.dataset.quiz),data=quizData[i],fb=q.querySelector('.feedback'),buttons=[...q.querySelectorAll('.option')];
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  if(solved.has(i))return;
+  buttons.forEach(b=>b.classList.remove('correct','wrong'));
+  const k=Number(btn.dataset.choice),ok=k===data.correct;
+  btn.classList.add(ok?'correct':'wrong');fb.textContent=data.feedback[k];fb.className='feedback '+(ok?'good':'bad');fb.hidden=false;
+  if(ok){solved.add(i);buttons.forEach(b=>b.disabled=true);progress();const target=i===quizData.length-1?$('complete'):$('step'+(i+2));target.hidden=false;renderAll();}
+ }));
+});
+const fmt=v=>(Math.abs(v)<.005?0:v).toFixed(2).replace('-','−');
+function means(){return {x:state.x0*Math.cos(state.t)+state.p0*Math.sin(state.t),p:state.p0*Math.cos(state.t)-state.x0*Math.sin(state.t)};}
+const phase={cx:179,cy:171,s:33};
+function phaseDraw(id,x,p,rotating){
+ const svg=$(id),{cx,cy,s}=phase,X=v=>cx+s*v,Y=v=>cy-s*v,r=s*sigma,px=X(x),py=Y(p);
+ const grid=Array.from({length:9},(_,k)=>k-4).map(k=>`<path d="M${X(k)} ${Y(4.4)} V${Y(-4.4)} M${X(-4.4)} ${Y(k)} H${X(4.4)}" stroke="#e5ebe8" fill="none"/>${k===0?'':`<text x="${X(k)}" y="${cy+14}" text-anchor="middle">${k}</text><text x="${cx-8}" y="${Y(k)+4}" text-anchor="end">${k}</text>`}`).join('');
+ const arrow=(x1,y1,x2,y2,color)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2.6"/><path d="M${x1-4} ${y1-4} L${x1+4} ${y1+4} M${x2-4} ${y2-4} L${x2+4} ${y2+4}" stroke="${color}" stroke-width="1.7"/>`;
+ const orbit=Math.hypot(state.x0,state.p0)*s;
+ let reference=rotating?`<circle cx="${cx}" cy="${cy}" r="${orbit}" fill="none" stroke="#81958e" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M${cx} ${cy} L${px} ${py}" stroke="#9eb5ad" stroke-width="1.5"/><circle cx="${X(state.x0)}" cy="${Y(state.p0)}" r="3.5" fill="#81958e"/>`:`<circle cx="${cx}" cy="${cy}" r="${r}" stroke="#879b94" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/><circle cx="${cx}" cy="${cy}" r="3" fill="#879b94"/>`;
+ if(rotating&&orbit>3){const a=Math.atan2(-p,x),ax=cx+orbit*Math.cos(a+.38),ay=cy+orbit*Math.sin(a+.38),bx=cx+orbit*Math.cos(a+.58),by=cy+orbit*Math.sin(a+.58);reference+=`<path d="M${ax} ${ay} A${orbit} ${orbit} 0 0 1 ${bx} ${by}" fill="none" stroke="#087b70" stroke-width="2" marker-end="url(#${id}Arrow)"/>`;}
+ svg.innerHTML=`<defs><radialGradient id="${id}Grad"><stop offset="0" stop-color="#219b89" stop-opacity=".55"/><stop offset=".3333" stop-color="#219b89" stop-opacity=".334"/><stop offset=".6667" stop-color="#219b89" stop-opacity=".074"/><stop offset="1" stop-color="#219b89" stop-opacity=".006"/></radialGradient><marker id="${id}Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#087b70"/></marker><clipPath id="${id}Clip"><rect x="${X(-4.4)}" y="${Y(4.4)}" width="${8.8*s}" height="${8.8*s}"/></clipPath></defs><rect x="${X(-4.4)}" y="${Y(4.4)}" width="${8.8*s}" height="${8.8*s}" rx="6" fill="#fcfdfc" stroke="#dbe4df"/>${grid}<path d="M${X(-4.4)} ${cy} H${X(4.4)+7} M${cx} ${Y(-4.4)} V${Y(4.4)-7}" stroke="#9badad" fill="none" stroke-width="1.3"/><text x="${X(4.4)+8}" y="${cy-8}" class="axis-title">x̃</text><text x="${cx+8}" y="${Y(4.4)-9}" class="axis-title">p̃</text><g clip-path="url(#${id}Clip)"><circle cx="${px}" cy="${py}" r="${3*r}" fill="url(#${id}Grad)"/>${reference}<circle cx="${px}" cy="${py}" r="${r}" stroke="#087b70" stroke-width="1.9" fill="none"/>${arrow(px-r,py,px+r,py,'#087b70')}${arrow(px,py-r,px,py+r,'#3b649c')}<circle cx="${px}" cy="${py}" r="4" fill="#203340" stroke="white" stroke-width="1.3"/></g><text x="${cx}" y="340" text-anchor="middle" class="axis-label">Scaled position x̃</text><text transform="translate(13 ${cy}) rotate(-90)" text-anchor="middle" class="axis-label">Scaled momentum p̃</text>`;
+}
+function renderAll(){
+ $('x0Out').textContent=fmt(state.x0);$('p0Out').textContent=fmt(state.p0);
+ phaseDraw('displacePlot',state.x0,state.p0,false);
+ const {x,p}=means();
+ $('time1').value=state.t;$('time1Out').textContent=fmt(state.t/Math.PI)+'π';
+ $('meanX').textContent=fmt(x);$('meanP').textContent=fmt(p);
+ if(!$('step2').hidden)phaseDraw('rotatePlot',x,p,true);
+}
+function setPlaying(on){state.playing=on;state.last=null;document.querySelectorAll('.play').forEach(btn=>{btn.textContent=on?'Pause motion':'Play motion';btn.setAttribute('aria-pressed',String(on));});if(state.frame!==null){cancelAnimationFrame(state.frame);state.frame=null;}if(on)state.frame=requestAnimationFrame(tick);}
+function tick(now){state.frame=null;if(!state.playing)return;if(state.last!==null){state.t=(state.t+Math.min(now-state.last,100)*.001*1.25)%tau;renderAll();}state.last=now;state.frame=requestAnimationFrame(tick);}
+function setInitial(x,p){setPlaying(false);state.x0=x;state.p0=p;state.t=0;$('x0').value=x;$('p0').value=p;renderAll();}
+$('x0').addEventListener('input',e=>setInitial(+e.target.value,state.p0));$('p0').addEventListener('input',e=>setInitial(state.x0,+e.target.value));
+$('groundBtn').onclick=()=>setInitial(0,0);$('shiftBtn').onclick=()=>setInitial(2,.5);
+$('time1').addEventListener('input',e=>{setPlaying(false);state.t=+e.target.value;renderAll();});
+document.querySelectorAll('.play').forEach(btn=>btn.onclick=()=>setPlaying(!state.playing));document.querySelectorAll('.resetTime').forEach(btn=>btn.onclick=()=>{setPlaying(false);state.t=0;renderAll();});
+$('restart').onclick=()=>{setPlaying(false);solved.clear();progress();document.querySelectorAll('.quiz').forEach(q=>{q.querySelectorAll('.option').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});q.querySelector('.feedback').hidden=true;});['step2','step3','complete'].forEach(id=>$(id).hidden=true);setInitial(2,.5);window.scrollTo({top:0,behavior:'smooth'});};
+renderAll();progress();
+</script>
+</body></html>
