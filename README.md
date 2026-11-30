@@ -1,3 +1,37 @@
-# Quantum mechanics lessons
+# Quantum Mechanics — Practice Exercises
 
-Interactive lessons published with GitHub Pages. 
+This website provides supplementary learning resources to help students better understand quantum mechanics (QM) and become familiar with its mathematical formalism.
+
+## 🌐 Website
+
+[Access the learning website here](https://lidyalaw00.github.io/quantum-mechanics-lessons/)
+
+## Practice Exercises
+
+Students are particularly encouraged to explore:
+
+- **QM Maths Exercises** — practice bra–ket algebra, complex conjugation, adjoints, matrix and operator algebra, eigenvalues, trace, commutators, canonical quantization, wave mechanics, and quantum dynamics.
+- **Expectation Values & Operators** — focused exercises on operator manipulations, Born's rule, expectation values, and related calculations.
+
+The exercises include hints, immediate feedback, and worked solutions. Progress is saved locally in your browser.
+
+## Additional Learning Resources
+
+Individual lessons addressing questions collected from Zuvio Exit Tickets, including:
+
+- Selective measurements
+- Heisenberg picture
+- Baker–Hausdorff lemma
+- Time–energy uncertainty relation
+- Ladder operators
+- Coherent states and phase-space representations
+
+These pages include explanations, derivations, visualizations, and interactive quizzes.
+
+## Important Notes
+
+- This website is intended as a supplementary learning resource and does **not cover the entire lecture material**.
+- The materials are AI-assisted and may contain errors. Feedback and suggestions for improvement are welcome.
+- Additional learning materials may be added as time permits.
+
+**Happy learning and practicing! \:D**
