@@ -93,4 +93,7 @@ $('derivNext').onclick=()=>{derivative=Math.min(3,derivative+1);renderDeriv();};
 $('restart').onclick=()=>{solved.clear();progress();document.querySelectorAll('.quiz').forEach(q=>{q.querySelectorAll('.option').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});q.querySelector('.feedback').hidden=true;});['step2','step3','complete'].forEach(id=>$(id).hidden=true);derivative=0;renderDeriv();window.scrollTo({top:0,behavior:'smooth'});};
 renderDeriv();progress();
 </script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body></html>

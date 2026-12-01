@@ -36,4 +36,7 @@ document.getElementById('reset').addEventListener('click',()=>{
   document.querySelectorAll('details').forEach(d=>d.open=false);updateProgress();window.scrollTo({top:0,behavior:'auto'});
 });
 let d='';for(let i=0;i<=100;i++){const u=i/100;d+=(i?'L':'M')+(60+390*u)+' '+(190-155*Math.cos(Math.PI*u/2)**2)+' ';}document.getElementById('survival-curve').setAttribute('d',d);
-</script></body></html>
+</script><!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body></html>
