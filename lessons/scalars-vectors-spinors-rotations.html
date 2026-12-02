@@ -36,9 +36,23 @@ const questions=[
  {q:'Which statement about a 360° spin-½ rotation is correct?',options:['It changes all the measurement probabilities of an isolated spin.','It cannot affect any experiment because the sign is always unobservable.','It changes the ket to −χ; isolated-spin probabilities are unchanged, but a relative sign between coherent paths can affect interference.'],correct:2,feedback:['The minus sign is a global phase for the isolated state, so every Born-rule probability remains unchanged.','If the rotation occurs in only one coherent path, the sign is relative to the other path and can change the interference pattern.','Correct. The distinction is between a global phase of the full state and a relative phase between coherent branches.']},
  {q:'To prepare spin up along n̂ = (sin θ cos φ, sin θ sin φ, cos θ), which statement is correct?',options:['Apply U_z(φ) first, then U_y(θ); measuring along n̂ is always 50–50.','Apply U_y(θ) first, then U_z(φ); measuring spin along n̂ gives +ℏ/2 with certainty.','Use the ordinary three-dimensional rotation matrix directly on the two spinor amplitudes.'],correct:1,feedback:['The desired azimuth is set after tilting from +z. Operators act from right to left.','Correct. U_z(φ)U_y(θ)|0⟩ is an eigenstate of Ŝ_n with eigenvalue +ℏ/2.','The spinor lives in a two-dimensional complex space and needs the spin-½ unitary, not a 3×3 spatial matrix.']}
 ];
-let solved=new Set();const links=[...document.querySelectorAll('nav a')];
+let solved=new Set();const links=[...document.querySelectorAll('nav a[href^="#"]')];
 function progress(){ $('progressLabel').textContent=solved.size+' / 6 complete';$('progressFill').style.width=(100*solved.size/6)+'%';$('progressTrack').setAttribute('aria-valuenow',solved.size); }
-function initQuizzes(){ document.querySelectorAll('.quiz').forEach(q=>{const i=+q.dataset.quiz,d=questions[i],answers=q.querySelector('.answers'),fb=q.querySelector('.feedback');q.querySelector('.question').textContent=d.q;answers.replaceChildren();fb.hidden=true;fb.className='feedback';fb.textContent='';d.options.forEach((text,j)=>{const b=document.createElement('button');b.type='button';b.className='answer';const l=document.createElement('span');l.className='letter';l.textContent='ABC'[j];const t=document.createElement('span');t.textContent=text;b.append(l,t);answers.append(b);b.onclick=()=>{if(solved.has(i))return;[...answers.children].forEach(e=>{e.classList.remove('correct','wrong');});const ok=j===d.correct;b.classList.add(ok?'correct':'wrong');fb.className='feedback '+(ok?'ok':'no');fb.hidden=false;fb.textContent=d.feedback[j]+(ok?(i===5?'':' The next section is now available.'):' Try again.');if(ok){solved.add(i);[...answers.children].forEach(e=>e.disabled=true);progress();const target=i===5?$('complete'):$('step'+(i+2));target.hidden=false;links[i+1].removeAttribute('aria-disabled');}};});});}
+function writeQuizText(element, text) {
+  const parts = text.split(/((?:[JS]̂|U|σ)_[xyzn])/g);
+  element.replaceChildren();
+  for (const part of parts) {
+    if (/^(?:[JS]̂|U|σ)_[xyzn]$/.test(part)) {
+      const [symbol, index] = part.split('_');
+      const subscript = document.createElement('sub');
+      subscript.textContent = index;
+      element.append(symbol, subscript);
+    } else {
+      element.append(part);
+    }
+  }
+}
+function initQuizzes(){ document.querySelectorAll('.quiz').forEach(q=>{const i=+q.dataset.quiz,d=questions[i],answers=q.querySelector('.answers'),fb=q.querySelector('.feedback');writeQuizText(q.querySelector('.question'),d.q);answers.replaceChildren();fb.hidden=true;fb.className='feedback';fb.textContent='';d.options.forEach((text,j)=>{const b=document.createElement('button');b.type='button';b.className='answer';const l=document.createElement('span');l.className='letter';l.textContent='ABC'[j];const t=document.createElement('span');writeQuizText(t,text);b.append(l,t);answers.append(b);b.onclick=()=>{if(solved.has(i))return;[...answers.children].forEach(e=>{e.classList.remove('correct','wrong');});const ok=j===d.correct;b.classList.add(ok?'correct':'wrong');fb.className='feedback '+(ok?'ok':'no');fb.hidden=false;writeQuizText(fb,d.feedback[j]+(ok?(i===5?'':' The next section is now available.'):' Try again.'));if(ok){solved.add(i);[...answers.children].forEach(e=>e.disabled=true);progress();const target=i===5?$('complete'):$('step'+(i+2));target.hidden=false;links[i+1].removeAttribute('aria-disabled');}};});});}
 const C=(r,i=0)=>[r,i],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],norm2=a=>a[0]**2+a[1]**2,conj=a=>[a[0],-a[1]];
 const states={up:[C(1),C(0)],down:[C(0),C(1)],plus:[C(Math.SQRT1_2),C(Math.SQRT1_2)],plusi:[C(Math.SQRT1_2),C(0,Math.SQRT1_2)]};
 const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=v=>v.map(x=>x/Math.hypot(...v));
