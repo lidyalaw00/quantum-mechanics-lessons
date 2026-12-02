@@ -21,6 +21,7 @@ The exercises include hints, immediate feedback, and worked solutions. Progress 
 
 Individual lessons addressing questions collected from Zuvio Exit Tickets, including:
 
+- [Quantum States, Ensembles & Density Matrices](lessons/quantum-states-density-matrices.html) — companion to AM3, pages 5–6, with interactive labs and concept checks.
 - Selective measurements
 - Heisenberg picture
 - Baker–Hausdorff lemma
