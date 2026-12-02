@@ -39,3 +39,10 @@ These pages include explanations, derivations, visualizations, and interactive q
 ## License
 
 Original educational content, including lesson subpages, is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) by Lidya (lidyalaw00), except where otherwise noted. Third-party materials and software code are excluded. See [LICENSE.md](LICENSE.md) for scope, attribution, and exceptions, or the [website license page](https://lidyalaw00.github.io/quantum-mechanics-lessons/license.html).
+
+
+## Source acknowledgment
+
+Adapted from Prof. Yeong-Cherng Liang’s lecture notes (NCKU and QFort).
+
+The CC BY-NC-SA 4.0 grant applies only to original contributions in which Lidya holds rights. It does not relicense the professors’ lecture notes, homework questions, or protected material adapted from them. Their authors retain their rights; inclusion does not imply endorsement or permission for further reuse.
