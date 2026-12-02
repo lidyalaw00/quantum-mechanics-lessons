@@ -15,7 +15,7 @@ Students are particularly encouraged to explore:
 
 The exercises include hints, immediate feedback, and worked solutions. Progress is saved locally in your browser.
 
-[Coherent States: Concept Checks](lessons/coherent-states-practice.html) includes a phase-space explorer and written exercises.
+[Coherent States: Concept Checks](lessons/coherent-states-phase-space/#quiz) includes a phase-space explorer and written exercises.
 
 ## Additional Learning Resources
 
@@ -34,7 +34,7 @@ These pages include explanations, derivations, visualizations, and interactive q
 ## Important Notes
 
 - This website is intended as a supplementary learning resource and does **not cover the entire lecture material**.
-- The materials are AI-assisted and may contain errors. Feedback and suggestions for improvement are welcome.
+- AI tools helped prepare these materials. Anyone who spots an error in an explanation, equation, quiz, or solution is welcome to [report it on GitHub](https://github.com/lidyalaw00/quantum-mechanics-lessons/issues).
 - Additional learning materials may be added as time permits.
 
 **Happy learning and practicing! \:D**
