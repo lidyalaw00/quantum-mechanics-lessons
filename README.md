@@ -35,3 +35,7 @@ These pages include explanations, derivations, visualizations, and interactive q
 - Additional learning materials may be added as time permits.
 
 **Happy learning and practicing! \:D**
+
+## License
+
+Original educational content, including lesson subpages, is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) by Lidya (lidyalaw00), except where otherwise noted. Third-party materials and software code are excluded. See [LICENSE.md](LICENSE.md) for scope, attribution, and exceptions, or the [website license page](https://lidyalaw00.github.io/quantum-mechanics-lessons/license.html).
