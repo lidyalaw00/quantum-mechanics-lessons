@@ -30,6 +30,8 @@ Individual lessons addressing questions collected from Zuvio Exit Tickets, inclu
 - Coherent states and phase-space representations
 - [Scalars, Vectors, Spinors & Rotations](lessons/scalars-vectors-spinors-rotations.html)
 
+- [Infinitesimal Rotations & Spin Rotation Operators](lessons/infinitesimal-rotations-and-spin.html) — generators, Pauli matrices, and automatic concept checks.
+
 These pages include explanations, derivations, visualizations, and interactive quizzes.
 
 ## Important Notes
