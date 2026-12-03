@@ -1,0 +1,4282 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Infinitesimal Rotations &amp; Spin Rotation Operators</title><style>
+:root{--ink:#23334a;--muted:#596a7b;--line:#dfe7ee;--paper:#fff;--bg:#f5f8fa;--blue:#28599b;--teal:#147d78;--orange:#ac6718;--good:#16704e;--bad:#a14135}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:960px;margin:0 auto;padding:32px 23px 52px}header{padding:12px 0 16px}h1{font-size:clamp(2.05rem,5vw,3.2rem);letter-spacing:-.045em;line-height:1.12;margin:10px 0 13px;font-weight:760}h2{font-size:1.45rem;line-height:1.3;letter-spacing:-.025em;margin:0 0 15px}h3{font-size:1.07rem;margin:21px 0 7px}p{margin:10px 0}a{color:var(--blue)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #528ec7;outline-offset:3px}.eyebrow{color:var(--teal);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.intro{font-size:1.08rem;color:var(--muted);max-width:760px}.toc{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}.toc a{font-size:.82rem;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:5px 12px;font-weight:650}.toc a:hover{background:#eaf2fb}.section{background:white;border:1px solid var(--line);border-radius:14px;padding:25px 29px;margin:17px 0;box-shadow:0 6px 23px #253d520a}.num{display:inline-grid;place-items:center;background:#e8f1f8;color:var(--blue);width:29px;height:29px;border-radius:8px;margin-right:9px;font-size:.86rem;vertical-align:2px}.equation{background:#f4f8fc;border:1px solid #dfe9f3;border-radius:9px;padding:12px 10px;margin:14px 0;text-align:center;overflow-x:auto}.equation.key{border-color:#b5dcd4;background:#f0faf7}.equation math{font-size:1.12em;min-width:max-content}math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math,serif}math[display=block]{margin:4px auto}.small{font-size:.86rem;color:var(--muted)}.note{border-left:3px solid #87b7ae;padding:9px 14px;background:#f3faf8;border-radius:0 8px 8px 0;margin:14px 0}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.tile{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fcfdff;min-width:0;overflow-x:auto}.tile h3{margin:0 0 7px}.tile p{margin:7px 0}.figure{border:1px solid var(--line);border-radius:12px;padding:15px;margin:18px 0}.figure h3{margin:0 0 5px}.figure svg{width:100%;height:auto;display:block}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:12px 0}.control{display:grid;grid-template-columns:1fr auto;gap:3px 12px;flex:1 1 210px;align-items:center}.control label{font-weight:650;font-size:.88rem}.control output{font-size:.9rem;font-weight:700;font-variant-numeric:tabular-nums}.control input{grid-column:1/-1;width:100%;accent-color:var(--teal);margin:5px 0}select,.btn{border:1px solid #c6d3dd;background:white;color:var(--blue);border-radius:8px;padding:6px 11px;font-size:.9rem;font-weight:650}.btn:hover,.btn[aria-pressed=true]{background:#eaf2fb;border-color:#739ac2}.readout{background:#f5f8fb;border:1px solid #e0e9ef;border-radius:9px;padding:10px 12px;font-size:.91rem}.readout p{margin:5px 0}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.87rem;overflow-wrap:anywhere}.matrix{display:inline-grid;grid-template-columns:repeat(2,minmax(3.1em,auto));gap:3px 13px;border-left:2px solid;border-right:2px solid;border-radius:5px;padding:6px 11px;text-align:center;vertical-align:middle;font-family:ui-monospace,monospace;font-size:.85rem}.quiz{margin:22px 0 2px;background:#fff9e8;border:1px solid #e8d9a8;border-radius:12px;padding:16px 18px}.quiz-label{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:#826015}.quiz h3{margin:5px 0 12px;line-height:1.45}.answers{display:grid;gap:7px}.answer{border:1px solid #e1d6b8;background:white;border-radius:8px;padding:9px 12px;text-align:left;color:var(--ink);line-height:1.45}.answer:hover,.answer[aria-pressed=true]{border-color:#aa872a;background:#fff3cf}.answer.correct{border-color:#90c8ac;background:#e9f7ed}.answer.wrong{border-color:#d6a69d;background:#fff0ec}.feedback{margin-top:12px;border-top:1px solid #e8d9a8;padding-top:11px;font-size:.94rem}.feedback strong{color:var(--good)}.feedback.incorrect strong{color:var(--bad)}.quiz .btn{margin-top:11px}.quiz .btn:disabled{opacity:.45;cursor:not-allowed}.progress{display:flex;align-items:center;gap:12px;font-size:.82rem;color:var(--muted)}.track{height:6px;background:#e0e8e7;border-radius:6px;width:150px;overflow:hidden}.fill{height:100%;width:0;background:var(--teal);transition:width .2s}.tablewrap{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#f3f6f9;color:#45596e}td math{white-space:nowrap}footer{color:var(--muted);font-size:.83rem;padding:18px 0}.bartrack{height:12px;border-radius:6px;background:#e4eaf0;overflow:hidden;margin:5px 0 12px}.bar{height:100%;background:var(--teal)}[hidden]{display:none!important}@media(max-width:650px){main{padding:20px 12px 35px}.section{padding:18px 15px}.split,.triple{grid-template-columns:1fr}.equation math{font-size:1.02em}.figure{padding:12px}.quiz{padding:13px}.controls{gap:10px}.tile{padding:12px}}
+</style><meta name="robots" content="noindex, nofollow, noarchive"><style id="course-navigation-style">
+.course-home-header{display:block!important;position:relative;z-index:5;margin:0!important;padding:12px 20px!important;border:0;border-bottom:1px solid #dbe5e6;border-radius:0;background:#f1f7f7;color:#225759;font:600 14px/1.5 system-ui,sans-serif;text-align:center;width:100%;box-sizing:border-box}
+.course-home-header a{color:inherit!important;text-decoration:none!important;display:inline-block;padding:3px 8px}.course-home-header a:hover{text-decoration:underline!important}
+.course-license-footer{display:flex!important;flex-direction:column;align-items:center;gap:12px;clear:both;position:relative;width:100%;box-sizing:border-box;margin:32px 0 0!important;padding:24px 20px!important;border:0;border-top:1px solid #dbe5e6;border-radius:0;background:#f1f7f7;color:#46676a;font:12px/1.6 system-ui,sans-serif;text-align:center}
+.course-license-footer .course-license-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px}.course-license-footer a{color:inherit!important;text-decoration:none!important}.course-license-footer a:hover{text-decoration:underline!important}.course-license-footer .course-license-badge{border:1px solid #b6cecf;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:.04em}.course-home-header a:focus-visible,.course-license-footer a:focus-visible{outline:2px solid #087b76;outline-offset:4px}
+@media print{.course-home-header,.course-license-footer{display:none!important}}
+</style></head><body><nav class="course-home-header" aria-label="Course home"><a href="/quantum-mechanics-lessons/">← Quantum Mechanics Lessons</a></nav><main><header><div class="eyebrow">Quantum mechanics · Angular momentum</div><h1>Infinitesimal rotations<br>to spin rotation operators</h1><p class="intro">Why does a quantum rotation have an exponential? Where does angular momentum appear? And how do we get the actual 2 × 2 rotation matrices for spin-½? We will derive them from one small rotation, rather than memorize formulas.</p><nav class="toc" aria-label="Lesson contents"><a href="#small">Small rotation</a><a href="#generator">Generator</a><a href="#finite">Finite rotation</a><a href="#pauli">Pauli matrices</a><a href="#euler">Euler's identity</a><a href="#xyz">x, y, z rotations</a><a href="#measure">Spin measurements</a><a href="#arbitrary">Arbitrary direction</a><a href="#summary">Summary</a></nav><div class="progress"><div class="track"><div class="fill" id="progressBar"></div></div><span id="progressText">0 / 10 concept checks answered</span><button class="btn" id="resetAll">Reset quizzes</button></div></header>
+<section class="section" id="small"><h2><span class="num">1</span>Start with an infinitesimal spatial rotation</h2><p>Imagine an arrow in the xy-plane. An active rotation turns the arrow while keeping the coordinate axes fixed. For a positive angle φ about the z-axis (right-hand rule),</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <msup>
+            <mi>x</mi>
+            <mo data-mjx-alternate="1">&#x2032;</mo>
+          </msup>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <msup>
+            <mi>y</mi>
+            <mo data-mjx-alternate="1">&#x2032;</mo>
+          </msup>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <msup>
+            <mi>z</mi>
+            <mo data-mjx-alternate="1">&#x2032;</mo>
+          </msup>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>=</mo>
+  <munder>
+    <mrow data-mjx-texclass="OP">
+      <munder>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mi>cos</mi>
+                <mo data-mjx-texclass="NONE">&#x2061;</mo>
+                <mi>&#x3D5;</mi>
+              </mtd>
+              <mtd>
+                <mo>&#x2212;</mo>
+                <mi>sin</mi>
+                <mo data-mjx-texclass="NONE">&#x2061;</mo>
+                <mi>&#x3D5;</mi>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mi>sin</mi>
+                <mo data-mjx-texclass="NONE">&#x2061;</mo>
+                <mi>&#x3D5;</mi>
+              </mtd>
+              <mtd>
+                <mi>cos</mi>
+                <mo data-mjx-texclass="NONE">&#x2061;</mo>
+                <mi>&#x3D5;</mi>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mn>1</mn>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mo>&#x23DF;</mo>
+      </munder>
+    </mrow>
+    <mrow data-mjx-texclass="ORD">
+      <msub>
+        <mi>R</mi>
+        <mi>z</mi>
+      </msub>
+      <mo stretchy="false">(</mo>
+      <mi>&#x3D5;</mi>
+      <mo stretchy="false">)</mo>
+    </mrow>
+  </munder>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mi>x</mi>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mi>y</mi>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mi>z</mi>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+</math></div><p>For a very small angle δφ (in radians), use <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>sin</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mo>&#x2243;</mo>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <mi>cos</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mo>&#x2243;</mo>
+  <mn>1</mn>
+</math>. Keeping only first-order terms gives</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <msup>
+          <mi>x</mi>
+          <mo data-mjx-alternate="1">&#x2032;</mo>
+        </msup>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mi>x</mi>
+        <mo>&#x2212;</mo>
+        <mi>y</mi>
+        <mstyle scriptlevel="0">
+          <mspace width="0.167em"></mspace>
+        </mstyle>
+        <mi>&#x3B4;</mi>
+        <mi>&#x3D5;</mi>
+        <mo>+</mo>
+        <mi>O</mi>
+        <mo stretchy="false">(</mo>
+        <mi>&#x3B4;</mi>
+        <msup>
+          <mi>&#x3D5;</mi>
+          <mn>2</mn>
+        </msup>
+        <mo stretchy="false">)</mo>
+        <mo>,</mo>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <msup>
+          <mi>y</mi>
+          <mo data-mjx-alternate="1">&#x2032;</mo>
+        </msup>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mi>y</mi>
+        <mo>+</mo>
+        <mi>x</mi>
+        <mstyle scriptlevel="0">
+          <mspace width="0.167em"></mspace>
+        </mstyle>
+        <mi>&#x3B4;</mi>
+        <mi>&#x3D5;</mi>
+        <mo>+</mo>
+        <mi>O</mi>
+        <mo stretchy="false">(</mo>
+        <mi>&#x3B4;</mi>
+        <msup>
+          <mi>&#x3D5;</mi>
+          <mn>2</mn>
+        </msup>
+        <mo stretchy="false">)</mo>
+        <mo>,</mo>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <msup>
+          <mi>z</mi>
+          <mo data-mjx-alternate="1">&#x2032;</mo>
+        </msup>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mi>z</mi>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><div class="equation key"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>&#x3B4;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">r</mi>
+  </mrow>
+  <mo>=</mo>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mstyle scriptlevel="0">
+    <mspace width="0.167em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">z</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>&#xD7;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">r</mi>
+  </mrow>
+</math></div><p>For an arbitrary unit rotation axis <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+</math>, simply replace ẑ by n̂. This describes the tiny displacement of the arrow. Notice that it is perpendicular to the arrow: to first order, a rotation changes direction, not length.</p>
+<div class="figure"><h3>Compare an exact rotation with its first-order approximation</h3><svg id="geom" viewBox="0 0 580 265" role="img" aria-label="Exact rotated vector and infinitesimal tangent approximation"></svg><div class="controls"><div class="control"><label for="smallAngle">Rotation angle δφ</label><output id="smallOut"></output><input id="smallAngle" type="range" min="0" max="85" value="12" step="1"></div><button class="btn" id="smallPreset">Try 3°</button></div><div class="readout" id="geomRead" aria-live="polite"></div><p class="small">At small angles the tangent approximation is very close to the circular arc. At large angles the discarded second-order and higher terms matter.</p></div><div class="quiz" data-q="0"></div></section>
+<section class="section" id="generator"><h2><span class="num">2</span>What generates a quantum rotation?</h2><p>In quantum mechanics, rotating a state is represented by a unitary operator <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>,</mo>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">)</mo>
+</math>:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo stretchy="false">|</mo>
+  <mi>&#x3C8;</mi>
+  <msub>
+    <mo fence="false" stretchy="false">&#x27E9;</mo>
+    <mi>R</mi>
+  </msub>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>,</mo>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>,</mo>
+  <mn>0</mn>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mi>I</mi>
+  <mo>.</mo>
+</math></div><p>For a small rotation, expand the operator about zero angle. Since the state norm must be preserved, the first-order coefficient is anti-Hermitian. We therefore define a Hermitian generator <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>J</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mi>n</mi>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+    </mrow>
+  </msub>
+</math> by</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>J</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mi>n</mi>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+    </mrow>
+  </msub>
+  <mo>=</mo>
+  <mi>i</mi>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <msub>
+    <mrow data-mjx-texclass="INNER">
+      <mo data-mjx-texclass="OPEN" fence="true" stretchy="true" symmetric="true"></mo>
+      <mfrac>
+        <mrow>
+          <mi>d</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+          </mrow>
+          <mo stretchy="false">(</mo>
+          <mrow data-mjx-texclass="ORD">
+            <mover>
+              <mrow data-mjx-texclass="ORD">
+                <mi mathvariant="bold">n</mi>
+              </mrow>
+              <mo stretchy="false">^</mo>
+            </mover>
+          </mrow>
+          <mo>,</mo>
+          <mi>&#x3D5;</mi>
+          <mo stretchy="false">)</mo>
+        </mrow>
+        <mrow>
+          <mi>d</mi>
+          <mi>&#x3D5;</mi>
+        </mrow>
+      </mfrac>
+      <mo data-mjx-texclass="CLOSE">|</mo>
+    </mrow>
+    <mrow data-mjx-texclass="ORD">
+      <mi>&#x3D5;</mi>
+      <mo>=</mo>
+      <mn>0</mn>
+    </mrow>
+  </msub>
+</math></div><div class="equation key"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>,</mo>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mi>I</mi>
+  <mo>&#x2212;</mo>
+  <mfrac>
+    <mrow>
+      <mi>i</mi>
+      <mstyle scriptlevel="0">
+        <mspace width="0.167em"></mspace>
+      </mstyle>
+      <mi>&#x3B4;</mi>
+      <mi>&#x3D5;</mi>
+    </mrow>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+  </mfrac>
+  <msub>
+    <mi>J</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mi>n</mi>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+    </mrow>
+  </msub>
+  <mo>+</mo>
+  <mi>O</mi>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B4;</mi>
+  <msup>
+    <mi>&#x3D5;</mi>
+    <mn>2</mn>
+  </msup>
+  <mo stretchy="false">)</mo>
+  <mo>.</mo>
+</math></div><p>Why must the generator be Hermitian? Write <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo>&#x2243;</mo>
+  <mi>I</mi>
+  <mo>+</mo>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mi>K</mi>
+</math>. Then</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msup>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+    </mrow>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo>=</mo>
+  <mi>I</mi>
+  <mo>+</mo>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">(</mo>
+  <msup>
+    <mi>K</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mo>+</mo>
+  <mi>K</mi>
+  <mo stretchy="false">)</mo>
+  <mo>+</mo>
+  <mi>O</mi>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B4;</mi>
+  <msup>
+    <mi>&#x3D5;</mi>
+    <mn>2</mn>
+  </msup>
+  <mo stretchy="false">)</mo>
+  <mo>.</mo>
+</math></div><p>Unitarity requires <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>K</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mo>=</mo>
+  <mo>&#x2212;</mo>
+  <mi>K</mi>
+</math>. Writing <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>K</mi>
+  <mo>=</mo>
+  <mo>&#x2212;</mo>
+  <mi>i</mi>
+  <msub>
+    <mi>J</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mi>n</mi>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+    </mrow>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+</math> gives <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msubsup>
+    <mi>J</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mi>n</mi>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+    </mrow>
+    <mo>&#x2020;</mo>
+  </msubsup>
+  <mo>=</mo>
+  <msub>
+    <mi>J</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mi>n</mi>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+    </mrow>
+  </msub>
+</math>. The generator tells us the rate of change of a state with rotation angle, not the finite rotation itself.</p>
+<h3>Why is the generator angular momentum?</h3><p>For orbital motion, we can see it explicitly. Let ψ(r) be a spatial wavefunction. When the state is actively rotated, its amplitude at position r comes from the original position <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>R</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mo>&#x2212;</mo>
+      <mn>1</mn>
+    </mrow>
+  </msup>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">r</mi>
+  </mrow>
+</math>:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>&#x3C8;</mi>
+    <mi>R</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">r</mi>
+  </mrow>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <msup>
+    <mi>R</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mo>&#x2212;</mo>
+      <mn>1</mn>
+    </mrow>
+  </msup>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">r</mi>
+  </mrow>
+  <mo stretchy="false">)</mo>
+  <mo>.</mo>
+</math></div><p>For a small rotation, <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>R</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mo>&#x2212;</mo>
+      <mn>1</mn>
+    </mrow>
+  </msup>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">r</mi>
+  </mrow>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">r</mi>
+  </mrow>
+  <mo>&#x2212;</mo>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mstyle scriptlevel="0">
+    <mspace width="0.167em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>&#xD7;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">r</mi>
+  </mrow>
+  <mo>+</mo>
+  <mi>O</mi>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B4;</mi>
+  <msup>
+    <mi>&#x3D5;</mi>
+    <mn>2</mn>
+  </msup>
+  <mo stretchy="false">)</mo>
+</math>. Taylor-expand:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <msub>
+          <mi>&#x3C8;</mi>
+          <mi>R</mi>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mrow data-mjx-texclass="ORD">
+          <mi mathvariant="bold">r</mi>
+        </mrow>
+        <mo stretchy="false">)</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mi>&#x3C8;</mi>
+        <mo stretchy="false">(</mo>
+        <mrow data-mjx-texclass="ORD">
+          <mi mathvariant="bold">r</mi>
+        </mrow>
+        <mo stretchy="false">)</mo>
+        <mo>&#x2212;</mo>
+        <mi>&#x3B4;</mi>
+        <mi>&#x3D5;</mi>
+        <mo stretchy="false">(</mo>
+        <mrow data-mjx-texclass="ORD">
+          <mover>
+            <mrow data-mjx-texclass="ORD">
+              <mi mathvariant="bold">n</mi>
+            </mrow>
+            <mo stretchy="false">^</mo>
+          </mover>
+        </mrow>
+        <mo>&#xD7;</mo>
+        <mrow data-mjx-texclass="ORD">
+          <mi mathvariant="bold">r</mi>
+        </mrow>
+        <mo stretchy="false">)</mo>
+        <mo>&#x22C5;</mo>
+        <mi mathvariant="normal">&#x2207;</mi>
+        <mi>&#x3C8;</mi>
+        <mo stretchy="false">(</mo>
+        <mrow data-mjx-texclass="ORD">
+          <mi mathvariant="bold">r</mi>
+        </mrow>
+        <mo stretchy="false">)</mo>
+        <mo>+</mo>
+        <mi>O</mi>
+        <mo stretchy="false">(</mo>
+        <mi>&#x3B4;</mi>
+        <msup>
+          <mi>&#x3D5;</mi>
+          <mn>2</mn>
+        </msup>
+        <mo stretchy="false">)</mo>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mi>&#x3C8;</mi>
+        <mo stretchy="false">(</mo>
+        <mrow data-mjx-texclass="ORD">
+          <mi mathvariant="bold">r</mi>
+        </mrow>
+        <mo stretchy="false">)</mo>
+        <mo>&#x2212;</mo>
+        <mi>&#x3B4;</mi>
+        <mi>&#x3D5;</mi>
+        <mstyle scriptlevel="0">
+          <mspace width="0.167em"></mspace>
+        </mstyle>
+        <mrow data-mjx-texclass="ORD">
+          <mover>
+            <mrow data-mjx-texclass="ORD">
+              <mi mathvariant="bold">n</mi>
+            </mrow>
+            <mo stretchy="false">^</mo>
+          </mover>
+        </mrow>
+        <mo>&#x22C5;</mo>
+        <mo stretchy="false">(</mo>
+        <mrow data-mjx-texclass="ORD">
+          <mi mathvariant="bold">r</mi>
+        </mrow>
+        <mo>&#xD7;</mo>
+        <mi mathvariant="normal">&#x2207;</mi>
+        <mo stretchy="false">)</mo>
+        <mi>&#x3C8;</mi>
+        <mo stretchy="false">(</mo>
+        <mrow data-mjx-texclass="ORD">
+          <mi mathvariant="bold">r</mi>
+        </mrow>
+        <mo stretchy="false">)</mo>
+        <mo>+</mo>
+        <mi>O</mi>
+        <mo stretchy="false">(</mo>
+        <mi>&#x3B4;</mi>
+        <msup>
+          <mi>&#x3D5;</mi>
+          <mn>2</mn>
+        </msup>
+        <mo stretchy="false">)</mo>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><p>Recall the momentum operator <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">p</mi>
+  </mrow>
+  <mo>=</mo>
+  <mo>&#x2212;</mo>
+  <mi>i</mi>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mi mathvariant="normal">&#x2207;</mi>
+</math> and orbital angular momentum:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">L</mi>
+  </mrow>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">r</mi>
+  </mrow>
+  <mo>&#xD7;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">p</mi>
+  </mrow>
+  <mo>=</mo>
+  <mo>&#x2212;</mo>
+  <mi>i</mi>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mstyle scriptlevel="0">
+    <mspace width="0.167em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">r</mi>
+  </mrow>
+  <mo>&#xD7;</mo>
+  <mi mathvariant="normal">&#x2207;</mi>
+  <mo>.</mo>
+</math></div><p>Substituting back,</p><div class="equation key"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>&#x3C8;</mi>
+    <mi>R</mi>
+  </msub>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mi>I</mi>
+    <mo>&#x2212;</mo>
+    <mfrac>
+      <mrow>
+        <mi>i</mi>
+        <mi>&#x3B4;</mi>
+        <mi>&#x3D5;</mi>
+      </mrow>
+      <mi data-mjx-alternate="1">&#x210F;</mi>
+    </mfrac>
+    <mrow data-mjx-texclass="ORD">
+      <mover>
+        <mrow data-mjx-texclass="ORD">
+          <mi mathvariant="bold">n</mi>
+        </mrow>
+        <mo stretchy="false">^</mo>
+      </mover>
+    </mrow>
+    <mo>&#x22C5;</mo>
+    <mrow data-mjx-texclass="ORD">
+      <mi mathvariant="bold">L</mi>
+    </mrow>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo>+</mo>
+  <mi>O</mi>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B4;</mi>
+  <msup>
+    <mi>&#x3D5;</mi>
+    <mn>2</mn>
+  </msup>
+  <mo stretchy="false">)</mo>
+  <mo>.</mo>
+</math></div><p>Thus the orbital rotation generator is <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>&#x22C5;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">L</mi>
+  </mrow>
+</math>. A particle can also possess intrinsic angular momentum (spin), which does not come from the orbital wavefunction. For a simultaneous spatial and spin rotation, the generator is the total angular momentum <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">J</mi>
+  </mrow>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">L</mi>
+  </mrow>
+  <mo>+</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">S</mi>
+  </mrow>
+</math>. For a spin-only rotation, use <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">S</mi>
+  </mrow>
+</math>.</p><div class="tablewrap"><table><thead><tr><th>Transformation</th><th>Generator</th><th>Small-step unitary (first order)</th></tr></thead><tbody><tr><td>Time evolution</td><td>Hamiltonian H</td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>I</mi>
+  <mo>&#x2212;</mo>
+  <mi>i</mi>
+  <mi>H</mi>
+  <mi>&#x3B4;</mi>
+  <mi>t</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+</math></td></tr><tr><td>Translation along x</td><td>Momentum pₓ</td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>I</mi>
+  <mo>&#x2212;</mo>
+  <mi>i</mi>
+  <msub>
+    <mi>p</mi>
+    <mi>x</mi>
+  </msub>
+  <mi>&#x3B4;</mi>
+  <mi>x</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+</math></td></tr><tr><td>Rotation about n̂</td><td>Angular momentum Jₙ</td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>I</mi>
+  <mo>&#x2212;</mo>
+  <mi>i</mi>
+  <msub>
+    <mi>J</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mi>n</mi>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+    </mrow>
+  </msub>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+</math></td></tr></tbody></table></div><p class="small">All three have the same mathematical structure: the parameter times its generator divided by ℏ is dimensionless. Here and below, rotations are active and right-handed.</p><div class="quiz" data-q="1"></div></section>
+<section class="section" id="finite"><h2><span class="num">3</span>From infinitely small steps to a finite rotation</h2><p>To rotate by an angle φ around a fixed axis, divide the rotation into N small rotations, each of size φ/N. As N becomes large,</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <mrow data-mjx-texclass="ORD">
+          <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+        </mrow>
+        <mo stretchy="false">(</mo>
+        <mrow data-mjx-texclass="ORD">
+          <mover>
+            <mrow data-mjx-texclass="ORD">
+              <mi mathvariant="bold">n</mi>
+            </mrow>
+            <mo stretchy="false">^</mo>
+          </mover>
+        </mrow>
+        <mo>,</mo>
+        <mi>&#x3D5;</mi>
+        <mo stretchy="false">)</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <munder>
+          <mo data-mjx-texclass="OP" movablelimits="true">lim</mo>
+          <mrow data-mjx-texclass="ORD">
+            <mi>N</mi>
+            <mo accent="false" stretchy="false">&#x2192;</mo>
+            <mi mathvariant="normal">&#x221E;</mi>
+          </mrow>
+        </munder>
+        <msup>
+          <mrow data-mjx-texclass="INNER">
+            <mo data-mjx-texclass="OPEN">(</mo>
+            <mi>I</mi>
+            <mo>&#x2212;</mo>
+            <mfrac>
+              <mrow>
+                <mi>i</mi>
+                <mi>&#x3D5;</mi>
+              </mrow>
+              <mrow>
+                <mi>N</mi>
+                <mi data-mjx-alternate="1">&#x210F;</mi>
+              </mrow>
+            </mfrac>
+            <msub>
+              <mi>J</mi>
+              <mrow data-mjx-texclass="ORD">
+                <mrow data-mjx-texclass="ORD">
+                  <mover>
+                    <mi>n</mi>
+                    <mo stretchy="false">^</mo>
+                  </mover>
+                </mrow>
+              </mrow>
+            </msub>
+            <mo data-mjx-texclass="CLOSE">)</mo>
+          </mrow>
+          <mi>N</mi>
+        </msup>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mi>exp</mi>
+        <mo data-mjx-texclass="NONE">&#x2061;</mo>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mo>&#x2212;</mo>
+          <mfrac>
+            <mrow>
+              <mi>i</mi>
+              <mi>&#x3D5;</mi>
+            </mrow>
+            <mi data-mjx-alternate="1">&#x210F;</mi>
+          </mfrac>
+          <msub>
+            <mi>J</mi>
+            <mrow data-mjx-texclass="ORD">
+              <mrow data-mjx-texclass="ORD">
+                <mover>
+                  <mi>n</mi>
+                  <mo stretchy="false">^</mo>
+                </mover>
+              </mrow>
+            </mrow>
+          </msub>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><div class="equation key"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <menclose notation="box">
+    <mrow data-mjx-texclass="ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow data-mjx-texclass="ORD">
+          <mrow data-mjx-texclass="ORD">
+            <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+          </mrow>
+          <mo stretchy="false">(</mo>
+          <mrow data-mjx-texclass="ORD">
+            <mover>
+              <mrow data-mjx-texclass="ORD">
+                <mi mathvariant="bold">n</mi>
+              </mrow>
+              <mo stretchy="false">^</mo>
+            </mover>
+          </mrow>
+          <mo>,</mo>
+          <mi>&#x3D5;</mi>
+          <mo stretchy="false">)</mo>
+          <mo>=</mo>
+          <msup>
+            <mi>e</mi>
+            <mrow data-mjx-texclass="ORD">
+              <mo>&#x2212;</mo>
+              <mi>i</mi>
+              <mi>&#x3D5;</mi>
+              <mstyle scriptlevel="0">
+                <mspace width="0.167em"></mspace>
+              </mstyle>
+              <mrow data-mjx-texclass="ORD">
+                <mover>
+                  <mrow data-mjx-texclass="ORD">
+                    <mi mathvariant="bold">n</mi>
+                  </mrow>
+                  <mo stretchy="false">^</mo>
+                </mover>
+              </mrow>
+              <mo>&#x22C5;</mo>
+              <mrow data-mjx-texclass="ORD">
+                <mi mathvariant="bold">J</mi>
+              </mrow>
+              <mrow data-mjx-texclass="ORD">
+                <mo>/</mo>
+              </mrow>
+              <mi data-mjx-alternate="1">&#x210F;</mi>
+            </mrow>
+          </msup>
+        </mrow>
+      </mstyle>
+    </mrow>
+  </menclose>
+</math></div><p>Equivalently, the composition law for rotations about a fixed axis gives <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3D5;</mi>
+  <mo>+</mo>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">)</mo>
+</math>. Subtract <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">)</mo>
+</math>, divide by δφ and take the limit:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>i</mi>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mfrac>
+    <mrow>
+      <mi>d</mi>
+      <mrow data-mjx-texclass="ORD">
+        <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+      </mrow>
+    </mrow>
+    <mrow>
+      <mi>d</mi>
+      <mi>&#x3D5;</mi>
+    </mrow>
+  </mfrac>
+  <mo>=</mo>
+  <msub>
+    <mi>J</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mi>n</mi>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+    </mrow>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mn>0</mn>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mi>I</mi>
+  <mo>.</mo>
+</math></div><p>This is analogous to the Schrödinger equation for time evolution with a time-independent Hamiltonian. Here, however, the independent parameter is the rotation angle and the generator is angular momentum.</p>
+<div class="figure"><h3>Many small steps approach the exponential</h3><p class="small">Example: rotate a spin-up state about z by π. Each first-order step multiplies its amplitude by 1 − iπ/(2N). The exact answer is −i.</p><svg id="stepsPlot" viewBox="0 0 580 265" role="img" aria-label="Complex amplitude after successive first-order rotation steps"></svg><div class="controls"><div class="control"><label for="stepsN">Number of small steps N</label><output id="stepsOut"></output><input id="stepsN" type="range" min="1" max="100" value="8" step="1"></div></div><div class="readout" id="stepsRead" aria-live="polite"></div><p class="small">A finite number of truncated steps is not exactly unitary. The norm error tends to zero as N → ∞. The exponential itself is exactly unitary.</p></div><div class="quiz" data-q="2"></div></section>
+<section class="section" id="pauli"><h2><span class="num">4</span>Specialize to spin-½: where the Pauli matrices enter</h2><p>Now focus on the intrinsic spin of a spin-½ particle. There are two spin basis states, conventionally chosen as the eigenstates of S_z:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo stretchy="false">|</mo>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mo stretchy="false">&#x2191;</mo>
+    <mi>z</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mn>1</mn>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mo stretchy="false">&#x2193;</mo>
+    <mi>z</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mn>1</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>.</mo>
+</math></div><p>Because <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>S</mi>
+    <mi>z</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mstyle displaystyle="false" scriptlevel="0">
+    <mfrac>
+      <mi data-mjx-alternate="1">&#x210F;</mi>
+      <mn>2</mn>
+    </mfrac>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>S</mi>
+    <mi>z</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mo>&#x2212;</mo>
+  <mstyle displaystyle="false" scriptlevel="0">
+    <mfrac>
+      <mi data-mjx-alternate="1">&#x210F;</mi>
+      <mn>2</mn>
+    </mfrac>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>, the matrix representation of S_z is immediately</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>S</mi>
+    <mi>z</mi>
+  </msub>
+  <mo>=</mo>
+  <mfrac>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+    <mn>2</mn>
+  </mfrac>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mn>1</mn>
+        </mtd>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+        <mtd>
+          <mo>&#x2212;</mo>
+          <mn>1</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>.</mo>
+</math></div><p>The ladder operators satisfy <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>S</mi>
+    <mo>+</mo>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="0.278em"></mspace>
+  </mstyle>
+  <msub>
+    <mi>S</mi>
+    <mo>&#x2212;</mo>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>, and annihilate the upper and lower states respectively. Therefore</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>S</mi>
+    <mo>+</mo>
+  </msub>
+  <mo>=</mo>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+        <mtd>
+          <mn>1</mn>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <msub>
+    <mi>S</mi>
+    <mo>&#x2212;</mo>
+  </msub>
+  <mo>=</mo>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mn>1</mn>
+        </mtd>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>.</mo>
+</math></div><p>Using <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>S</mi>
+    <mi>x</mi>
+  </msub>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <msub>
+    <mi>S</mi>
+    <mo>+</mo>
+  </msub>
+  <mo>+</mo>
+  <msub>
+    <mi>S</mi>
+    <mo>&#x2212;</mo>
+  </msub>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>S</mi>
+    <mi>y</mi>
+  </msub>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <msub>
+    <mi>S</mi>
+    <mo>+</mo>
+  </msub>
+  <mo>&#x2212;</mo>
+  <msub>
+    <mi>S</mi>
+    <mo>&#x2212;</mo>
+  </msub>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mn>2</mn>
+  <mi>i</mi>
+  <mo stretchy="false">)</mo>
+</math>, we get</p><div class="triple"><div class="tile"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>S</mi>
+    <mi>x</mi>
+  </msub>
+  <mo>=</mo>
+  <mfrac>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+    <mn>2</mn>
+  </mfrac>
+  <munder>
+    <mrow data-mjx-texclass="OP">
+      <munder>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mn>1</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>1</mn>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mo>&#x23DF;</mo>
+      </munder>
+    </mrow>
+    <mrow data-mjx-texclass="ORD">
+      <msub>
+        <mi>&#x3C3;</mi>
+        <mi>x</mi>
+      </msub>
+    </mrow>
+  </munder>
+</math></div><div class="tile"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>S</mi>
+    <mi>y</mi>
+  </msub>
+  <mo>=</mo>
+  <mfrac>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+    <mn>2</mn>
+  </mfrac>
+  <munder>
+    <mrow data-mjx-texclass="OP">
+      <munder>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mo>&#x2212;</mo>
+                <mi>i</mi>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mi>i</mi>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mo>&#x23DF;</mo>
+      </munder>
+    </mrow>
+    <mrow data-mjx-texclass="ORD">
+      <msub>
+        <mi>&#x3C3;</mi>
+        <mi>y</mi>
+      </msub>
+    </mrow>
+  </munder>
+</math></div><div class="tile"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>S</mi>
+    <mi>z</mi>
+  </msub>
+  <mo>=</mo>
+  <mfrac>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+    <mn>2</mn>
+  </mfrac>
+  <munder>
+    <mrow data-mjx-texclass="OP">
+      <munder>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mn>1</mn>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mo>&#x2212;</mo>
+                <mn>1</mn>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mo>&#x23DF;</mo>
+      </munder>
+    </mrow>
+    <mrow data-mjx-texclass="ORD">
+      <msub>
+        <mi>&#x3C3;</mi>
+        <mi>z</mi>
+      </msub>
+    </mrow>
+  </munder>
+</math></div></div><div class="equation key"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">S</mi>
+  </mrow>
+  <mo>=</mo>
+  <mfrac>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+    <mn>2</mn>
+  </mfrac>
+  <mi mathvariant="bold-italic">&#x3C3;</mi>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mi mathvariant="bold-italic">&#x3C3;</mi>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>x</mi>
+  </msub>
+  <mo>,</mo>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>y</mi>
+  </msub>
+  <mo>,</mo>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>z</mi>
+  </msub>
+  <mo stretchy="false">)</mo>
+  <mo>.</mo>
+</math></div><p>The Pauli matrices are dimensionless, Hermitian matrices with eigenvalues ±1. The physical spin observables Sₓ, Sᵧ, S_z have eigenvalues ±ℏ/2.</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msubsup>
+    <mi>&#x3C3;</mi>
+    <mi>x</mi>
+    <mn>2</mn>
+  </msubsup>
+  <mo>=</mo>
+  <msubsup>
+    <mi>&#x3C3;</mi>
+    <mi>y</mi>
+    <mn>2</mn>
+  </msubsup>
+  <mo>=</mo>
+  <msubsup>
+    <mi>&#x3C3;</mi>
+    <mi>z</mi>
+    <mn>2</mn>
+  </msubsup>
+  <mo>=</mo>
+  <msub>
+    <mi>I</mi>
+    <mn>2</mn>
+  </msub>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>i</mi>
+  </msub>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>j</mi>
+  </msub>
+  <mo>+</mo>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>j</mi>
+  </msub>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>i</mi>
+  </msub>
+  <mo>=</mo>
+  <mn>2</mn>
+  <msub>
+    <mi>&#x3B4;</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>i</mi>
+      <mi>j</mi>
+    </mrow>
+  </msub>
+  <msub>
+    <mi>I</mi>
+    <mn>2</mn>
+  </msub>
+  <mo>.</mo>
+</math></div><p>Consequently, for any unit vector n̂, <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>&#x22C5;</mo>
+  <mi mathvariant="bold-italic">&#x3C3;</mi>
+  <msup>
+    <mo stretchy="false">)</mo>
+    <mn>2</mn>
+  </msup>
+  <mo>=</mo>
+  <msub>
+    <mi>I</mi>
+    <mn>2</mn>
+  </msub>
+</math>. This identity will simplify the exponential enormously.</p><div class="quiz" data-q="3"></div></section>
+<section class="section" id="euler"><h2><span class="num">5</span>Use Euler's identity to evaluate the matrix exponential</h2><p>For a spin-only rotation, replace the angular momentum generator in Section 3 by S = ℏσ/2:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>,</mo>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <msup>
+    <mi>e</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mo>&#x2212;</mo>
+      <mi>i</mi>
+      <mi>&#x3D5;</mi>
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mrow data-mjx-texclass="ORD">
+            <mi mathvariant="bold">n</mi>
+          </mrow>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+      <mo>&#x22C5;</mo>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">S</mi>
+      </mrow>
+      <mrow data-mjx-texclass="ORD">
+        <mo>/</mo>
+      </mrow>
+      <mi data-mjx-alternate="1">&#x210F;</mi>
+    </mrow>
+  </msup>
+  <mo>=</mo>
+  <msup>
+    <mi>e</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mo>&#x2212;</mo>
+      <mi>i</mi>
+      <mfrac>
+        <mi>&#x3D5;</mi>
+        <mn>2</mn>
+      </mfrac>
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mrow data-mjx-texclass="ORD">
+            <mi mathvariant="bold">n</mi>
+          </mrow>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+      <mo>&#x22C5;</mo>
+      <mi mathvariant="bold-italic">&#x3C3;</mi>
+    </mrow>
+  </msup>
+  <mo>.</mo>
+</math></div><p>Why does this exponential give cosine and sine? Euler's identity for a number is <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>e</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mo>&#x2212;</mo>
+      <mi>i</mi>
+      <mi>t</mi>
+    </mrow>
+  </msup>
+  <mo>=</mo>
+  <mi>cos</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mi>t</mi>
+  <mo>&#x2212;</mo>
+  <mi>i</mi>
+  <mi>sin</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mi>t</mi>
+</math>. For a matrix M with <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>M</mi>
+    <mn>2</mn>
+  </msup>
+  <mo>=</mo>
+  <mi>I</mi>
+</math>, the Taylor series has exactly the same even/odd pattern:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <msup>
+          <mi>e</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>&#x2212;</mo>
+            <mi>i</mi>
+            <mi>t</mi>
+            <mi>M</mi>
+          </mrow>
+        </msup>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mi>I</mi>
+        <mo>&#x2212;</mo>
+        <mi>i</mi>
+        <mi>t</mi>
+        <mi>M</mi>
+        <mo>+</mo>
+        <mfrac>
+          <mrow>
+            <mo stretchy="false">(</mo>
+            <mo>&#x2212;</mo>
+            <mi>i</mi>
+            <mi>t</mi>
+            <msup>
+              <mo stretchy="false">)</mo>
+              <mn>2</mn>
+            </msup>
+          </mrow>
+          <mrow>
+            <mn>2</mn>
+            <mo>!</mo>
+          </mrow>
+        </mfrac>
+        <msup>
+          <mi>M</mi>
+          <mn>2</mn>
+        </msup>
+        <mo>+</mo>
+        <mfrac>
+          <mrow>
+            <mo stretchy="false">(</mo>
+            <mo>&#x2212;</mo>
+            <mi>i</mi>
+            <mi>t</mi>
+            <msup>
+              <mo stretchy="false">)</mo>
+              <mn>3</mn>
+            </msup>
+          </mrow>
+          <mrow>
+            <mn>3</mn>
+            <mo>!</mo>
+          </mrow>
+        </mfrac>
+        <msup>
+          <mi>M</mi>
+          <mn>3</mn>
+        </msup>
+        <mo>+</mo>
+        <mo>&#x22EF;</mo>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mn>1</mn>
+          <mo>&#x2212;</mo>
+          <mfrac>
+            <msup>
+              <mi>t</mi>
+              <mn>2</mn>
+            </msup>
+            <mrow>
+              <mn>2</mn>
+              <mo>!</mo>
+            </mrow>
+          </mfrac>
+          <mo>+</mo>
+          <mfrac>
+            <msup>
+              <mi>t</mi>
+              <mn>4</mn>
+            </msup>
+            <mrow>
+              <mn>4</mn>
+              <mo>!</mo>
+            </mrow>
+          </mfrac>
+          <mo>&#x2212;</mo>
+          <mo>&#x22EF;</mo>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mi>I</mi>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mstyle scriptlevel="0">
+          <mspace width="1em"></mspace>
+        </mstyle>
+        <mo>&#x2212;</mo>
+        <mi>i</mi>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mi>t</mi>
+          <mo>&#x2212;</mo>
+          <mfrac>
+            <msup>
+              <mi>t</mi>
+              <mn>3</mn>
+            </msup>
+            <mrow>
+              <mn>3</mn>
+              <mo>!</mo>
+            </mrow>
+          </mfrac>
+          <mo>+</mo>
+          <mfrac>
+            <msup>
+              <mi>t</mi>
+              <mn>5</mn>
+            </msup>
+            <mrow>
+              <mn>5</mn>
+              <mo>!</mo>
+            </mrow>
+          </mfrac>
+          <mo>&#x2212;</mo>
+          <mo>&#x22EF;</mo>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mi>M</mi>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mi>cos</mi>
+        <mo data-mjx-texclass="NONE">&#x2061;</mo>
+        <mi>t</mi>
+        <mstyle scriptlevel="0">
+          <mspace width="0.167em"></mspace>
+        </mstyle>
+        <mi>I</mi>
+        <mo>&#x2212;</mo>
+        <mi>i</mi>
+        <mi>sin</mi>
+        <mo data-mjx-texclass="NONE">&#x2061;</mo>
+        <mi>t</mi>
+        <mstyle scriptlevel="0">
+          <mspace width="0.167em"></mspace>
+        </mstyle>
+        <mi>M</mi>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><p>Set <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>M</mi>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>&#x22C5;</mo>
+  <mi mathvariant="bold-italic">&#x3C3;</mi>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>t</mi>
+  <mo>=</mo>
+  <mi>&#x3D5;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+</math>. Because n̂ has unit length, M² = I. We obtain the formula used in the lecture's <em>Vector vs spinor</em> slide:</p><div class="equation key"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <menclose notation="box">
+    <mrow data-mjx-texclass="ORD">
+      <mstyle displaystyle="true" scriptlevel="0">
+        <mrow data-mjx-texclass="ORD">
+          <mrow data-mjx-texclass="ORD">
+            <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+          </mrow>
+          <mo stretchy="false">(</mo>
+          <mrow data-mjx-texclass="ORD">
+            <mover>
+              <mrow data-mjx-texclass="ORD">
+                <mi mathvariant="bold">n</mi>
+              </mrow>
+              <mo stretchy="false">^</mo>
+            </mover>
+          </mrow>
+          <mo>,</mo>
+          <mi>&#x3D5;</mi>
+          <mo stretchy="false">)</mo>
+          <mo>=</mo>
+          <mi>cos</mi>
+          <mo data-mjx-texclass="NONE">&#x2061;</mo>
+          <mfrac>
+            <mi>&#x3D5;</mi>
+            <mn>2</mn>
+          </mfrac>
+          <mstyle scriptlevel="0">
+            <mspace width="0.167em"></mspace>
+          </mstyle>
+          <msub>
+            <mi>I</mi>
+            <mn>2</mn>
+          </msub>
+          <mo>&#x2212;</mo>
+          <mi>i</mi>
+          <mi>sin</mi>
+          <mo data-mjx-texclass="NONE">&#x2061;</mo>
+          <mfrac>
+            <mi>&#x3D5;</mi>
+            <mn>2</mn>
+          </mfrac>
+          <mstyle scriptlevel="0">
+            <mspace width="0.167em"></mspace>
+          </mstyle>
+          <mrow data-mjx-texclass="ORD">
+            <mover>
+              <mrow data-mjx-texclass="ORD">
+                <mi mathvariant="bold">n</mi>
+              </mrow>
+              <mo stretchy="false">^</mo>
+            </mover>
+          </mrow>
+          <mo>&#x22C5;</mo>
+          <mi mathvariant="bold-italic">&#x3C3;</mi>
+        </mrow>
+      </mstyle>
+    </mrow>
+  </menclose>
+</math></div><p><strong>The half-angle comes from spin-½,</strong> through S = ℏσ/2. It does not mean the physical spin expectation vector rotates by half the angle.</p><div class="quiz" data-q="4"></div></section>
+<section class="section" id="xyz"><h2><span class="num">6</span>Just plug in the corresponding Pauli matrix</h2><p>There is no need to calculate three unrelated matrix exponentials. For rotations about x, y, and z, put the corresponding Pauli matrix into the same formula. Let <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>c</mi>
+  <mo>=</mo>
+  <mi>cos</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3D5;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+  <mo stretchy="false">)</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="0.278em"></mspace>
+  </mstyle>
+  <mi>s</mi>
+  <mo>=</mo>
+  <mi>sin</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3D5;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+  <mo stretchy="false">)</mo>
+</math>.</p><h3>Rotation around the x-axis</h3><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <msub>
+          <mrow data-mjx-texclass="ORD">
+            <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+          </mrow>
+          <mi>x</mi>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mi>&#x3D5;</mi>
+        <mo stretchy="false">)</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <msup>
+          <mi>e</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>&#x2212;</mo>
+            <mi>i</mi>
+            <mi>&#x3D5;</mi>
+            <msub>
+              <mi>&#x3C3;</mi>
+              <mi>x</mi>
+            </msub>
+            <mrow data-mjx-texclass="ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mo>=</mo>
+        <mi>c</mi>
+        <mi>I</mi>
+        <mo>&#x2212;</mo>
+        <mi>i</mi>
+        <mi>s</mi>
+        <msub>
+          <mi>&#x3C3;</mi>
+          <mi>x</mi>
+        </msub>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mi>c</mi>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mi>c</mi>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mo>&#x2212;</mo>
+        <mi>i</mi>
+        <mi>s</mi>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mn>1</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>1</mn>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <menclose notation="box">
+          <mrow data-mjx-texclass="ORD">
+            <mstyle displaystyle="true" scriptlevel="0">
+              <mrow data-mjx-texclass="ORD">
+                <mrow data-mjx-texclass="INNER">
+                  <mo data-mjx-texclass="OPEN">(</mo>
+                  <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+                    <mtr>
+                      <mtd>
+                        <mi>c</mi>
+                      </mtd>
+                      <mtd>
+                        <mo>&#x2212;</mo>
+                        <mi>i</mi>
+                        <mi>s</mi>
+                      </mtd>
+                    </mtr>
+                    <mtr>
+                      <mtd>
+                        <mo>&#x2212;</mo>
+                        <mi>i</mi>
+                        <mi>s</mi>
+                      </mtd>
+                      <mtd>
+                        <mi>c</mi>
+                      </mtd>
+                    </mtr>
+                  </mtable>
+                  <mo data-mjx-texclass="CLOSE">)</mo>
+                </mrow>
+              </mrow>
+            </mstyle>
+          </mrow>
+        </menclose>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><h3>Rotation around the y-axis</h3><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <msub>
+          <mrow data-mjx-texclass="ORD">
+            <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+          </mrow>
+          <mi>y</mi>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mi>&#x3D5;</mi>
+        <mo stretchy="false">)</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <msup>
+          <mi>e</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>&#x2212;</mo>
+            <mi>i</mi>
+            <mi>&#x3D5;</mi>
+            <msub>
+              <mi>&#x3C3;</mi>
+              <mi>y</mi>
+            </msub>
+            <mrow data-mjx-texclass="ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mo>=</mo>
+        <mi>c</mi>
+        <mi>I</mi>
+        <mo>&#x2212;</mo>
+        <mi>i</mi>
+        <mi>s</mi>
+        <msub>
+          <mi>&#x3C3;</mi>
+          <mi>y</mi>
+        </msub>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mi>c</mi>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mi>c</mi>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mo>&#x2212;</mo>
+        <mi>i</mi>
+        <mi>s</mi>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mo>&#x2212;</mo>
+                <mi>i</mi>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mi>i</mi>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <menclose notation="box">
+          <mrow data-mjx-texclass="ORD">
+            <mstyle displaystyle="true" scriptlevel="0">
+              <mrow data-mjx-texclass="ORD">
+                <mrow data-mjx-texclass="INNER">
+                  <mo data-mjx-texclass="OPEN">(</mo>
+                  <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+                    <mtr>
+                      <mtd>
+                        <mi>c</mi>
+                      </mtd>
+                      <mtd>
+                        <mo>&#x2212;</mo>
+                        <mi>s</mi>
+                      </mtd>
+                    </mtr>
+                    <mtr>
+                      <mtd>
+                        <mi>s</mi>
+                      </mtd>
+                      <mtd>
+                        <mi>c</mi>
+                      </mtd>
+                    </mtr>
+                  </mtable>
+                  <mo data-mjx-texclass="CLOSE">)</mo>
+                </mrow>
+              </mrow>
+            </mstyle>
+          </mrow>
+        </menclose>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><p class="small">Check the signs: (−i)(−i) = −1 and (−i)(i) = +1.</p><h3>Rotation around the z-axis</h3><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <msub>
+          <mrow data-mjx-texclass="ORD">
+            <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+          </mrow>
+          <mi>z</mi>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mi>&#x3D5;</mi>
+        <mo stretchy="false">)</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <msup>
+          <mi>e</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>&#x2212;</mo>
+            <mi>i</mi>
+            <mi>&#x3D5;</mi>
+            <msub>
+              <mi>&#x3C3;</mi>
+              <mi>z</mi>
+            </msub>
+            <mrow data-mjx-texclass="ORD">
+              <mo>/</mo>
+            </mrow>
+            <mn>2</mn>
+          </mrow>
+        </msup>
+        <mo>=</mo>
+        <mi>c</mi>
+        <mi>I</mi>
+        <mo>&#x2212;</mo>
+        <mi>i</mi>
+        <mi>s</mi>
+        <msub>
+          <mi>&#x3C3;</mi>
+          <mi>z</mi>
+        </msub>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mi>c</mi>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mi>c</mi>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mo>&#x2212;</mo>
+        <mi>i</mi>
+        <mi>s</mi>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mn>1</mn>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mo>&#x2212;</mo>
+                <mn>1</mn>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mi>c</mi>
+                <mo>&#x2212;</mo>
+                <mi>i</mi>
+                <mi>s</mi>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <mi>c</mi>
+                <mo>+</mo>
+                <mi>i</mi>
+                <mi>s</mi>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <menclose notation="box">
+          <mrow data-mjx-texclass="ORD">
+            <mstyle displaystyle="true" scriptlevel="0">
+              <mrow data-mjx-texclass="ORD">
+                <mrow data-mjx-texclass="INNER">
+                  <mo data-mjx-texclass="OPEN">(</mo>
+                  <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+                    <mtr>
+                      <mtd>
+                        <msup>
+                          <mi>e</mi>
+                          <mrow data-mjx-texclass="ORD">
+                            <mo>&#x2212;</mo>
+                            <mi>i</mi>
+                            <mi>&#x3D5;</mi>
+                            <mrow data-mjx-texclass="ORD">
+                              <mo>/</mo>
+                            </mrow>
+                            <mn>2</mn>
+                          </mrow>
+                        </msup>
+                      </mtd>
+                      <mtd>
+                        <mn>0</mn>
+                      </mtd>
+                    </mtr>
+                    <mtr>
+                      <mtd>
+                        <mn>0</mn>
+                      </mtd>
+                      <mtd>
+                        <msup>
+                          <mi>e</mi>
+                          <mrow data-mjx-texclass="ORD">
+                            <mi>i</mi>
+                            <mi>&#x3D5;</mi>
+                            <mrow data-mjx-texclass="ORD">
+                              <mo>/</mo>
+                            </mrow>
+                            <mn>2</mn>
+                          </mrow>
+                        </msup>
+                      </mtd>
+                    </mtr>
+                  </mtable>
+                  <mo data-mjx-texclass="CLOSE">)</mo>
+                </mrow>
+              </mrow>
+            </mstyle>
+          </mrow>
+        </menclose>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><p>In the z-basis, a z-rotation only changes the phases of the two amplitudes, not their magnitudes. The x- and y-rotation matrices can mix the amplitudes.</p>
+<div class="figure"><h3>Rotation operator explorer</h3><p>Choose a rotation axis, angle and initial state. Watch the actual matrix, the output spinor and the spin expectation direction change together.</p><div class="controls"><label for="axisSelect">Axis</label><select id="axisSelect"><option value="x">x</option><option value="y" selected>y</option><option value="z">z</option></select><label for="stateSelect">Initial state</label><select id="stateSelect"><option value="0">|0⟩ (+z)</option><option value="1">|1⟩ (−z)</option><option value="+">|+⟩ (+x)</option><option value="+i">|+i⟩ (+y)</option></select></div><div class="controls"><div class="control"><label for="rotAngle">Physical rotation angle φ</label><output id="rotOut"></output><input id="rotAngle" type="range" min="0" max="720" value="90" step="5"></div><button class="btn rotPreset" data-angle="90">90°</button><button class="btn rotPreset" data-angle="360">360°</button><button class="btn rotPreset" data-angle="720">720°</button></div><div class="split"><div class="tile"><p><strong>Rotation matrix</strong></p><div id="matrixOut" class="matrix"></div><p><strong>Output spinor</strong></p><div class="mono" id="stateOut"></div><p><strong>Spin expectation vector (in units of ℏ/2)</strong></p><div class="mono" id="blochOut"></div><p class="small" id="phaseOut"></p></div><div class="tile"><svg id="blochPlot" viewBox="0 0 320 255" role="img" aria-label="Initial and final spin expectation vectors in three dimensions"></svg><p class="small">Gray: initial direction. Teal: rotated direction. The arrow represents expectation values, not the spinor itself.</p></div></div><div class="readout"><p>Spin-up probability along z: <strong id="probZ"></strong></p><div class="bartrack"><div class="bar" id="probBar"></div></div><p>Spin-up probabilities along x and y: <strong id="probXY"></strong></p></div></div><div class="quiz" data-q="5"></div>
+<h3>Why 360° and 720° are different for the spinor</h3><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>,</mo>
+  <mn>2</mn>
+  <mi>&#x3C0;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mo>&#x2212;</mo>
+  <msub>
+    <mi>I</mi>
+    <mn>2</mn>
+  </msub>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>,</mo>
+  <mn>4</mn>
+  <mi>&#x3C0;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <msub>
+    <mi>I</mi>
+    <mn>2</mn>
+  </msub>
+  <mo>.</mo>
+</math></div><p>A 360° rotation changes the spinor to −|ψ⟩, while a 720° rotation restores the exact ket. A global minus sign does not change the probabilities of an isolated spin measurement, because the sign cancels between bra and ket. It can become observable as a relative phase in an interference experiment.</p><p>For example, rotate |0⟩ about y:</p><p>For a general normalized spinor <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>&#x3C7;</mi>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <mi>a</mi>
+  <mo>,</mo>
+  <mi>b</mi>
+  <msup>
+    <mo stretchy="false">)</mo>
+    <mi>T</mi>
+  </msup>
+</math>, multiplying the Pauli matrices between the bra and ket gives</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mfrac>
+    <mn>2</mn>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+  </mfrac>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">S</mi>
+  </mrow>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="OPEN">
+    <mo minsize="1.2em" maxsize="1.2em">(</mo>
+  </mrow>
+  <mn>2</mn>
+  <mi>Re</mi>
+  <mo stretchy="false">(</mo>
+  <msup>
+    <mi>a</mi>
+    <mo>&#x2217;</mo>
+  </msup>
+  <mi>b</mi>
+  <mo stretchy="false">)</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="0.167em"></mspace>
+  </mstyle>
+  <mn>2</mn>
+  <mi>Im</mi>
+  <mo stretchy="false">(</mo>
+  <msup>
+    <mi>a</mi>
+    <mo>&#x2217;</mo>
+  </msup>
+  <mi>b</mi>
+  <mo stretchy="false">)</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="0.167em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>a</mi>
+  <msup>
+    <mrow data-mjx-texclass="ORD">
+      <mo stretchy="false">|</mo>
+    </mrow>
+    <mn>2</mn>
+  </msup>
+  <mo>&#x2212;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>b</mi>
+  <msup>
+    <mrow data-mjx-texclass="ORD">
+      <mo stretchy="false">|</mo>
+    </mrow>
+    <mn>2</mn>
+  </msup>
+  <mrow data-mjx-texclass="CLOSE">
+    <mo minsize="1.2em" maxsize="1.2em">)</mo>
+  </mrow>
+  <mo>.</mo>
+</math></div><p>Now use <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>a</mi>
+  <mo>=</mo>
+  <mi>cos</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3D5;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+  <mo stretchy="false">)</mo>
+  <mo>,</mo>
+  <mtext>&#xA0;</mtext>
+  <mi>b</mi>
+  <mo>=</mo>
+  <mi>sin</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3D5;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+  <mo stretchy="false">)</mo>
+</math> and the double-angle identities.</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <mo stretchy="false">|</mo>
+        <msub>
+          <mi>&#x3C8;</mi>
+          <mi>R</mi>
+        </msub>
+        <mo fence="false" stretchy="false">&#x27E9;</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mi>cos</mi>
+        <mo data-mjx-texclass="NONE">&#x2061;</mo>
+        <mfrac>
+          <mi>&#x3D5;</mi>
+          <mn>2</mn>
+        </mfrac>
+        <mrow data-mjx-texclass="ORD">
+          <mo stretchy="false">|</mo>
+        </mrow>
+        <mn>0</mn>
+        <mo fence="false" stretchy="false">&#x27E9;</mo>
+        <mo>+</mo>
+        <mi>sin</mi>
+        <mo data-mjx-texclass="NONE">&#x2061;</mo>
+        <mfrac>
+          <mi>&#x3D5;</mi>
+          <mn>2</mn>
+        </mfrac>
+        <mrow data-mjx-texclass="ORD">
+          <mo stretchy="false">|</mo>
+        </mrow>
+        <mn>1</mn>
+        <mo fence="false" stretchy="false">&#x27E9;</mo>
+        <mo>,</mo>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <mfrac>
+          <mn>2</mn>
+          <mi data-mjx-alternate="1">&#x210F;</mi>
+        </mfrac>
+        <mo fence="false" stretchy="false">&#x27E8;</mo>
+        <mrow data-mjx-texclass="ORD">
+          <mi mathvariant="bold">S</mi>
+        </mrow>
+        <mo fence="false" stretchy="false">&#x27E9;</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mo stretchy="false">(</mo>
+        <mi>sin</mi>
+        <mo data-mjx-texclass="NONE">&#x2061;</mo>
+        <mi>&#x3D5;</mi>
+        <mo>,</mo>
+        <mstyle scriptlevel="0">
+          <mspace width="0.167em"></mspace>
+        </mstyle>
+        <mn>0</mn>
+        <mo>,</mo>
+        <mstyle scriptlevel="0">
+          <mspace width="0.167em"></mspace>
+        </mstyle>
+        <mi>cos</mi>
+        <mo data-mjx-texclass="NONE">&#x2061;</mo>
+        <mi>&#x3D5;</mi>
+        <mo stretchy="false">)</mo>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><p>The expectation vector turns through the full physical angle φ and returns after 360°. The quantum state transforms as a spinor; its three spin expectation values transform as an ordinary spatial vector.</p><details style="margin:12px 0"><summary style="cursor:pointer;font-weight:650;color:#28599b">Why does the expectation vector rotate by the full angle for any axis?</summary><p>The spin components obey the angular momentum commutation relations <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">[</mo>
+  <msub>
+    <mi>S</mi>
+    <mi>i</mi>
+  </msub>
+  <mo>,</mo>
+  <msub>
+    <mi>S</mi>
+    <mi>j</mi>
+  </msub>
+  <mo stretchy="false">]</mo>
+  <mo>=</mo>
+  <mi>i</mi>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <msub>
+    <mi>&#x3F5;</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>i</mi>
+      <mi>j</mi>
+      <mi>k</mi>
+    </mrow>
+  </msub>
+  <msub>
+    <mi>S</mi>
+    <mi>k</mi>
+  </msub>
+</math>. For a small rotation, the new expectation value of Sₖ is calculated using the transformed state:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <msup>
+          <mrow data-mjx-texclass="ORD">
+            <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+          </mrow>
+          <mo>&#x2020;</mo>
+        </msup>
+        <msub>
+          <mi>S</mi>
+          <mi>k</mi>
+        </msub>
+        <mrow data-mjx-texclass="ORD">
+          <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+        </mrow>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mi>I</mi>
+          <mo>+</mo>
+          <mfrac>
+            <mrow>
+              <mi>i</mi>
+              <mi>&#x3B4;</mi>
+              <mi>&#x3D5;</mi>
+            </mrow>
+            <mi data-mjx-alternate="1">&#x210F;</mi>
+          </mfrac>
+          <msub>
+            <mi>S</mi>
+            <mrow data-mjx-texclass="ORD">
+              <mrow data-mjx-texclass="ORD">
+                <mover>
+                  <mi>n</mi>
+                  <mo stretchy="false">^</mo>
+                </mover>
+              </mrow>
+            </mrow>
+          </msub>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <msub>
+          <mi>S</mi>
+          <mi>k</mi>
+        </msub>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mi>I</mi>
+          <mo>&#x2212;</mo>
+          <mfrac>
+            <mrow>
+              <mi>i</mi>
+              <mi>&#x3B4;</mi>
+              <mi>&#x3D5;</mi>
+            </mrow>
+            <mi data-mjx-alternate="1">&#x210F;</mi>
+          </mfrac>
+          <msub>
+            <mi>S</mi>
+            <mrow data-mjx-texclass="ORD">
+              <mrow data-mjx-texclass="ORD">
+                <mover>
+                  <mi>n</mi>
+                  <mo stretchy="false">^</mo>
+                </mover>
+              </mrow>
+            </mrow>
+          </msub>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mo>+</mo>
+        <mi>O</mi>
+        <mo stretchy="false">(</mo>
+        <mi>&#x3B4;</mi>
+        <msup>
+          <mi>&#x3D5;</mi>
+          <mn>2</mn>
+        </msup>
+        <mo stretchy="false">)</mo>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <msub>
+          <mi>S</mi>
+          <mi>k</mi>
+        </msub>
+        <mo>+</mo>
+        <mfrac>
+          <mrow>
+            <mi>i</mi>
+            <mi>&#x3B4;</mi>
+            <mi>&#x3D5;</mi>
+          </mrow>
+          <mi data-mjx-alternate="1">&#x210F;</mi>
+        </mfrac>
+        <mo stretchy="false">[</mo>
+        <msub>
+          <mi>S</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mrow data-mjx-texclass="ORD">
+              <mover>
+                <mi>n</mi>
+                <mo stretchy="false">^</mo>
+              </mover>
+            </mrow>
+          </mrow>
+        </msub>
+        <mo>,</mo>
+        <msub>
+          <mi>S</mi>
+          <mi>k</mi>
+        </msub>
+        <mo stretchy="false">]</mo>
+        <mo>+</mo>
+        <mi>O</mi>
+        <mo stretchy="false">(</mo>
+        <mi>&#x3B4;</mi>
+        <msup>
+          <mi>&#x3D5;</mi>
+          <mn>2</mn>
+        </msup>
+        <mo stretchy="false">)</mo>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><p>Using the commutator in each component gives</p><div class="equation key"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>&#x3B4;</mi>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">S</mi>
+  </mrow>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mi>&#x3B4;</mi>
+  <mi>&#x3D5;</mi>
+  <mstyle scriptlevel="0">
+    <mspace width="0.167em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>&#xD7;</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="bold">S</mi>
+  </mrow>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mi>O</mi>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B4;</mi>
+  <msup>
+    <mi>&#x3D5;</mi>
+    <mn>2</mn>
+  </msup>
+  <mo stretchy="false">)</mo>
+  <mo>.</mo>
+</math></div><p>This is precisely the same infinitesimal rotation law as the spatial arrow in Section 1. Composing these small rotations gives the usual finite spatial rotation of the spin expectation vector.</p></details><div class="quiz" data-q="6"></div></section>
+<section class="section" id="measure"><h2><span class="num">7</span>Rotation operators are not measurement operators</h2><p>The Pauli matrices represent normalized spin observables. They also generate spin rotations. These are two different roles of the same matrices:</p><div class="split"><div class="tile"><h3>Measure spin along n̂</h3><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>S</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mi>n</mi>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+    </mrow>
+  </msub>
+  <mo>=</mo>
+  <mfrac>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+    <mn>2</mn>
+  </mfrac>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>&#x22C5;</mo>
+  <mi mathvariant="bold-italic">&#x3C3;</mi>
+</math><p>Hermitian observable with possible outcomes ±ℏ/2.</p></div><div class="tile"><h3>Rotate spin around n̂</h3><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>,</mo>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <msup>
+    <mi>e</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mo>&#x2212;</mo>
+      <mi>i</mi>
+      <mi>&#x3D5;</mi>
+      <msub>
+        <mi>S</mi>
+        <mrow data-mjx-texclass="ORD">
+          <mrow data-mjx-texclass="ORD">
+            <mover>
+              <mi>n</mi>
+              <mo stretchy="false">^</mo>
+            </mover>
+          </mrow>
+        </mrow>
+      </msub>
+      <mrow data-mjx-texclass="ORD">
+        <mo>/</mo>
+      </mrow>
+      <mi data-mjx-alternate="1">&#x210F;</mi>
+    </mrow>
+  </msup>
+</math><p>Unitary transformation that changes the state while preserving its norm.</p></div></div><p>For example, if <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mi>a</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mi>b</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>, then the spin measurement basis depends on the direction of measurement. We can find the eigenstates directly from the Pauli matrices, or by rotating the z-basis.</p><div class="tablewrap"><table><thead><tr><th>Observable</th><th>Eigenket with eigenvalue +ℏ/2</th><th>Eigenket with eigenvalue −ℏ/2</th></tr></thead><tbody><tr><td>S_z</td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math></td></tr><tr><td>Sₓ</td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <msub>
+    <mo>+</mo>
+    <mi>x</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <msqrt>
+    <mn>2</mn>
+  </msqrt>
+</math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <msub>
+    <mo>&#x2212;</mo>
+    <mi>x</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>&#x2212;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <msqrt>
+    <mn>2</mn>
+  </msqrt>
+</math></td></tr><tr><td>Sᵧ</td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <msub>
+    <mo>+</mo>
+    <mi>y</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mi>i</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <msqrt>
+    <mn>2</mn>
+  </msqrt>
+</math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <msub>
+    <mo>&#x2212;</mo>
+    <mi>y</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>&#x2212;</mo>
+  <mi>i</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <msqrt>
+    <mn>2</mn>
+  </msqrt>
+</math></td></tr></tbody></table></div><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <mi>P</mi>
+        <mo stretchy="false">(</mo>
+        <mo>+</mo>
+        <mi>z</mi>
+        <mo stretchy="false">)</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mrow data-mjx-texclass="ORD">
+          <mo stretchy="false">|</mo>
+        </mrow>
+        <mi>a</mi>
+        <msup>
+          <mrow data-mjx-texclass="ORD">
+            <mo stretchy="false">|</mo>
+          </mrow>
+          <mn>2</mn>
+        </msup>
+        <mo>,</mo>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <mi>P</mi>
+        <mo stretchy="false">(</mo>
+        <mo>+</mo>
+        <mi>x</mi>
+        <mo stretchy="false">)</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mstyle displaystyle="false" scriptlevel="0">
+          <mfrac>
+            <mn>1</mn>
+            <mn>2</mn>
+          </mfrac>
+        </mstyle>
+        <mrow data-mjx-texclass="ORD">
+          <mo stretchy="false">|</mo>
+        </mrow>
+        <mi>a</mi>
+        <mo>+</mo>
+        <mi>b</mi>
+        <msup>
+          <mrow data-mjx-texclass="ORD">
+            <mo stretchy="false">|</mo>
+          </mrow>
+          <mn>2</mn>
+        </msup>
+        <mo>,</mo>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <mi>P</mi>
+        <mo stretchy="false">(</mo>
+        <mo>+</mo>
+        <mi>y</mi>
+        <mo stretchy="false">)</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mstyle displaystyle="false" scriptlevel="0">
+          <mfrac>
+            <mn>1</mn>
+            <mn>2</mn>
+          </mfrac>
+        </mstyle>
+        <mrow data-mjx-texclass="ORD">
+          <mo stretchy="false">|</mo>
+        </mrow>
+        <mi>a</mi>
+        <mo>&#x2212;</mo>
+        <mi>i</mi>
+        <mi>b</mi>
+        <msup>
+          <mrow data-mjx-texclass="ORD">
+            <mo stretchy="false">|</mo>
+          </mrow>
+          <mn>2</mn>
+        </msup>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><p>For instance, applying <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+    </mrow>
+    <mi>y</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3C0;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+  <mo stretchy="false">)</mo>
+</math> to |0⟩ gives |+ₓ⟩. Applying <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+    </mrow>
+    <mi>x</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mo>&#x2212;</mo>
+  <mi>&#x3C0;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+  <mo stretchy="false">)</mo>
+</math> to |0⟩ gives |+ᵧ⟩. A rotation about z cannot tilt an initially +z spin toward x or y: it only changes its global phase.</p><div class="note"><strong>Which axis?</strong> The axis about which we rotate is not necessarily the direction along which we want to measure spin. To turn +z into +x, rotate around y.</div><div class="quiz" data-q="7"></div></section>
+<section class="section" id="arbitrary"><h2><span class="num">8</span>Any rotation axis, and any measurement direction</h2><h3>A rotation about an arbitrary axis</h3><p>Let the axis have components <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <msub>
+    <mi>n</mi>
+    <mi>x</mi>
+  </msub>
+  <mo>,</mo>
+  <msub>
+    <mi>n</mi>
+    <mi>y</mi>
+  </msub>
+  <mo>,</mo>
+  <msub>
+    <mi>n</mi>
+    <mi>z</mi>
+  </msub>
+  <mo stretchy="false">)</mo>
+</math> with <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msubsup>
+    <mi>n</mi>
+    <mi>x</mi>
+    <mn>2</mn>
+  </msubsup>
+  <mo>+</mo>
+  <msubsup>
+    <mi>n</mi>
+    <mi>y</mi>
+    <mn>2</mn>
+  </msubsup>
+  <mo>+</mo>
+  <msubsup>
+    <mi>n</mi>
+    <mi>z</mi>
+    <mn>2</mn>
+  </msubsup>
+  <mo>=</mo>
+  <mn>1</mn>
+</math>. The corresponding matrix is obtained by plugging in the Pauli matrices:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>&#x22C5;</mo>
+  <mi mathvariant="bold-italic">&#x3C3;</mi>
+  <mo>=</mo>
+  <msub>
+    <mi>n</mi>
+    <mi>x</mi>
+  </msub>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>x</mi>
+  </msub>
+  <mo>+</mo>
+  <msub>
+    <mi>n</mi>
+    <mi>y</mi>
+  </msub>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>y</mi>
+  </msub>
+  <mo>+</mo>
+  <msub>
+    <mi>n</mi>
+    <mi>z</mi>
+  </msub>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>z</mi>
+  </msub>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <msub>
+            <mi>n</mi>
+            <mi>z</mi>
+          </msub>
+        </mtd>
+        <mtd>
+          <msub>
+            <mi>n</mi>
+            <mi>x</mi>
+          </msub>
+          <mo>&#x2212;</mo>
+          <mi>i</mi>
+          <msub>
+            <mi>n</mi>
+            <mi>y</mi>
+          </msub>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <msub>
+            <mi>n</mi>
+            <mi>x</mi>
+          </msub>
+          <mo>+</mo>
+          <mi>i</mi>
+          <msub>
+            <mi>n</mi>
+            <mi>y</mi>
+          </msub>
+        </mtd>
+        <mtd>
+          <mo>&#x2212;</mo>
+          <msub>
+            <mi>n</mi>
+            <mi>z</mi>
+          </msub>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>.</mo>
+</math></div><div class="equation key"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>,</mo>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mi>c</mi>
+          <mo>&#x2212;</mo>
+          <mi>i</mi>
+          <msub>
+            <mi>n</mi>
+            <mi>z</mi>
+          </msub>
+          <mi>s</mi>
+        </mtd>
+        <mtd>
+          <mo>&#x2212;</mo>
+          <mi>i</mi>
+          <mi>s</mi>
+          <mo stretchy="false">(</mo>
+          <msub>
+            <mi>n</mi>
+            <mi>x</mi>
+          </msub>
+          <mo>&#x2212;</mo>
+          <mi>i</mi>
+          <msub>
+            <mi>n</mi>
+            <mi>y</mi>
+          </msub>
+          <mo stretchy="false">)</mo>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mo>&#x2212;</mo>
+          <mi>i</mi>
+          <mi>s</mi>
+          <mo stretchy="false">(</mo>
+          <msub>
+            <mi>n</mi>
+            <mi>x</mi>
+          </msub>
+          <mo>+</mo>
+          <mi>i</mi>
+          <msub>
+            <mi>n</mi>
+            <mi>y</mi>
+          </msub>
+          <mo stretchy="false">)</mo>
+        </mtd>
+        <mtd>
+          <mi>c</mi>
+          <mo>+</mo>
+          <mi>i</mi>
+          <msub>
+            <mi>n</mi>
+            <mi>z</mi>
+          </msub>
+          <mi>s</mi>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>.</mo>
+</math></div><p>Here φ is the angle of rotation, and c = cos(φ/2), s = sin(φ/2). If we know the axis and the angle, we have the entire rotation operator.</p>
+<h3>Find the eigenspinor for spin measured along an arbitrary direction</h3><p>Now consider a different problem, as in the lecture's <em>Eigenspinor for a spin observable</em> slide. A measurement direction is specified by a polar angle θ and an azimuthal angle φ:</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <mi>sin</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mi>&#x3B8;</mi>
+  <mi>cos</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mi>&#x3D5;</mi>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="0.167em"></mspace>
+  </mstyle>
+  <mi>sin</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mi>&#x3B8;</mi>
+  <mi>sin</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mi>&#x3D5;</mi>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="0.167em"></mspace>
+  </mstyle>
+  <mi>cos</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mi>&#x3B8;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>.</mo>
+</math></div><p>We want a normalized spinor χ satisfying <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>&#x22C5;</mo>
+  <mi mathvariant="bold-italic">&#x3C3;</mi>
+  <mo stretchy="false">)</mo>
+  <mi>&#x3C7;</mi>
+  <mo>=</mo>
+  <mi>&#x3C7;</mi>
+</math>. Start with the +1 eigenstate of σ_z, |0⟩. Rotate about y by θ to tilt it, then about z by φ to reach n̂.</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <mi>&#x3C7;</mi>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <msub>
+          <mrow data-mjx-texclass="ORD">
+            <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+          </mrow>
+          <mi>z</mi>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mi>&#x3D5;</mi>
+        <mo stretchy="false">)</mo>
+        <msub>
+          <mrow data-mjx-texclass="ORD">
+            <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+          </mrow>
+          <mi>y</mi>
+        </msub>
+        <mo stretchy="false">(</mo>
+        <mi>&#x3B8;</mi>
+        <mo stretchy="false">)</mo>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mn>1</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <msup>
+                  <mi>e</mi>
+                  <mrow data-mjx-texclass="ORD">
+                    <mo>&#x2212;</mo>
+                    <mi>i</mi>
+                    <mi>&#x3D5;</mi>
+                    <mrow data-mjx-texclass="ORD">
+                      <mo>/</mo>
+                    </mrow>
+                    <mn>2</mn>
+                  </mrow>
+                </msup>
+              </mtd>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+              <mtd>
+                <msup>
+                  <mi>e</mi>
+                  <mrow data-mjx-texclass="ORD">
+                    <mi>i</mi>
+                    <mi>&#x3D5;</mi>
+                    <mrow data-mjx-texclass="ORD">
+                      <mo>/</mo>
+                    </mrow>
+                    <mn>2</mn>
+                  </mrow>
+                </msup>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mi>cos</mi>
+                <mo data-mjx-texclass="NONE">&#x2061;</mo>
+                <mfrac>
+                  <mi>&#x3B8;</mi>
+                  <mn>2</mn>
+                </mfrac>
+              </mtd>
+              <mtd>
+                <mo>&#x2212;</mo>
+                <mi>sin</mi>
+                <mo data-mjx-texclass="NONE">&#x2061;</mo>
+                <mfrac>
+                  <mi>&#x3B8;</mi>
+                  <mn>2</mn>
+                </mfrac>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mi>sin</mi>
+                <mo data-mjx-texclass="NONE">&#x2061;</mo>
+                <mfrac>
+                  <mi>&#x3B8;</mi>
+                  <mn>2</mn>
+                </mfrac>
+              </mtd>
+              <mtd>
+                <mi>cos</mi>
+                <mo data-mjx-texclass="NONE">&#x2061;</mo>
+                <mfrac>
+                  <mi>&#x3B8;</mi>
+                  <mn>2</mn>
+                </mfrac>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <mn>1</mn>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd></mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mrow data-mjx-texclass="INNER">
+          <mo data-mjx-texclass="OPEN">(</mo>
+          <mtable columnalign="center" columnspacing="1em" rowspacing="4pt">
+            <mtr>
+              <mtd>
+                <msup>
+                  <mi>e</mi>
+                  <mrow data-mjx-texclass="ORD">
+                    <mo>&#x2212;</mo>
+                    <mi>i</mi>
+                    <mi>&#x3D5;</mi>
+                    <mrow data-mjx-texclass="ORD">
+                      <mo>/</mo>
+                    </mrow>
+                    <mn>2</mn>
+                  </mrow>
+                </msup>
+                <mi>cos</mi>
+                <mo data-mjx-texclass="NONE">&#x2061;</mo>
+                <mfrac>
+                  <mi>&#x3B8;</mi>
+                  <mn>2</mn>
+                </mfrac>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <msup>
+                  <mi>e</mi>
+                  <mrow data-mjx-texclass="ORD">
+                    <mi>i</mi>
+                    <mi>&#x3D5;</mi>
+                    <mrow data-mjx-texclass="ORD">
+                      <mo>/</mo>
+                    </mrow>
+                    <mn>2</mn>
+                  </mrow>
+                </msup>
+                <mi>sin</mi>
+                <mo data-mjx-texclass="NONE">&#x2061;</mo>
+                <mfrac>
+                  <mi>&#x3B8;</mi>
+                  <mn>2</mn>
+                </mfrac>
+              </mtd>
+            </mtr>
+          </mtable>
+          <mo data-mjx-texclass="CLOSE">)</mo>
+        </mrow>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><p>Remove the common global phase e<sup>−iφ/2</sup>. A convenient pair of orthonormal eigenstates is</p><div class="equation key"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+    <mtr>
+      <mtd>
+        <mo stretchy="false">|</mo>
+        <msub>
+          <mo>+</mo>
+          <mrow data-mjx-texclass="ORD">
+            <mrow data-mjx-texclass="ORD">
+              <mover>
+                <mi>n</mi>
+                <mo stretchy="false">^</mo>
+              </mover>
+            </mrow>
+          </mrow>
+        </msub>
+        <mo fence="false" stretchy="false">&#x27E9;</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mi>cos</mi>
+        <mo data-mjx-texclass="NONE">&#x2061;</mo>
+        <mfrac>
+          <mi>&#x3B8;</mi>
+          <mn>2</mn>
+        </mfrac>
+        <mrow data-mjx-texclass="ORD">
+          <mo stretchy="false">|</mo>
+        </mrow>
+        <mn>0</mn>
+        <mo fence="false" stretchy="false">&#x27E9;</mo>
+        <mo>+</mo>
+        <msup>
+          <mi>e</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mi>i</mi>
+            <mi>&#x3D5;</mi>
+          </mrow>
+        </msup>
+        <mi>sin</mi>
+        <mo data-mjx-texclass="NONE">&#x2061;</mo>
+        <mfrac>
+          <mi>&#x3B8;</mi>
+          <mn>2</mn>
+        </mfrac>
+        <mrow data-mjx-texclass="ORD">
+          <mo stretchy="false">|</mo>
+        </mrow>
+        <mn>1</mn>
+        <mo fence="false" stretchy="false">&#x27E9;</mo>
+        <mo>,</mo>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <mo stretchy="false">|</mo>
+        <msub>
+          <mo>&#x2212;</mo>
+          <mrow data-mjx-texclass="ORD">
+            <mrow data-mjx-texclass="ORD">
+              <mover>
+                <mi>n</mi>
+                <mo stretchy="false">^</mo>
+              </mover>
+            </mrow>
+          </mrow>
+        </msub>
+        <mo fence="false" stretchy="false">&#x27E9;</mo>
+      </mtd>
+      <mtd>
+        <mi></mi>
+        <mo>=</mo>
+        <mo>&#x2212;</mo>
+        <msup>
+          <mi>e</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>&#x2212;</mo>
+            <mi>i</mi>
+            <mi>&#x3D5;</mi>
+          </mrow>
+        </msup>
+        <mi>sin</mi>
+        <mo data-mjx-texclass="NONE">&#x2061;</mo>
+        <mfrac>
+          <mi>&#x3B8;</mi>
+          <mn>2</mn>
+        </mfrac>
+        <mrow data-mjx-texclass="ORD">
+          <mo stretchy="false">|</mo>
+        </mrow>
+        <mn>0</mn>
+        <mo fence="false" stretchy="false">&#x27E9;</mo>
+        <mo>+</mo>
+        <mi>cos</mi>
+        <mo data-mjx-texclass="NONE">&#x2061;</mo>
+        <mfrac>
+          <mi>&#x3B8;</mi>
+          <mn>2</mn>
+        </mfrac>
+        <mrow data-mjx-texclass="ORD">
+          <mo stretchy="false">|</mo>
+        </mrow>
+        <mn>1</mn>
+        <mo fence="false" stretchy="false">&#x27E9;</mo>
+        <mo>.</mo>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><p>Each is an eigenspinor of <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mrow data-mjx-texclass="ORD">
+        <mover>
+          <mi>n</mi>
+          <mo stretchy="false">^</mo>
+        </mover>
+      </mrow>
+    </mrow>
+  </msub>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>&#x22C5;</mo>
+  <mi mathvariant="bold-italic">&#x3C3;</mi>
+</math> with eigenvalue +1 or −1 respectively, corresponding to physical spin ±ℏ/2. To see why the rotation method works, let <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>U</mi>
+  <mo>=</mo>
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+    </mrow>
+    <mi>z</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3D5;</mi>
+  <mo stretchy="false">)</mo>
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+    </mrow>
+    <mi>y</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B8;</mi>
+  <mo stretchy="false">)</mo>
+</math>. Then</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>U</mi>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>z</mi>
+  </msub>
+  <msup>
+    <mi>U</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mover>
+      <mrow data-mjx-texclass="ORD">
+        <mi mathvariant="bold">n</mi>
+      </mrow>
+      <mo stretchy="false">^</mo>
+    </mover>
+  </mrow>
+  <mo>&#x22C5;</mo>
+  <mi mathvariant="bold-italic">&#x3C3;</mi>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mo stretchy="false">(</mo>
+  <mi>U</mi>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>z</mi>
+  </msub>
+  <msup>
+    <mi>U</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mo stretchy="false">)</mo>
+  <mi>U</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mi>U</mi>
+  <msub>
+    <mi>&#x3C3;</mi>
+    <mi>z</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mi>U</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>.</mo>
+</math></div><p>So the rotated state is indeed the +1 eigenstate of the rotated observable. Similarly, U|1⟩ is the −1 eigenstate, up to phase.</p><div class="figure"><h3>Build a measurement direction</h3><div class="controls"><div class="control"><label for="polar">Polar angle θ</label><output id="polarOut"></output><input id="polar" type="range" min="0" max="180" value="60" step="5"></div><div class="control"><label for="azimuth">Azimuthal angle φ</label><output id="azOut"></output><input id="azimuth" type="range" min="0" max="360" value="45" step="5"></div></div><div class="split"><div class="tile"><svg id="dirPlot" viewBox="0 0 320 255" role="img" aria-label="First rotate toward the x-axis and then around z to the measurement direction"></svg><p class="small">Gray: +z. Blue: after the y rotation. Teal: final direction n̂.</p></div><div class="tile"><p><strong>Direction n̂</strong></p><p class="mono" id="dirOut"></p><p><strong>+1 eigenspinor of σₙ</strong></p><p class="mono" id="eigOut"></p><p><strong>−1 eigenspinor of σₙ</strong></p><p class="mono" id="eigMinus"></p><p><strong>If the initial state is |0⟩, what is P(+n̂)?</strong></p><p id="dirProb"></p><div class="bartrack"><div class="bar" id="dirBar"></div></div><p class="small">The measurement probability is cos²(θ/2); the azimuth changes the relative phase, not this probability.</p></div></div></div><div class="quiz" data-q="8"></div>
+<h3>Successive rotations and Euler angles</h3><p>Euler's <em>identity</em> evaluated a matrix exponential in Section 5. Euler <em>angles</em> instead describe an orientation by successive rotations. For a fixed-axis z–y–z convention, the spinor unitary is</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>U</mi>
+  <mo>=</mo>
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+    </mrow>
+    <mi>z</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B1;</mi>
+  <mo stretchy="false">)</mo>
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+    </mrow>
+    <mi>y</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B2;</mi>
+  <mo stretchy="false">)</mo>
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+    </mrow>
+    <mi>z</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B3;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>.</mo>
+</math></div><p>The rightmost operator acts first. Writing out the product explicitly gives</p><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>U</mi>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <msup>
+            <mi>e</mi>
+            <mrow data-mjx-texclass="ORD">
+              <mo>&#x2212;</mo>
+              <mi>i</mi>
+              <mo stretchy="false">(</mo>
+              <mi>&#x3B1;</mi>
+              <mo>+</mo>
+              <mi>&#x3B3;</mi>
+              <mo stretchy="false">)</mo>
+              <mrow data-mjx-texclass="ORD">
+                <mo>/</mo>
+              </mrow>
+              <mn>2</mn>
+            </mrow>
+          </msup>
+          <mi>cos</mi>
+          <mo data-mjx-texclass="NONE">&#x2061;</mo>
+          <mo stretchy="false">(</mo>
+          <mi>&#x3B2;</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>/</mo>
+          </mrow>
+          <mn>2</mn>
+          <mo stretchy="false">)</mo>
+        </mtd>
+        <mtd>
+          <mo>&#x2212;</mo>
+          <msup>
+            <mi>e</mi>
+            <mrow data-mjx-texclass="ORD">
+              <mo>&#x2212;</mo>
+              <mi>i</mi>
+              <mo stretchy="false">(</mo>
+              <mi>&#x3B1;</mi>
+              <mo>&#x2212;</mo>
+              <mi>&#x3B3;</mi>
+              <mo stretchy="false">)</mo>
+              <mrow data-mjx-texclass="ORD">
+                <mo>/</mo>
+              </mrow>
+              <mn>2</mn>
+            </mrow>
+          </msup>
+          <mi>sin</mi>
+          <mo data-mjx-texclass="NONE">&#x2061;</mo>
+          <mo stretchy="false">(</mo>
+          <mi>&#x3B2;</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>/</mo>
+          </mrow>
+          <mn>2</mn>
+          <mo stretchy="false">)</mo>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <msup>
+            <mi>e</mi>
+            <mrow data-mjx-texclass="ORD">
+              <mi>i</mi>
+              <mo stretchy="false">(</mo>
+              <mi>&#x3B1;</mi>
+              <mo>&#x2212;</mo>
+              <mi>&#x3B3;</mi>
+              <mo stretchy="false">)</mo>
+              <mrow data-mjx-texclass="ORD">
+                <mo>/</mo>
+              </mrow>
+              <mn>2</mn>
+            </mrow>
+          </msup>
+          <mi>sin</mi>
+          <mo data-mjx-texclass="NONE">&#x2061;</mo>
+          <mo stretchy="false">(</mo>
+          <mi>&#x3B2;</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>/</mo>
+          </mrow>
+          <mn>2</mn>
+          <mo stretchy="false">)</mo>
+        </mtd>
+        <mtd>
+          <msup>
+            <mi>e</mi>
+            <mrow data-mjx-texclass="ORD">
+              <mi>i</mi>
+              <mo stretchy="false">(</mo>
+              <mi>&#x3B1;</mi>
+              <mo>+</mo>
+              <mi>&#x3B3;</mi>
+              <mo stretchy="false">)</mo>
+              <mrow data-mjx-texclass="ORD">
+                <mo>/</mo>
+              </mrow>
+              <mn>2</mn>
+            </mrow>
+          </msup>
+          <mi>cos</mi>
+          <mo data-mjx-texclass="NONE">&#x2061;</mo>
+          <mo stretchy="false">(</mo>
+          <mi>&#x3B2;</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>/</mo>
+          </mrow>
+          <mn>2</mn>
+          <mo stretchy="false">)</mo>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>.</mo>
+</math></div><p>Two angles suffice to specify the direction of the spin expectation vector; three angles are needed for a general rotation of an orientation. In general, rotations around different axes do not commute. For example, applying x then z to |0⟩ through 90° is not the same as applying z then x. Matrix multiplication retains this order.</p><div class="quiz" data-q="9"></div></section>
+<section class="section" id="summary"><h2>Summary</h2><div class="equation key"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <munder>
+    <mrow data-mjx-texclass="OP">
+      <munder>
+        <mrow>
+          <mi>I</mi>
+          <mo>&#x2212;</mo>
+          <mfrac>
+            <mrow>
+              <mi>i</mi>
+              <mi>&#x3B4;</mi>
+              <mi>&#x3D5;</mi>
+            </mrow>
+            <mi data-mjx-alternate="1">&#x210F;</mi>
+          </mfrac>
+          <msub>
+            <mi>J</mi>
+            <mrow data-mjx-texclass="ORD">
+              <mrow data-mjx-texclass="ORD">
+                <mover>
+                  <mi>n</mi>
+                  <mo stretchy="false">^</mo>
+                </mover>
+              </mrow>
+            </mrow>
+          </msub>
+        </mrow>
+        <mo>&#x23DF;</mo>
+      </munder>
+    </mrow>
+    <mrow data-mjx-texclass="ORD">
+      <mtext>infinitesimal</mtext>
+    </mrow>
+  </munder>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <mo stretchy="false">&#x27F6;</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <munder>
+    <mrow data-mjx-texclass="OP">
+      <munder>
+        <msup>
+          <mi>e</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>&#x2212;</mo>
+            <mi>i</mi>
+            <mi>&#x3D5;</mi>
+            <msub>
+              <mi>J</mi>
+              <mrow data-mjx-texclass="ORD">
+                <mrow data-mjx-texclass="ORD">
+                  <mover>
+                    <mi>n</mi>
+                    <mo stretchy="false">^</mo>
+                  </mover>
+                </mrow>
+              </mrow>
+            </msub>
+            <mrow data-mjx-texclass="ORD">
+              <mo>/</mo>
+            </mrow>
+            <mi data-mjx-alternate="1">&#x210F;</mi>
+          </mrow>
+        </msup>
+        <mo>&#x23DF;</mo>
+      </munder>
+    </mrow>
+    <mrow data-mjx-texclass="ORD">
+      <mtext>finite rotation</mtext>
+    </mrow>
+  </munder>
+</math></div><div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <munder>
+    <mrow data-mjx-texclass="OP">
+      <munder>
+        <mrow>
+          <mrow data-mjx-texclass="ORD">
+            <mi mathvariant="bold">S</mi>
+          </mrow>
+          <mo>=</mo>
+          <mfrac>
+            <mi data-mjx-alternate="1">&#x210F;</mi>
+            <mn>2</mn>
+          </mfrac>
+          <mi mathvariant="bold-italic">&#x3C3;</mi>
+        </mrow>
+        <mo>&#x23DF;</mo>
+      </munder>
+    </mrow>
+    <mrow data-mjx-texclass="ORD">
+      <mtext>spin&#xA0;</mtext>
+      <mn>1</mn>
+      <mrow data-mjx-texclass="ORD">
+        <mo>/</mo>
+      </mrow>
+      <mn>2</mn>
+    </mrow>
+  </munder>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <mo stretchy="false">&#x27F6;</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <munder>
+    <mrow data-mjx-texclass="OP">
+      <munder>
+        <mrow>
+          <mrow data-mjx-texclass="ORD">
+            <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">D</mi>
+          </mrow>
+          <mo stretchy="false">(</mo>
+          <mrow data-mjx-texclass="ORD">
+            <mover>
+              <mrow data-mjx-texclass="ORD">
+                <mi mathvariant="bold">n</mi>
+              </mrow>
+              <mo stretchy="false">^</mo>
+            </mover>
+          </mrow>
+          <mo>,</mo>
+          <mi>&#x3D5;</mi>
+          <mo stretchy="false">)</mo>
+          <mo>=</mo>
+          <mi>cos</mi>
+          <mo data-mjx-texclass="NONE">&#x2061;</mo>
+          <mfrac>
+            <mi>&#x3D5;</mi>
+            <mn>2</mn>
+          </mfrac>
+          <mi>I</mi>
+          <mo>&#x2212;</mo>
+          <mi>i</mi>
+          <mi>sin</mi>
+          <mo data-mjx-texclass="NONE">&#x2061;</mo>
+          <mfrac>
+            <mi>&#x3D5;</mi>
+            <mn>2</mn>
+          </mfrac>
+          <mrow data-mjx-texclass="ORD">
+            <mover>
+              <mrow data-mjx-texclass="ORD">
+                <mi mathvariant="bold">n</mi>
+              </mrow>
+              <mo stretchy="false">^</mo>
+            </mover>
+          </mrow>
+          <mo>&#x22C5;</mo>
+          <mi mathvariant="bold-italic">&#x3C3;</mi>
+        </mrow>
+        <mo>&#x23DF;</mo>
+      </munder>
+    </mrow>
+    <mrow data-mjx-texclass="ORD">
+      <mtext>plug in Pauli matrices</mtext>
+    </mrow>
+  </munder>
+</math></div><p>To derive a spin rotation matrix, identify the generator, exponentiate it, use the even/odd Taylor-series identity, and substitute the corresponding Pauli matrix. To construct a spin measurement eigenstate in another direction, rotate the z-basis in the appropriate order.</p><div class="tablewrap"><table><thead><tr><th>Object</th><th>Meaning</th></tr></thead><tbody><tr><td>Jₙ or Sₙ</td><td>Hermitian angular momentum generator</td></tr><tr><td>σₙ</td><td>Dimensionless normalized spin observable with eigenvalues ±1</td></tr><tr><td>𝒟(n̂, φ)</td><td>Unitary finite rotation through physical angle φ</td></tr><tr><td>|±ₙ⟩</td><td>Spin measurement eigenstates along direction n̂</td></tr></tbody></table></div><button class="btn" id="backTop">Back to top</button></section></main><footer class="course-license-footer"><span>Educational content</span><div class="course-license-links"><a class="course-license-badge" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a href="/quantum-mechanics-lessons/license.html">Scope and third-party exceptions ↗</a></div><a href="#">Back to top ↑</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), rad=Math.PI/180, clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), fmt=x=>Math.abs(x)<.0005?'0':Number(x.toFixed(3)).toString(), C=(r=0,i=0)=>[r,i], plus=(a,b)=>C(a[0]+b[0],a[1]+b[1]), times=(a,b)=>C(a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]), abs2=a=>a[0]**2+a[1]**2, conj=a=>C(a[0],-a[1]), cf=a=>Math.abs(a[1])<.0005?fmt(a[0]):Math.abs(a[0])<.0005?fmt(a[1])+'i':fmt(a[0])+(a[1]<0?' − ':' + ')+fmt(Math.abs(a[1]))+'i';
+const color={blue:'#28599b',teal:'#147d78',orange:'#ac6718',gray:'#94a5b6',ink:'#23334a'};
+const ln=(a,b,stroke,w=1.6,dash='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${stroke}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linecap="round"/>`;
+const dot=(p,r,fill)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${fill}"/>`;
+const label=(p,t,fill=color.ink,anchor='start')=>`<text x="${p[0]}" y="${p[1]}" fill="${fill}" font-size="12" font-family="system-ui" text-anchor="${anchor}">${t}</text>`;
+function arrow(a,b,stroke,w=2.5){const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);if(d<1)return dot(b,3,stroke);const ux=dx/d,uy=dy/d,h=Math.min(10,d*.35),v=h*.43;return ln(a,b,stroke,w)+`<path d="M${b[0]} ${b[1]} L${b[0]-h*ux-v*uy} ${b[1]-h*uy+v*ux} L${b[0]-h*ux+v*uy} ${b[1]-h*uy-v*ux} Z" fill="${stroke}"/>`;}
+function geom(){let deg=+$('smallAngle').value,t=deg*rad,o=[188,213],r=126,a=[o[0]+r,o[1]],b=[o[0]+r*Math.cos(t),o[1]-r*Math.sin(t)],c=[a[0],a[1]-r*t];$('smallOut').textContent=deg+'°';$('geom').innerHTML=ln([43,o[1]],[533,o[1]],'#ccd6df')+ln([o[0],18],[o[0],239],'#ccd6df')+label([540,o[1]+4],'x')+label([o[0]+7,18],'y')+`<path d="M${a[0]} ${a[1]} A${r} ${r} 0 0 0 ${b[0]} ${b[1]}" stroke="${color.teal}" stroke-width="2" fill="none" stroke-dasharray="4 4"/>`+arrow(o,a,color.gray)+arrow(o,b,color.teal)+arrow(a,c,color.orange)+ln(b,c,color.orange,1.1,'3 3')+dot(b,4,color.teal)+dot(c,4,color.orange)+label([363,42],'Exact rotation',color.teal)+ln([344,38],[358,38],color.teal,3)+label([363,63],'First-order displacement',color.orange)+ln([344,59],[358,59],color.orange,3)+label([363,84],'Original arrow',color.gray)+ln([344,80],[358,80],color.gray,3)+label([o[0]+r+8,o[1]+19],'initial');$('geomRead').textContent=`Exact position: (${fmt(Math.cos(t))}, ${fmt(Math.sin(t))}); first order: (1, ${fmt(t)}). Error in units of initial length: ${fmt(Math.hypot(1-Math.cos(t),t-Math.sin(t)))}.`;}
+$('smallAngle').addEventListener('input',geom);$('smallPreset').onclick=()=>{$('smallAngle').value=3;geom()};geom();
+function steps(){let N=+$('stepsN').value,o=[200,73],scale=74,a=C(1),pts=[a],f=C(1,-Math.PI/(2*N));for(let k=0;k<N;k++){a=times(a,f);pts.push(a)}let p=z=>[o[0]+scale*z[0],o[1]-scale*z[1]];let ex=p(C(0,-1)),end=p(a);$('stepsOut').textContent=N;$('stepsPlot').innerHTML=ln([25,o[1]],[390,o[1]],'#cbd6df')+ln([o[0],12],[o[0],249],'#cbd6df')+`<circle cx="${o[0]}" cy="${o[1]}" r="${scale}" stroke="#d8e1e8" fill="none" stroke-dasharray="4 4"/><path d="M${o[0]+scale} ${o[1]} A${scale} ${scale} 0 0 1 ${ex[0]} ${ex[1]}" fill="none" stroke="${color.teal}" stroke-width="3"/>`+`<polyline points="${pts.map(z=>p(z).join(',')).join(' ')}" fill="none" stroke="${color.orange}" stroke-width="2"/>`+dot(p(C(1)),4,color.gray)+dot(ex,5,color.teal)+dot(end,4,color.orange)+label([395,69],'Re')+label([o[0]+8,17],'Im')+label([ex[0]-9,ex[1]+19],'−i',color.teal,'end')+label([413,35],'Exact path',color.teal)+label([413,56],'Small steps',color.orange);$('stepsRead').textContent=`Approximate amplitude: ${cf(a)}. Exact amplitude: −i. Norm squared: ${fmt(abs2(a))}. Error: ${fmt(Math.hypot(a[0],a[1]+1))}.`;}
+$('stepsN').addEventListener('input',steps);steps();
+const q=Math.SQRT1_2, states={'0':[C(1),C()],'1':[C(),C(1)],'+':[C(q),C(q)],'+i':[C(q),C(0,q)]};
+function mat(axis,t){let c=Math.cos(t/2),s=Math.sin(t/2);if(axis==='x')return [C(c),C(0,-s),C(0,-s),C(c)];if(axis==='y')return[C(c),C(-s),C(s),C(c)];return[C(c,-s),C(),C(),C(c,s)];}
+function mul(m,v){return[plus(times(m[0],v[0]),times(m[1],v[1])),plus(times(m[2],v[0]),times(m[3],v[1]))]}
+function bloch(v){let k=times(conj(v[0]),v[1]);return[2*k[0],2*k[1],abs2(v[0])-abs2(v[1])];}
+const proj=([x,y,z])=>[160+91*(.76*x+.65*y),126+91*(.32*x-.38*y-.87*z)];
+function sphere(id,arr){let o=proj([0,0,0]),svg=`<circle cx="160" cy="126" r="92" stroke="#c9d5df" fill="#f8fbfd"/><ellipse cx="160" cy="126" rx="92" ry="45" stroke="#d4dfe7" fill="none" stroke-dasharray="4 4"/>`;for(let k=0;k<3;k++){let a=[0,0,0],b=[0,0,0];a[k]=-1.18;b[k]=1.18;let p=proj(b);svg+=ln(proj(a),p,'#c5d0da',1.2)+label([p[0]+5,p[1]-3],['x','y','z'][k],color.gray);}for(let [v,c,w] of arr)svg+=arrow(o,proj(v),c,w);$(id).innerHTML=svg+dot(o,3,color.ink);}
+function rotation(){let axis=$('axisSelect').value,deg=+$('rotAngle').value,v=states[$('stateSelect').value],m=mat(axis,deg*rad),u=mul(m,v),b=bloch(u);$('rotOut').textContent=deg+'°';$('matrixOut').innerHTML=m.map(x=>`<span>${cf(x)}</span>`).join('');$('stateOut').textContent=`(${cf(u[0])}, ${cf(u[1])})ᵀ`;$('blochOut').textContent=`(${b.map(fmt).join(', ')})`;$('phaseOut').textContent=deg===360?'The ket is minus the original; all isolated-spin probabilities are unchanged.':deg===720?'The original ket is restored exactly.':'The physical rotation angle is φ; the matrix entries contain φ/2.';sphere('blochPlot',[[bloch(v),color.gray,2.3],[b,color.teal,3.2]]);let p=clamp(abs2(u[0]),0,1);$('probZ').textContent=(100*p).toFixed(1)+'%';$('probBar').style.width=100*p+'%';$('probXY').textContent=`${(50*(1+b[0])).toFixed(1)}%, ${(50*(1+b[1])).toFixed(1)}%`;}
+for(let id of ['rotAngle','axisSelect','stateSelect'])$(id).addEventListener('input',rotation);document.querySelectorAll('.rotPreset').forEach(b=>b.onclick=()=>{$('rotAngle').value=b.dataset.angle;rotation()});rotation();
+function direction(){let theta=+$('polar').value,phi=+$('azimuth').value,t=theta*rad,p=phi*rad,c=Math.cos(t/2),s=Math.sin(t/2),n=[Math.sin(t)*Math.cos(p),Math.sin(t)*Math.sin(p),Math.cos(t)];$('polarOut').textContent=theta+'°';$('azOut').textContent=phi+'°';$('dirOut').textContent=`(${n.map(fmt).join(', ')})`;$('eigOut').textContent=`(${fmt(c)}, ${cf(C(s*Math.cos(p),s*Math.sin(p)))})ᵀ`;$('eigMinus').textContent=`(${cf(C(-s*Math.cos(p),s*Math.sin(p)))}, ${fmt(c)})ᵀ`;$('dirProb').textContent=(100*c*c).toFixed(1)+'%';$('dirBar').style.width=100*c*c+'%';sphere('dirPlot',[[[0,0,1],color.gray,2],[[Math.sin(t),0,Math.cos(t)],color.blue,2.4],[n,color.teal,3.2]]);}
+$('polar').addEventListener('input',direction);$('azimuth').addEventListener('input',direction);direction();
+const questions=[
+['An infinitesimal rotation about z changes a vector (x, y, z) by which amount, to first order?',['(−yδφ, xδφ, 0)','(xδφ, yδφ, zδφ)','(yδφ, −xδφ, 0)'],0,'The right-hand-rule active rotation gives δr = δφ ẑ × r = (−yδφ, xδφ, 0). The opposite sign would be an inverse rotation.'],
+['What generates a rotation of the orbital wavefunction about z?',['The Hamiltonian H','The orbital angular momentum L<sub>z</sub>','The rotation angle itself'],1,'For an orbital wavefunction, the first-order change is −iδφ L<sub>z</sub> ψ/ℏ. Angular momentum is the generator; the angle is the transformation parameter.'],
+['Why does a finite rotation contain an exponential?',['Because the first-order approximation is exact for all angles','Because angular momentum must be squared','Because the same infinitesimal rotation can be composed repeatedly'],2,'The limit of N steps, each I − iφJₙ/(Nℏ), is exp(−iφJₙ/ℏ). A finite-angle first-order approximation alone is generally not unitary.'],
+['Which operator has physical spin measurement outcomes ±ℏ/2?',['σ<sub>z</sub>','S<sub>z</sub> = ℏσ<sub>z</sub>/2','𝒟<sub>z</sub>(φ)'],1,'The Pauli matrix σ<sub>z</sub> has eigenvalues ±1; the spin observable S<sub>z</sub> has the physical eigenvalues ±ℏ/2. The rotation operator is unitary, not a spin observable.'],
+['Why does the matrix exponential reduce to cosine and sine?',['Because (n̂·σ)² = I for a unit n̂','Because all matrices commute','Because σ<sub>x</sub> = σ<sub>y</sub> = σ<sub>z</sub>'],0,'Even powers of n̂·σ give I and odd powers give n̂·σ. Grouping the Taylor series gives cos(φ/2) I − i sin(φ/2) n̂·σ.'],
+['Start in |0⟩ and rotate by +90° about y. What is the resulting ket?',['(|0⟩ − i|1⟩)/√2','(|0⟩ − |1⟩)/√2','(|0⟩ + |1⟩)/√2'],2,'Use the first column of 𝒟<sub>y</sub>(π/2): cos(π/4) and +sin(π/4). The spin expectation vector now points along +x.'],
+['After a 360° spin-½ rotation, what changes?',['All isolated-spin measurement probabilities become negative','The ket changes sign, but isolated-spin probabilities remain the same','The expectation vector rotates only 180°'],1,'The rotation is −I. Both bra and ket change sign, so the signs cancel in expectation values and measurement probabilities. In a coherent two-path experiment a relative sign can still matter.'],
+['Which rotation turns spin up along z into spin up along x?',['A +90° rotation about y','A +90° rotation about z','A +90° rotation about x'],0,'For this 90° rotation, the y-axis is the appropriate axis: a positive y rotation takes +z to +x; a z rotation leaves the +z direction unchanged.'],
+['To obtain the +1 eigenspinor along n̂ with polar angle θ and azimuth φ, which order works?',['First z by φ, then y by θ','First y by θ, then z by φ','Rotate only about n̂ by θ'],1,'Act first with 𝒟<sub>y</sub>(θ) to tilt +z, then 𝒟<sub>z</sub>(φ) to set the azimuth. The product is 𝒟<sub>z</sub>(φ)𝒟<sub>y</sub>(θ), with the rightmost operator acting first.'],
+['If U = 𝒟<sub>z</sub>(α)𝒟<sub>y</sub>(β), which action occurs first on a ket?',['Rotation about z','Both at the same instant, so order is irrelevant','Rotation about y'],2,'Operators act right to left. Rotations about different axes generally do not commute, so swapping the two matrices can give a different state.']];
+const answered=new Set();function progress(){ $('progressText').textContent=`${answered.size} / ${questions.length} concept checks answered`;$('progressBar').style.width=100*answered.size/questions.length+'%';}
+function initQuiz(el){let idx=+el.dataset.q,[question,options,correct,explain]=questions[idx],selected=-1;el.innerHTML=`<div class="quiz-label">Concept check ${idx+1} of ${questions.length}</div><h3>${question}</h3><div class="answers">${options.map((x,i)=>`<button type="button" class="answer" aria-pressed="false" data-option="${i}">${x}</button>`).join('')}</div><button type="button" class="btn retry" hidden>Try again</button><div class="feedback" role="status" hidden></div>`;let buttons=[...el.querySelectorAll('.answer')],retry=el.querySelector('.retry'),fb=el.querySelector('.feedback');buttons.forEach((button,choice)=>button.onclick=()=>{if(selected>=0)return;selected=choice;buttons.forEach((a,j)=>a.setAttribute('aria-pressed',choice===j));answered.add(idx);progress();buttons.forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('correct');else if(i===selected)b.classList.add('wrong')});retry.hidden=false;fb.hidden=false;fb.classList.toggle('incorrect',selected!==correct);fb.innerHTML=`<strong>${selected===correct?'Correct':'Not quite'}</strong> — ${explain}`;});retry.onclick=()=>{answered.delete(idx);progress();initQuiz(el)};}
+document.querySelectorAll('.quiz').forEach(initQuiz);$('resetAll').onclick=()=>{answered.clear();document.querySelectorAll('.quiz').forEach(initQuiz);progress()};$('backTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});progress();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script></body></html>
