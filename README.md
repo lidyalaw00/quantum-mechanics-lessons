@@ -32,6 +32,10 @@ Individual lessons addressing questions collected from Zuvio Exit Tickets, inclu
 
 - [Infinitesimal Rotations & Spin Rotation Operators](lessons/infinitesimal-rotations-and-spin.html) — generators, Pauli matrices, and automatic concept checks.
 
+- [Matrix Representation of Quantum Operators](lessons/operator-matrix-representation.html)
+
+- [Quantum Dynamics — Time Evolution and Two Pictures](lessons/quantum-dynamics.html)
+
 These pages include explanations, derivations, visualizations, and interactive quizzes.
 
 ## Important Notes
