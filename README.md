@@ -32,6 +32,8 @@ Individual lessons addressing questions collected from Zuvio Exit Tickets, inclu
 
 - [Infinitesimal Rotations & Spin Rotation Operators](lessons/infinitesimal-rotations-and-spin.html) — generators, Pauli matrices, and automatic concept checks.
 
+- [The Five Postulates of Quantum Mechanics](lessons/qm-postulates.html)
+
 - [Matrix Representation of Quantum Operators](lessons/operator-matrix-representation.html)
 
 - [The Aharonov–Bohm Effect](lessons/aharonov-bohm-effect.html)
