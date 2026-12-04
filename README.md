@@ -34,6 +34,8 @@ Individual lessons addressing questions collected from Zuvio Exit Tickets, inclu
 
 - [Matrix Representation of Quantum Operators](lessons/operator-matrix-representation.html)
 
+- [The Aharonov–Bohm Effect](lessons/aharonov-bohm-effect.html)
+
 - [Quantum Dynamics — Time Evolution and Two Pictures](lessons/quantum-dynamics.html)
 
 These pages include explanations, derivations, visualizations, and interactive quizzes.
