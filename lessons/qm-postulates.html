@@ -1,0 +1,2429 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>The Five Postulates of Quantum Mechanics</title><style>
+:root{--ink:#172e3c;--muted:#516774;--navy:#133f53;--teal:#087c79;--light:#eaf6f4;--paper:#fff;--canvas:#f4f8f9;--line:#dbe6e9;--yellow:#fffbdf;--yellowline:#e1cc77;--orange:#b85f28;--shadow:0 8px 30px #153f5310}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.68 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--teal)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #159c9c;outline-offset:3px}header{background:linear-gradient(120deg,#123747,#155a64);color:white;padding:56px 22px 42px;position:relative;overflow:hidden}.wrap{max-width:990px;margin:auto}.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:#a8e6df}h1{font-size:clamp(2.2rem,5.6vw,3.8rem);line-height:1.08;letter-spacing:-.045em;margin:10px 0 16px}header p{max-width:700px;color:#e0eff0;font-size:1.12rem;margin:0}nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px #12374708}nav .wrap{display:flex;overflow-x:auto;padding:10px 16px;gap:7px}nav a{white-space:nowrap;text-decoration:none;font-size:.83rem;font-weight:650;padding:6px 9px;border-radius:7px;color:var(--navy)}nav a:hover{background:var(--light)}main{max-width:990px;margin:auto;padding:20px 16px 44px}section{background:#fff;border:1px solid var(--line);border-radius:18px;margin:20px 0;padding:clamp(16px,3.6vw,32px);box-shadow:var(--shadow)}h2{font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 14px;color:var(--navy)}h3{font-size:1.14rem;color:var(--navy);margin:24px 0 8px}h4{font-size:1rem;margin:12px 0 5px}p{margin:10px 0 14px}li{margin:5px 0}.small,.caption{font-size:.86rem;color:var(--muted);line-height:1.5}.tag{font-size:.75rem;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:8px}.eq{background:#f4f8f9;border:1px solid #e1eaed;border-radius:10px;margin:13px 0;padding:13px 10px;overflow-x:auto;text-align:center}.eq math{font-size:1.1em;min-width:max-content}math{font-family:math, "Cambria Math",serif;vertical-align:middle}.eq math[display=block]{margin:auto}.callout{background:var(--light);border-left:4px solid var(--teal);border-radius:8px;padding:13px 16px;margin:17px 0}.callout p:last-child{margin-bottom:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{border:1px solid var(--line);background:#fbfdfd;border-radius:12px;padding:15px;min-width:0}.panel h3{margin:0 0 9px}.demo{background:#f9fcfc;border:1px solid #b9d9d6;border-radius:14px;padding:16px;margin:20px 0}.demo h3{margin-top:0}.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap}.control{flex:1;min-width:180px}.control label{display:block;font-size:.88rem;font-weight:700;margin-bottom:4px}.control input[type=range]{width:100%;accent-color:var(--teal)}.readout{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin-top:9px;font-size:.9rem;font-variant-numeric:tabular-nums}.readout strong{color:var(--teal)}button,select{font:inherit;color:var(--ink);border:1px solid #b9c9cf;background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--teal);background:#f4fbfa}.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}.btnrow button{font-size:.85rem}.quiz{background:var(--yellow);border:1px solid var(--yellowline);border-radius:12px;padding:15px;margin:19px 0}.quiz .tag{color:#83691c}.quiz p{margin:0 0 10px;font-weight:650}.options{display:grid;gap:7px}.options button{text-align:left;background:#fffdf3;border-color:#dfd4a4;line-height:1.45;font-size:.94rem}.options button.chosen-right{background:#e4f4eb;border-color:#6bb595}.options button.chosen-wrong{background:#fff0e7;border-color:#d49c72}.feedback{margin-top:9px;font-size:.92rem;min-height:0;line-height:1.5}.feedback:empty{display:none}.feedback.good{color:#125d41}.feedback.bad{color:#8d411d}details{border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin:12px 0;background:#fbfdfd}summary{cursor:pointer;color:var(--navy);font-weight:700}details[open] summary{margin-bottom:10px}.table-wrap{overflow-x:auto;margin:14px 0}table{width:100%;border-collapse:collapse;min-width:500px;font-size:.93rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 12px;vertical-align:top}th{color:var(--navy);background:var(--light)}svg{max-width:100%;height:auto;display:block}svg text{font-family:system-ui,sans-serif;fill:var(--ink)}.diagram{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0}.diagram figcaption{padding:6px 8px}.legend{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:.86rem;color:var(--muted)}.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.teal{background:#087c79}.orange{background:#bd6c34}.blue{background:#4e73a9}.source{font-size:.86rem;color:var(--muted)}.progress{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}progress{accent-color:var(--teal);flex:1;max-width:220px;height:9px}footer{color:var(--muted);font-size:.85rem;text-align:center;padding:0 16px 28px}.twoeq{display:grid;grid-template-columns:1fr 1fr;gap:10px}.twoeq .eq{margin:0}.note-label{color:var(--teal);font-weight:700}.exercise{border:1px solid var(--line);border-radius:12px;padding:16px;margin:15px 0}.answer-input{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.answer-input input{width:110px;border:1px solid #9eafb6;border-radius:8px;padding:9px;font:inherit}.answer-input button{background:var(--teal);color:white;border-color:var(--teal)}@media(max-width:650px){body{font-size:15.5px}header{padding:39px 18px 32px}.grid,.twoeq{grid-template-columns:1fr}section{margin:14px 0;border-radius:14px}main{padding:8px 10px 30px}.demo{padding:11px}.eq{padding:11px 6px}.eq math{font-size:1em}.control{min-width:140px}.diagram{padding:3px}.panel{padding:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.home-link{display:inline-block;color:#d6f6f2;text-decoration:none;font-size:.88rem;margin:0 0 22px;font-weight:600}.home-link:hover{text-decoration:underline}.diagram{width:100%;max-width:100%;margin:14px 0}.diagram svg{width:100%}.timing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.timing div{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdfd}.timing strong{display:block;color:var(--teal);font-size:.9rem;margin-bottom:4px}.timing p{font-size:.91rem;margin:0}.strip{margin:10px 0;display:block;width:100%;background:white;border:1px solid var(--line);border-radius:9px}.strip text{font-size:12px}.mini-label{font-size:.86rem;color:var(--muted);font-weight:650;margin:12px 0 4px}.demo .diagram{margin:12px 0}.numeric-control{margin-top:10px}.summary-table{min-width:530px}.readout{overflow-wrap:anywhere}footer a{margin:0 5px}.eq math{min-width:max-content}math mo[stretchy="false"]{ }@media(max-width:650px){.timing{grid-template-columns:1fr}.timing div{padding:10px}.home-link{margin-bottom:16px}.strip text{font-size:14px}.control{min-width:0;flex-basis:100%}.btnrow button{flex-grow:1}.eq{overscroll-behavior-x:contain}}
+
+.roadmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}.roadmap a{display:block;padding:15px 10px;background:#f5faf9;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-size:.92rem;font-weight:650;color:var(--navy)}.roadmap b{display:block;color:var(--teal);font-size:1.4rem;margin-bottom:4px}.axiom{border-left:4px solid var(--teal);background:#eaf6f4;padding:15px 17px;border-radius:8px;margin:12px 0 18px}.axiom p{margin:0}.axiom .tag{margin-bottom:6px}.eq{overflow-x:auto;text-align:center}.eq math{min-width:max-content;max-width:none}.example{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;background:#fbfdfd}.example h3{margin-top:0}.mini{font-size:.85rem;color:var(--muted)}.statbars{display:grid;gap:8px;margin:12px 0}.barrow{display:grid;grid-template-columns:85px 1fr 60px;gap:10px;align-items:center;font-size:.92rem}.track{height:16px;border-radius:5px;background:#e0eceb;overflow:hidden}.fill{height:100%;background:#087c79;border-radius:5px;transition:width .15s}.fill.alt{background:#4e73a9}.sim-result{padding:12px;border-radius:8px;background:#fff;border:1px solid var(--line);margin-top:12px}.questionnum{font-weight:750;color:#846923}.sources{font-size:.87rem;color:var(--muted)}.selectrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.selectrow label{font-size:.9rem;font-weight:700}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mathlabel{font-variant-numeric:tabular-nums}.quiz button{cursor:pointer}.quiz .feedback:empty{display:none}.count{font-size:.88rem;display:flex;align-items:center;gap:8px;color:var(--muted)}.pilltag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--teal);background:var(--light);padding:3px 8px;border-radius:5px;margin:0 0 7px}.eq math mo[stretchy=false]{font-size:inherit}.exercise input{font:inherit}.table-wrap td{min-width:100px}.table-wrap th:first-child{min-width:130px}@media(max-width:650px){.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}.barrow{grid-template-columns:65px 1fr 54px}.roadmap a:last-child{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style><meta name="robots" content="noindex, nofollow, noarchive"><style id="course-navigation-style">
+.course-home-header{display:block!important;position:relative;z-index:5;margin:0!important;padding:12px 20px!important;border:0;border-bottom:1px solid #dbe5e6;border-radius:0;background:#f1f7f7;color:#225759;font:600 14px/1.5 system-ui,sans-serif;text-align:center;width:100%;box-sizing:border-box}
+.course-home-header a{color:inherit!important;text-decoration:none!important;display:inline-block;padding:3px 8px}.course-home-header a:hover{text-decoration:underline!important}
+.course-license-footer{display:flex!important;flex-direction:column;align-items:center;gap:12px;clear:both;position:relative;width:100%;box-sizing:border-box;margin:32px 0 0!important;padding:24px 20px!important;border:0;border-top:1px solid #dbe5e6;border-radius:0;background:#f1f7f7;color:#46676a;font:12px/1.6 system-ui,sans-serif;text-align:center}
+.course-license-footer .course-license-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px}.course-license-footer a{color:inherit!important;text-decoration:none!important}.course-license-footer a:hover{text-decoration:underline!important}.course-license-footer .course-license-badge{border:1px solid #b6cecf;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:.04em}.course-home-header a:focus-visible,.course-license-footer a:focus-visible{outline:2px solid #087b76;outline-offset:4px}
+@media print{.course-home-header,.course-license-footer{display:none!important}}
+</style></head><body><header id="top"><div class="wrap"><a class="home-link" href="https://lidyalaw00.github.io/quantum-mechanics-lessons/">← Quantum Mechanics lessons</a><div class="eyebrow">Quantum mechanics · Fundamental concepts</div><h1>The Five Postulates of Quantum Mechanics</h1><p>What is a quantum state? What can we measure? How do we predict outcomes, describe changes in time, and combine systems? Five axioms give us the rules of the theory.</p></div></header>
+<nav aria-label="Lesson sections"><div class="wrap"><a href="#overview">Overview</a><a href="#states">1 · States</a><a href="#observables">2 · Observables</a><a href="#measurement">3 · Measurement</a><a href="#dynamics">4 · Dynamics</a><a href="#composite">5 · Composite systems</a><a href="#practice">Practice</a></div></nav><main>
+<section id="overview"><span class="tag">The big picture</span><h2>Five questions, five axioms</h2><p>A postulate (or axiom) is a basic rule that the theory assumes. We do not prove the axioms from classical mechanics; we use them to make predictions and test those predictions experimentally. Throughout this lesson, we will use a spin-½ particle as a simple running example.</p><div class="roadmap"><a href="#states"><b>01</b>What is the state?</a><a href="#observables"><b>02</b>What is measurable?</a><a href="#measurement"><b>03</b>What outcome occurs?</a><a href="#dynamics"><b>04</b>How does it evolve?</a><a href="#composite"><b>05</b>How do systems combine?</a></div><p class="mini">Course sequence: Fundamental Concepts 3–6 (states, observables, measurement), Quantum Dynamics 1 (dynamics), and a supplementary introduction to the composite-system axiom listed in the Fundamental Concepts outline. Finite-dimensional examples are used throughout.</p><div class="count"><span id="progress-text">0 / 18 concept checks solved</span><progress id="progress" max="18" value="0"></progress></div></section><section id="states"><span class="tag">01 · States (態)</span><h2>What describes a quantum system?</h2><div class="axiom"><span class="tag">Axiom 1</span><p>A pure quantum state is a ray in a complex Hilbert space <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">H</mi>
+  </mrow>
+</math>. A Hilbert space is a complete inner-product vector space.</p></div><p>Think of a ket as a vector of complex amplitudes. Its coordinates depend on the basis we choose; the physical state does not. For a spin-½ system, choose the orthonormal eigenkets of the z-component of spin, denoted by <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo stretchy="false">|</mo>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <msub>
+    <mi>c</mi>
+    <mn>0</mn>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <msub>
+    <mi>c</mi>
+    <mn>1</mn>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">&#x2194;</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <msub>
+            <mi>c</mi>
+            <mn>0</mn>
+          </msub>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <msub>
+            <mi>c</mi>
+            <mn>1</mn>
+          </msub>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+</math></div><p>Here the complex numbers <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>c</mi>
+    <mn>0</mn>
+  </msub>
+  <mo>,</mo>
+  <msub>
+    <mi>c</mi>
+    <mn>1</mn>
+  </msub>
+</math> are <strong>amplitudes</strong>, not probabilities. A bra is the adjoint of the ket: take the complex conjugate and transpose.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>&#x3C8;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <msubsup>
+    <mi>c</mi>
+    <mn>0</mn>
+    <mo>&#x2217;</mo>
+  </msubsup>
+  <mo>,</mo>
+  <msubsup>
+    <mi>c</mi>
+    <mn>1</mn>
+    <mo>&#x2217;</mo>
+  </msubsup>
+  <mo stretchy="false">)</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>&#x3C8;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>c</mi>
+    <mn>0</mn>
+  </msub>
+  <msup>
+    <mrow data-mjx-texclass="ORD">
+      <mo stretchy="false">|</mo>
+    </mrow>
+    <mn>2</mn>
+  </msup>
+  <mo>+</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>c</mi>
+    <mn>1</mn>
+  </msub>
+  <msup>
+    <mo stretchy="false">|</mo>
+    <mn>2</mn>
+  </msup>
+</math></div><h3>Normalization and the meaning of a ray</h3><p>We usually choose a unit vector to represent the ray, so <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>&#x3C8;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mn>1</mn>
+</math>. Multiplying a nonzero ket by any nonzero complex number leaves the ray unchanged. After normalization, only a global phase remains.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo stretchy="false">|</mo>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>&#x223C;</mo>
+  <msup>
+    <mi>e</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>i</mi>
+      <mi>&#x3B1;</mi>
+    </mrow>
+  </msup>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mi>&#x3B1;</mi>
+  <mo>&#x2208;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="double-struck">R</mi>
+  </mrow>
+</math></div><p>A global phase changes no physical prediction; a relative phase between components can change measurement statistics. The zero ket is not a physical state because it cannot be normalized.</p><h3>Orthonormality and completeness</h3><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>i</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>j</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <msub>
+    <mi>&#x3B4;</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>i</mi>
+      <mi>j</mi>
+    </mrow>
+  </msub>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>i</mi>
+  </munder>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>i</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>i</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mo>=</mo>
+  <mi>I</mi>
+</math></div><p>Orthogonality means different basis vectors have zero overlap. Completeness means every ket in this space can be expanded in that basis; the identity operator does not change a ket.</p><div class="quiz" data-answer="1" data-explain="Multiplication of the entire ket by i is a global phase. Changing only one component generally changes the relative phase."><span class="tag">Concept check 1</span><p>Which pair necessarily describes the same pure state?</p><div class="options"><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math></button><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>i</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math></button><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <msqrt>
+    <mn>2</mn>
+  </msqrt>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>&#x2212;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <msqrt>
+    <mn>2</mn>
+  </msqrt>
+</math></button></div><div class="feedback" role="status"></div></div><div class="quiz" data-answer="2" data-explain="The squared norm is |2|² + |i|² = 5. Divide the ket by √5 to normalize it."><span class="tag">Concept check 2</span><p>What is the norm squared of <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mn>2</mn>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mi>i</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>?</p><div class="options"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">5</button></div><div class="feedback" role="status"></div></div><div class="example"><span class="pilltag">Useful extension · Mixed states</span><p>A ray describes a pure state. When an ensemble may have been prepared in different pure states, we describe it by a density operator (a positive semidefinite, trace-one operator):</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>&#x3C1;</mi>
+  <mo>=</mo>
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>k</mi>
+  </munder>
+  <msub>
+    <mi>p</mi>
+    <mi>k</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>&#x3C8;</mi>
+    <mi>k</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <msub>
+    <mi>&#x3C8;</mi>
+    <mi>k</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <msub>
+    <mi>p</mi>
+    <mi>k</mi>
+  </msub>
+  <mo>&#x2265;</mo>
+  <mn>0</mn>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>k</mi>
+  </munder>
+  <msub>
+    <mi>p</mi>
+    <mi>k</mi>
+  </msub>
+  <mo>=</mo>
+  <mn>1</mn>
+</math></div><p>A pure state has <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>&#x3C1;</mi>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">|</mo>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>Tr</mi>
+  <mo stretchy="false">(</mo>
+  <msup>
+    <mi>&#x3C1;</mi>
+    <mn>2</mn>
+  </msup>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mn>1</mn>
+</math>. A genuinely mixed state has smaller purity. A coherent superposition is not the same as a classical mixture, even if one particular measurement cannot distinguish them.</p></div><div class="quiz" data-answer="1" data-explain="Measuring in the x basis gives + with certainty for |+⟩, but gives ± with equal probability for the mixture."><span class="tag">Concept check 3</span><p>Compare <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mo>+</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <msqrt>
+    <mn>2</mn>
+  </msqrt>
+</math> with a 50:50 mixture of <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>. Are they the same state?</p><div class="options"><button type="button" aria-pressed="false">Yes, because both give 50:50 results in the z basis.</button><button type="button" aria-pressed="false">No, their statistics can differ in another basis.</button></div><div class="feedback" role="status"></div></div></section><section id="observables"><span class="tag">02 · Observables (可觀測量)</span><h2>What can we measure?</h2><div class="axiom"><span class="tag">Axiom 2</span><p>An observable is a measurable property of a system, represented in quantum mechanics by a self-adjoint operator.</p></div><p>An operator is a map that acts on a ket. Linearity means that it acts separately on the terms of a superposition.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>A</mi>
+  <mo stretchy="false">(</mo>
+  <mi>a</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mi>b</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3D5;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mi>a</mi>
+  <mi>A</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mi>b</mi>
+  <mi>A</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3D5;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math></div><p>For matrices, self-adjoint (Hermitian) means <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>A</mi>
+  <mo>=</mo>
+  <msup>
+    <mi>A</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+</math>, where <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo>&#x2020;</mo>
+</math> denotes complex conjugate transpose. For unbounded operators, the equality also requires the appropriate equal domains.</p><p>Why self-adjoint? Observable eigenvalues are real, so they can represent real measurement results. In finite dimensions, a self-adjoint operator has an orthonormal eigenbasis.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>A</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <mo>&#x2208;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mi mathvariant="double-struck">R</mi>
+  </mrow>
+</math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>A</mi>
+  <mo>=</mo>
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>j</mi>
+  </munder>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <msub>
+    <mi>P</mi>
+    <mi>j</mi>
+  </msub>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>j</mi>
+  </munder>
+  <msub>
+    <mi>P</mi>
+    <mi>j</mi>
+  </msub>
+  <mo>=</mo>
+  <mi>I</mi>
+</math></div><p>Here <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>P</mi>
+    <mi>j</mi>
+  </msub>
+</math> projects onto the eigenspace associated with the distinct eigenvalue <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+</math>. In the nondegenerate case, <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>P</mi>
+    <mi>j</mi>
+  </msub>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <mo stretchy="false">|</mo>
+</math>. The eigenvalues tell us the possible outcomes for a measurement of this observable; the state determines their probabilities.</p><div class="example"><h3>Example: spin along two directions</h3><p>In the z basis, the Pauli matrices and spin observables are</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>Z</mi>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mn>1</mn>
+        </mtd>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+        <mtd>
+          <mo>&#x2212;</mo>
+          <mn>1</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <mi>X</mi>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+        <mtd>
+          <mn>1</mn>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mn>1</mn>
+        </mtd>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <msub>
+    <mi>S</mi>
+    <mi>z</mi>
+  </msub>
+  <mo>=</mo>
+  <mfrac>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+    <mn>2</mn>
+  </mfrac>
+  <mi>Z</mi>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <msub>
+    <mi>S</mi>
+    <mi>x</mi>
+  </msub>
+  <mo>=</mo>
+  <mfrac>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+    <mn>2</mn>
+  </mfrac>
+  <mi>X</mi>
+</math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo stretchy="false">|</mo>
+  <mo>+</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <mo stretchy="false">|</mo>
+      <mn>0</mn>
+      <mo fence="false" stretchy="false">&#x27E9;</mo>
+      <mo>+</mo>
+      <mrow data-mjx-texclass="ORD">
+        <mo stretchy="false">|</mo>
+      </mrow>
+      <mn>1</mn>
+      <mo fence="false" stretchy="false">&#x27E9;</mo>
+    </mrow>
+    <msqrt>
+      <mn>2</mn>
+    </msqrt>
+  </mfrac>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mo>&#x2212;</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <mo stretchy="false">|</mo>
+      <mn>0</mn>
+      <mo fence="false" stretchy="false">&#x27E9;</mo>
+      <mo>&#x2212;</mo>
+      <mrow data-mjx-texclass="ORD">
+        <mo stretchy="false">|</mo>
+      </mrow>
+      <mn>1</mn>
+      <mo fence="false" stretchy="false">&#x27E9;</mo>
+    </mrow>
+    <msqrt>
+      <mn>2</mn>
+    </msqrt>
+  </mfrac>
+</math></div><p>Both spin observables have outcomes <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo>&#xB1;</mo>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+</math>, but their eigenstates differ. The same state can be an eigenstate of one operator but not of the other.</p><p class="mini">For the mathematical steps behind a matrix representation, see the <a href="https://lidyalaw00.github.io/quantum-mechanics-lessons/lessons/operator-matrix-representation.html">operator matrix lesson</a>.</p></div><div class="quiz" data-answer="0" data-explain="A self-adjoint matrix equals its conjugate transpose. Opposite off-diagonal entries must be complex conjugates; diagonal entries must be real."><span class="tag">Concept check 4</span><p>Which of these matrices is self-adjoint?</p><div class="options"><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+        <mtd>
+          <mi>i</mi>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mo>&#x2212;</mo>
+          <mi>i</mi>
+        </mtd>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+</math></button><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+        <mtd>
+          <mi>i</mi>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mi>i</mi>
+        </mtd>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+</math></button><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mtable columnspacing="1em" rowspacing="4pt">
+      <mtr>
+        <mtd>
+          <mi>i</mi>
+        </mtd>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+      </mtr>
+      <mtr>
+        <mtd>
+          <mn>0</mn>
+        </mtd>
+        <mtd>
+          <mn>1</mn>
+        </mtd>
+      </mtr>
+    </mtable>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+</math></button></div><div class="feedback" role="status"></div></div><div class="quiz" data-answer="1" data-explain="Being an eigenket depends on the operator. X changes |0⟩ into an orthogonal ket, not a scalar multiple of it."><span class="tag">Concept check 5</span><p>If the particle is in <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>, is it an eigenstate of <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>X</mi>
+</math>?</p><div class="options"><button type="button" aria-pressed="false">Yes, since |0⟩ is a basis ket.</button><button type="button" aria-pressed="false">No, since X|0⟩ = |1⟩.</button></div><div class="feedback" role="status"></div></div></section><section id="measurement"><span class="tag">03 · Measurement (測量)</span><h2>What happens when we measure?</h2><div class="axiom"><span class="tag">Axiom 3</span><p>A quantum measurement is described by measurement operators <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo fence="false" stretchy="false">{</mo>
+  <msub>
+    <mi>M</mi>
+    <mi>m</mi>
+  </msub>
+  <msub>
+    <mo fence="false" stretchy="false">}</mo>
+    <mi>m</mi>
+  </msub>
+</math>, specifying a quantum instrument. For a normalized input state, the outcome probability and conditional state are given by Born’s rule and the state-update rule.</p></div><p>The index <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>m</mi>
+</math> is a label of a possible outcome. In the one-operator-per-outcome form used first in the lecture, the two rules are</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>p</mi>
+  <mo stretchy="false">(</mo>
+  <mi>m</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>&#x3C8;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msubsup>
+    <mi>M</mi>
+    <mi>m</mi>
+    <mo>&#x2020;</mo>
+  </msubsup>
+  <msub>
+    <mi>M</mi>
+    <mi>m</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mo data-mjx-texclass="ORD" fence="false" stretchy="false">&#x2016;</mo>
+  <msub>
+    <mi>M</mi>
+    <mi>m</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <msup>
+    <mo data-mjx-texclass="ORD" fence="false" stretchy="false">&#x2016;</mo>
+    <mn>2</mn>
+  </msup>
+</math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo stretchy="false">|</mo>
+  <msub>
+    <mi>&#x3C8;</mi>
+    <mi>m</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <msub>
+        <mi>M</mi>
+        <mi>m</mi>
+      </msub>
+      <mrow data-mjx-texclass="ORD">
+        <mo stretchy="false">|</mo>
+      </mrow>
+      <mi>&#x3C8;</mi>
+      <mo fence="false" stretchy="false">&#x27E9;</mo>
+    </mrow>
+    <msqrt>
+      <mi>p</mi>
+      <mo stretchy="false">(</mo>
+      <mi>m</mi>
+      <mrow data-mjx-texclass="ORD">
+        <mo stretchy="false">|</mo>
+      </mrow>
+      <mi>&#x3C8;</mi>
+      <mo stretchy="false">)</mo>
+    </msqrt>
+  </mfrac>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <mo stretchy="false">(</mo>
+  <mi>p</mi>
+  <mo stretchy="false">(</mo>
+  <mi>m</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>&gt;</mo>
+  <mn>0</mn>
+  <mo stretchy="false">)</mo>
+</math></div><p>These are different questions: how likely is the outcome, and what state remains if it occurs? An outcome of zero probability has no conditional state to normalize.</p><h3>Why the completeness condition?</h3><p>All outcomes together must have probability one for every normalized input. Therefore</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>m</mi>
+  </munder>
+  <mi>p</mi>
+  <mo stretchy="false">(</mo>
+  <mi>m</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">&#x27E8;</mo>
+    <mi>&#x3C8;</mi>
+    <mrow data-mjx-texclass="INNER">
+      <mo data-mjx-texclass="OPEN" stretchy="false">|</mo>
+      <munder>
+        <mo data-mjx-texclass="OP">&#x2211;</mo>
+        <mi>m</mi>
+      </munder>
+      <msubsup>
+        <mi>M</mi>
+        <mi>m</mi>
+        <mo>&#x2020;</mo>
+      </msubsup>
+      <msub>
+        <mi>M</mi>
+        <mi>m</mi>
+      </msub>
+      <mo data-mjx-texclass="CLOSE" stretchy="false">|</mo>
+    </mrow>
+    <mi>&#x3C8;</mi>
+    <mo data-mjx-texclass="CLOSE">&#x27E9;</mo>
+  </mrow>
+  <mo>=</mo>
+  <mn>1</mn>
+</math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>m</mi>
+  </munder>
+  <msubsup>
+    <mi>M</mi>
+    <mi>m</mi>
+    <mo>&#x2020;</mo>
+  </msubsup>
+  <msub>
+    <mi>M</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>=</mo>
+  <mi>I</mi>
+</math></div><p>The operators <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>E</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>=</mo>
+  <msubsup>
+    <mi>M</mi>
+    <mi>m</mi>
+    <mo>&#x2020;</mo>
+  </msubsup>
+  <msub>
+    <mi>M</mi>
+    <mi>m</mi>
+  </msub>
+</math> are called effects. The set of effects is a positive-operator-valued measure (POVM):</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>E</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>&#x2AB0;</mo>
+  <mn>0</mn>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>m</mi>
+  </munder>
+  <msub>
+    <mi>E</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>=</mo>
+  <mi>I</mi>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mi>p</mi>
+  <mo stretchy="false">(</mo>
+  <mi>m</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>&#x3C8;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>E</mi>
+    <mi>m</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math></div><p>Positivity gives nonnegative probabilities, and completeness makes their sum one. The POVM specifies the outcome statistics, but not necessarily the state update.</p><div class="quiz" data-answer="1" data-explain="The probability is the squared norm of Mₘ|ψ⟩, so the sum of Mₘ†Mₘ must be the identity."><span class="tag">Concept check 6</span><p>What condition must a complete collection of measurement operators satisfy?</p><div class="options"><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>m</mi>
+  </munder>
+  <msub>
+    <mi>M</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>=</mo>
+  <mi>I</mi>
+</math></button><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>m</mi>
+  </munder>
+  <msubsup>
+    <mi>M</mi>
+    <mi>m</mi>
+    <mo>&#x2020;</mo>
+  </msubsup>
+  <msub>
+    <mi>M</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>=</mo>
+  <mi>I</mi>
+</math></button><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msubsup>
+    <mi>M</mi>
+    <mi>m</mi>
+    <mn>2</mn>
+  </msubsup>
+  <mo>=</mo>
+  <mi>I</mi>
+</math> for every outcome</button></div><div class="feedback" role="status"></div></div><h3>Projective measurements: a familiar special case</h3><p>For a standard (Lüders) projective measurement of <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>A</mi>
+</math>, take the measurement operators to be its spectral projectors: <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>M</mi>
+    <mi>j</mi>
+  </msub>
+  <mo>=</mo>
+  <msub>
+    <mi>P</mi>
+    <mi>j</mi>
+  </msub>
+</math>. They satisfy</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msubsup>
+    <mi>P</mi>
+    <mi>j</mi>
+    <mo>&#x2020;</mo>
+  </msubsup>
+  <mo>=</mo>
+  <msub>
+    <mi>P</mi>
+    <mi>j</mi>
+  </msub>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <msub>
+    <mi>P</mi>
+    <mi>j</mi>
+  </msub>
+  <msub>
+    <mi>P</mi>
+    <mi>k</mi>
+  </msub>
+  <mo>=</mo>
+  <msub>
+    <mi>&#x3B4;</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>j</mi>
+      <mi>k</mi>
+    </mrow>
+  </msub>
+  <msub>
+    <mi>P</mi>
+    <mi>j</mi>
+  </msub>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>j</mi>
+  </munder>
+  <msub>
+    <mi>P</mi>
+    <mi>j</mi>
+  </msub>
+  <mo>=</mo>
+  <mi>I</mi>
+</math></div><p>For a rank-one projector <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>P</mi>
+    <mi>j</mi>
+  </msub>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <mo stretchy="false">|</mo>
+</math>, this becomes</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>p</mi>
+  <mo stretchy="false">(</mo>
+  <mi>j</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <msup>
+    <mrow data-mjx-texclass="ORD">
+      <mo stretchy="false">|</mo>
+    </mrow>
+    <mn>2</mn>
+  </msup>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>&#x3C8;</mi>
+    <mi>j</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>&#x223C;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math></div><p>If the outcome is degenerate, the state is projected onto its whole eigenspace rather than one predetermined eigenket. Immediately repeating the same Lüders measurement, without intervening evolution, gives the same outcome.</p><div class="demo"><h3>Explore a spin measurement</h3><p class="small">Prepare <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mi>cos</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B8;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <msup>
+    <mi>e</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>i</mi>
+      <mi>&#x3C6;</mi>
+    </mrow>
+  </msup>
+  <mi>sin</mi>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3B8;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>. Change the state or the measurement basis. Predict the probabilities before moving the sliders.</p><div class="controls"><div class="control"><label for="theta">θ / π: <output id="theta-out">0.50</output></label><input id="theta" type="range" min="0" max="1" step="0.05" value="0.5"></div><div class="control"><label for="phi">φ / π: <output id="phi-out">0.00</output></label><input id="phi" type="range" min="0" max="2" step="0.05" value="0"></div></div><div class="selectrow"><label for="basis">Measurement basis</label><select id="basis"><option value="Z">Z (|0⟩, |1⟩)</option><option value="X" selected>X (|+⟩, |−⟩)</option><option value="Y">Y (|+y⟩, |−y⟩)</option></select></div><div class="statbars"><div class="barrow"><span>+ outcome</span><div class="track"><div class="fill" id="spinplus-bar" style="width:0%"></div></div><output id="spinplus-val">0%</output></div><div class="barrow"><span>− outcome</span><div class="track"><div class="fill alt" id="spinminus-bar" style="width:0%"></div></div><output id="spinminus-val">0%</output></div></div><div class="readout" id="spinmean" aria-live="polite"></div><button id="measure" type="button">Simulate one measurement</button><div id="meas-result" class="sim-result" aria-live="polite">Each click prepares the selected state again and samples one measurement outcome.</div></div><div class="quiz" data-answer="1" data-explain="The state has equal magnitudes in the Z eigenbasis. Born’s rule squares the magnitudes."><span class="tag">Concept check 7</span><p>Prepare <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mo>+</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math> and measure <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>Z</mi>
+</math>. What are the probabilities?</p><div class="options"><button type="button" aria-pressed="false">100% +, 0% −</button><button type="button" aria-pressed="false">50% +, 50% −</button><button type="button" aria-pressed="false">0% +, 100% −</button></div><div class="feedback" role="status"></div></div><div class="quiz" data-answer="0" data-explain="The first measurement projects the state into the + eigenspace; repeating that same projective measurement returns +."><span class="tag">Concept check 8</span><p>After obtaining + in an ideal Lüders Z measurement, immediately repeat Z. What happens?</p><div class="options"><button type="button" aria-pressed="false">+ with certainty.</button><button type="button" aria-pressed="false">± with equal probability.</button><button type="button" aria-pressed="false">The original state is restored.</button></div><div class="feedback" role="status"></div></div><h3>Expectation value is not an eigenvalue</h3><p>When we repeat a measurement on identically prepared systems, we may obtain different outcomes. The expectation value is the theoretical probability-weighted average of outcomes; a sample average estimates it.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>A</mi>
+  <msub>
+    <mo fence="false" stretchy="false">&#x27E9;</mo>
+    <mi>&#x3C8;</mi>
+  </msub>
+  <mo>=</mo>
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>j</mi>
+  </munder>
+  <msub>
+    <mi>a</mi>
+    <mi>j</mi>
+  </msub>
+  <mi>p</mi>
+  <mo stretchy="false">(</mo>
+  <mi>j</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>&#x3C8;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>A</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math></div><div class="example"><p>For <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mo>+</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>, measuring <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>S</mi>
+    <mi>z</mi>
+  </msub>
+</math> gives <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo>+</mo>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo>&#x2212;</mo>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+</math> with equal probabilities. Hence</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <msub>
+    <mi>S</mi>
+    <mi>z</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mfrac>
+    <mn>1</mn>
+    <mn>2</mn>
+  </mfrac>
+  <mfrac>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+    <mn>2</mn>
+  </mfrac>
+  <mo>+</mo>
+  <mfrac>
+    <mn>1</mn>
+    <mn>2</mn>
+  </mfrac>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mo>&#x2212;</mo>
+    <mfrac>
+      <mi data-mjx-alternate="1">&#x210F;</mi>
+      <mn>2</mn>
+    </mfrac>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mo>=</mo>
+  <mn>0</mn>
+</math></div><p>Zero is the expectation value, but it is <strong>not</strong> a possible outcome of this spin measurement.</p></div><div class="quiz" data-answer="1" data-explain="The expectation value is the average predicted by the probability distribution, not necessarily an eigenvalue."><span class="tag">Concept check 9</span><p>If <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <msub>
+    <mi>S</mi>
+    <mi>z</mi>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mn>0</mn>
+</math> for a spin-½ particle, can a single ideal <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>S</mi>
+    <mi>z</mi>
+  </msub>
+</math> measurement return zero?</p><div class="options"><button type="button" aria-pressed="false">Yes, the expectation is the outcome.</button><button type="button" aria-pressed="false">No, only ±ℏ/2 are possible outcomes.</button></div><div class="feedback" role="status"></div></div><h3>General instruments: same statistics, different disturbance</h3><p>For an example, let <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>P</mi>
+    <mn>0</mn>
+  </msub>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mn>0</mn>
+  <mo stretchy="false">|</mo>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>P</mi>
+    <mn>1</mn>
+  </msub>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mn>1</mn>
+  <mo stretchy="false">|</mo>
+</math>. Compare two instruments:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mtable columnalign="center center center" columnspacing="1em" rowspacing="4pt" columnlines="solid none" rowlines="solid none">
+    <mtr>
+      <mtd>
+        <mtext>instrument</mtext>
+      </mtd>
+      <mtd>
+        <msub>
+          <mi>M</mi>
+          <mn>0</mn>
+        </msub>
+      </mtd>
+      <mtd>
+        <msub>
+          <mi>M</mi>
+          <mn>1</mn>
+        </msub>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <mtext>A</mtext>
+      </mtd>
+      <mtd>
+        <msub>
+          <mi>P</mi>
+          <mn>0</mn>
+        </msub>
+      </mtd>
+      <mtd>
+        <msub>
+          <mi>P</mi>
+          <mn>1</mn>
+        </msub>
+      </mtd>
+    </mtr>
+    <mtr>
+      <mtd>
+        <mtext>B</mtext>
+      </mtd>
+      <mtd>
+        <mi>X</mi>
+        <msub>
+          <mi>P</mi>
+          <mn>0</mn>
+        </msub>
+      </mtd>
+      <mtd>
+        <mi>X</mi>
+        <msub>
+          <mi>P</mi>
+          <mn>1</mn>
+        </msub>
+      </mtd>
+    </mtr>
+  </mtable>
+</math></div><p>Because <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>X</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mi>X</mi>
+  <mo>=</mo>
+  <mi>I</mi>
+</math>, both have the effects <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>E</mi>
+    <mn>0</mn>
+  </msub>
+  <mo>=</mo>
+  <msub>
+    <mi>P</mi>
+    <mn>0</mn>
+  </msub>
+</math>, <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>E</mi>
+    <mn>1</mn>
+  </msub>
+  <mo>=</mo>
+  <msub>
+    <mi>P</mi>
+    <mn>1</mn>
+  </msub>
+</math>. They have the same outcome probabilities on every input. But outcome 0 leaves the system in <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math> for A and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math> for B. Thus not every instrument with projector-valued effects is a Lüders instrument.</p><div class="quiz" data-answer="1" data-explain="The effects Mₘ†Mₘ do not determine Mₘ uniquely. A unitary applied after the measurement can change the conditional state without changing its probability."><span class="tag">Concept check 10</span><p>If two instruments have the same POVM, must they have identical post-measurement states?</p><div class="options"><button type="button" aria-pressed="false">Yes, the POVM gives the entire state update.</button><button type="button" aria-pressed="false">No, it determines the probabilities but not the update.</button></div><div class="feedback" role="status"></div></div><details><summary>Extension: density operators and several Kraus operators per outcome</summary><p>More generally, an outcome can correspond to a completely positive map with several Kraus operators. The maps sum to a trace-preserving channel.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">E</mi>
+    </mrow>
+    <mi>m</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3C1;</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>k</mi>
+  </munder>
+  <msub>
+    <mi>M</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>m</mi>
+      <mi>k</mi>
+    </mrow>
+  </msub>
+  <mi>&#x3C1;</mi>
+  <msubsup>
+    <mi>M</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>m</mi>
+      <mi>k</mi>
+    </mrow>
+    <mo>&#x2020;</mo>
+  </msubsup>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mrow data-mjx-texclass="ORD">
+      <mi>m</mi>
+      <mo>,</mo>
+      <mi>k</mi>
+    </mrow>
+  </munder>
+  <msubsup>
+    <mi>M</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>m</mi>
+      <mi>k</mi>
+    </mrow>
+    <mo>&#x2020;</mo>
+  </msubsup>
+  <msub>
+    <mi>M</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>m</mi>
+      <mi>k</mi>
+    </mrow>
+  </msub>
+  <mo>=</mo>
+  <mi>I</mi>
+</math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>p</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>=</mo>
+  <mi>Tr</mi>
+  <mo stretchy="false">[</mo>
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">E</mi>
+    </mrow>
+    <mi>m</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3C1;</mi>
+  <mo stretchy="false">)</mo>
+  <mo stretchy="false">]</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="1em"></mspace>
+  </mstyle>
+  <msub>
+    <mi>&#x3C1;</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <msub>
+        <mrow data-mjx-texclass="ORD">
+          <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">E</mi>
+        </mrow>
+        <mi>m</mi>
+      </msub>
+      <mo stretchy="false">(</mo>
+      <mi>&#x3C1;</mi>
+      <mo stretchy="false">)</mo>
+    </mrow>
+    <msub>
+      <mi>p</mi>
+      <mi>m</mi>
+    </msub>
+  </mfrac>
+  <mtext>&#xA0;</mtext>
+  <mo stretchy="false">(</mo>
+  <msub>
+    <mi>p</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>&gt;</mo>
+  <mn>0</mn>
+  <mo stretchy="false">)</mo>
+</math></div><p>The effect is <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>E</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>=</mo>
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>k</mi>
+  </munder>
+  <msubsup>
+    <mi>M</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>m</mi>
+      <mi>k</mi>
+    </mrow>
+    <mo>&#x2020;</mo>
+  </msubsup>
+  <msub>
+    <mi>M</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>m</mi>
+      <mi>k</mi>
+    </mrow>
+  </msub>
+</math>. If we ignore the outcome, the final state is <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <munder>
+    <mo data-mjx-texclass="OP">&#x2211;</mo>
+    <mi>m</mi>
+  </munder>
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">E</mi>
+    </mrow>
+    <mi>m</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mi>&#x3C1;</mi>
+  <mo stretchy="false">)</mo>
+</math>. For a projective measurement, this removes coherences between distinct eigenspaces. This extends the single-operator form above.</p></details></section><section id="dynamics"><span class="tag">04 · Dynamics (時間演化)</span><h2>How does a closed system evolve?</h2><div class="axiom"><span class="tag">Axiom 4</span><p>The time evolution of a closed quantum system is described by a unitary operator <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>U</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo>,</mo>
+  <msub>
+    <mi>t</mi>
+    <mn>0</mn>
+  </msub>
+  <mo stretchy="false">)</mo>
+</math>. The Hamiltonian generates continuous time evolution.</p></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo stretchy="false">|</mo>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mi>U</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo>,</mo>
+  <msub>
+    <mi>t</mi>
+    <mn>0</mn>
+  </msub>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <msub>
+    <mi>t</mi>
+    <mn>0</mn>
+  </msub>
+  <mo stretchy="false">)</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <msup>
+    <mi>U</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mi>U</mi>
+  <mo>=</mo>
+  <mi>U</mi>
+  <msup>
+    <mi>U</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mo>=</mo>
+  <mi>I</mi>
+</math></div><p>Why unitary? The state must remain normalized for every initial state:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <msub>
+    <mi>t</mi>
+    <mn>0</mn>
+  </msub>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msup>
+    <mi>U</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mi>U</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <msub>
+    <mi>t</mi>
+    <mn>0</mn>
+  </msub>
+  <mo stretchy="false">)</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mn>1</mn>
+</math></div><p>Norm preservation for all states implies <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>U</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mi>U</mi>
+  <mo>=</mo>
+  <mi>I</mi>
+</math>; reversible closed-system evolution also gives <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>U</mi>
+  <msup>
+    <mi>U</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mo>=</mo>
+  <mi>I</mi>
+</math>. Thus probabilities remain normalized, and the inverse evolution is <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>U</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+</math>.</p><h3>From infinitesimal evolution to the Schrödinger equation</h3><p>Write an infinitesimal time step using the Hamiltonian, a self-adjoint generator with units of energy:</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>U</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo>+</mo>
+  <mi>d</mi>
+  <mi>t</mi>
+  <mo>,</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mi>I</mi>
+  <mo>&#x2212;</mo>
+  <mfrac>
+    <mi>i</mi>
+    <mi data-mjx-alternate="1">&#x210F;</mi>
+  </mfrac>
+  <mi>H</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="0.167em"></mspace>
+  </mstyle>
+  <mi>d</mi>
+  <mi>t</mi>
+  <mo>+</mo>
+  <mi>O</mi>
+  <mo stretchy="false">(</mo>
+  <mi>d</mi>
+  <msup>
+    <mi>t</mi>
+    <mn>2</mn>
+  </msup>
+  <mo stretchy="false">)</mo>
+</math></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo stretchy="false">|</mo>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo>+</mo>
+  <mi>d</mi>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="INNER">
+    <mo data-mjx-texclass="OPEN">(</mo>
+    <mi>I</mi>
+    <mo>&#x2212;</mo>
+    <mfrac>
+      <mi>i</mi>
+      <mi data-mjx-alternate="1">&#x210F;</mi>
+    </mfrac>
+    <mi>H</mi>
+    <mo stretchy="false">(</mo>
+    <mi>t</mi>
+    <mo stretchy="false">)</mo>
+    <mi>d</mi>
+    <mi>t</mi>
+    <mo data-mjx-texclass="CLOSE">)</mo>
+  </mrow>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mi>O</mi>
+  <mo stretchy="false">(</mo>
+  <mi>d</mi>
+  <msup>
+    <mi>t</mi>
+    <mn>2</mn>
+  </msup>
+  <mo stretchy="false">)</mo>
+</math></div><p>Subtract the state at time <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>t</mi>
+</math>, divide by <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>d</mi>
+  <mi>t</mi>
+</math>, and take the limit. We obtain</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>i</mi>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mfrac>
+    <mi>d</mi>
+    <mrow>
+      <mi>d</mi>
+      <mi>t</mi>
+    </mrow>
+  </mfrac>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mi>H</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math></div><p>For a time-independent Hamiltonian, the solution is</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>U</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo>,</mo>
+  <msub>
+    <mi>t</mi>
+    <mn>0</mn>
+  </msub>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <msup>
+    <mi>e</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mo>&#x2212;</mo>
+      <mi>i</mi>
+      <mi>H</mi>
+      <mo stretchy="false">(</mo>
+      <mi>t</mi>
+      <mo>&#x2212;</mo>
+      <msub>
+        <mi>t</mi>
+        <mn>0</mn>
+      </msub>
+      <mo stretchy="false">)</mo>
+      <mrow data-mjx-texclass="ORD">
+        <mo>/</mo>
+      </mrow>
+      <mi data-mjx-alternate="1">&#x210F;</mi>
+    </mrow>
+  </msup>
+</math></div><p>For a time-dependent Hamiltonian whose values commute at all times, integrate the Hamiltonian in the exponent. In general, the evolution requires time ordering. See the <a href="https://lidyalaw00.github.io/quantum-mechanics-lessons/lessons/quantum-dynamics.html">Quantum Dynamics lesson</a> for detailed derivations and the two pictures of dynamics.</p><div class="demo"><h3>Watch a relative phase evolve</h3><p class="small">Take <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>H</mi>
+  <mo>=</mo>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mi>&#x3C9;</mi>
+  <mi>Z</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+</math> and prepare <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mo>+</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>. The probabilities in Z stay fixed, but the X probabilities oscillate because the two components acquire different phases.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo stretchy="false">|</mo>
+  <mi>&#x3C8;</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <msup>
+        <mi>e</mi>
+        <mrow data-mjx-texclass="ORD">
+          <mo>&#x2212;</mo>
+          <mi>i</mi>
+          <mi>&#x3C9;</mi>
+          <mi>t</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>/</mo>
+          </mrow>
+          <mn>2</mn>
+        </mrow>
+      </msup>
+      <mrow data-mjx-texclass="ORD">
+        <mo stretchy="false">|</mo>
+      </mrow>
+      <mn>0</mn>
+      <mo fence="false" stretchy="false">&#x27E9;</mo>
+      <mo>+</mo>
+      <msup>
+        <mi>e</mi>
+        <mrow data-mjx-texclass="ORD">
+          <mi>i</mi>
+          <mi>&#x3C9;</mi>
+          <mi>t</mi>
+          <mrow data-mjx-texclass="ORD">
+            <mo>/</mo>
+          </mrow>
+          <mn>2</mn>
+        </mrow>
+      </msup>
+      <mrow data-mjx-texclass="ORD">
+        <mo stretchy="false">|</mo>
+      </mrow>
+      <mn>1</mn>
+      <mo fence="false" stretchy="false">&#x27E9;</mo>
+    </mrow>
+    <msqrt>
+      <mn>2</mn>
+    </msqrt>
+  </mfrac>
+</math></div><div class="control"><label for="time">ωt / π: <output id="time-out">0.00</output></label><input id="time" type="range" min="0" max="2" step="0.05" value="0"></div><svg viewBox="0 0 440 160" role="img" aria-label="Spin state rotating in the xy plane and X measurement probability"><circle cx="95" cy="80" r="57" fill="none" stroke="#c9dcda" stroke-width="2"/><path d="M22 80H171M95 8V152" stroke="#c9dcda"/><text x="174" y="84" font-size="12">x</text><text x="99" y="12" font-size="12">y</text><line id="rot-arrow" x1="95" y1="80" x2="152" y2="80" stroke="#087c79" stroke-width="4" stroke-linecap="round"/><circle id="rot-tip" cx="152" cy="80" r="5" fill="#087c79"/><text x="235" y="21" font-size="12">P(+ in X)</text><path d="M235 33V129H425" stroke="#9cb0b6" fill="none"/><path id="rot-curve" stroke="#087c79" stroke-width="2.5" fill="none"/><circle id="rot-dot" r="5" fill="#b85f28"/><text x="235" y="145" font-size="11">0</text><text x="425" y="145" font-size="11" text-anchor="end">2π</text></svg><div class="statbars"><div class="barrow"><span>X +</span><div class="track"><div class="fill" id="dx-bar" style="width:0%"></div></div><output id="dx-val">0%</output></div><div class="barrow"><span>Z +</span><div class="track"><div class="fill alt" id="dz-bar" style="width:0%"></div></div><output id="dz-val">0%</output></div></div><div id="dyn-read" class="readout" aria-live="polite"></div></div><div class="quiz" data-answer="1" data-explain="Unitary means U† = U⁻¹; it does not require U to be self-adjoint."><span class="tag">Concept check 11</span><p>Which condition expresses the unitarity of the propagator?</p><div class="options"><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>U</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mo>=</mo>
+  <mi>U</mi>
+</math></button><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>U</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mi>U</mi>
+  <mo>=</mo>
+  <mi>I</mi>
+</math></button><button type="button" aria-pressed="false"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>U</mi>
+    <mn>2</mn>
+  </msup>
+  <mo>=</mo>
+  <mn>0</mn>
+</math></button></div><div class="feedback" role="status"></div></div><div class="quiz" data-answer="1" data-explain="The time-dependent factor multiplies the whole energy eigenket, leaving every fixed measurement probability unchanged."><span class="tag">Concept check 12</span><p>For a time-independent H, an energy eigenket evolves by <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>e</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mo>&#x2212;</mo>
+      <mi>i</mi>
+      <mi>E</mi>
+      <mi>t</mi>
+      <mrow data-mjx-texclass="ORD">
+        <mo>/</mo>
+      </mrow>
+      <mi data-mjx-alternate="1">&#x210F;</mi>
+    </mrow>
+  </msup>
+</math>. Do time-independent observable statistics change?</p><div class="options"><button type="button" aria-pressed="false">Yes, because the ket changes.</button><button type="button" aria-pressed="false">No, because the change is only a global phase.</button></div><div class="feedback" role="status"></div></div><div class="quiz" data-answer="1" data-explain="Closed-system time evolution is reversible and norm-preserving; conditioning on a measurement outcome can change the state nonunitarily."><span class="tag">Concept check 13</span><p>Is the ordinary unitary evolution of a closed system the same rule as a conditional measurement update?</p><div class="options"><button type="button" aria-pressed="false">Yes, all state changes are unitary.</button><button type="button" aria-pressed="false">No, conditional measurement updates generally are not unitary.</button></div><div class="feedback" role="status"></div></div></section><section id="composite"><span class="tag">05 · Composite systems (複合系統)</span><h2>How do we combine quantum systems?</h2><p class="mini">Supplementary explanation of axiom 5, which is listed in the Fundamental Concepts 3 outline but is not developed there.</p><div class="axiom"><span class="tag">Axiom 5</span><p>The state space of a composite system is the tensor product of the state spaces of its subsystems.</p></div><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">H</mi>
+    </mrow>
+    <mrow data-mjx-texclass="ORD">
+      <mi>A</mi>
+      <mi>B</mi>
+    </mrow>
+  </msub>
+  <mo>=</mo>
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">H</mi>
+    </mrow>
+    <mi>A</mi>
+  </msub>
+  <mo>&#x2297;</mo>
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">H</mi>
+    </mrow>
+    <mi>B</mi>
+  </msub>
+</math></div><p>If A and B are each qubits, the joint space has dimension <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mn>2</mn>
+  <mo>&#xD7;</mo>
+  <mn>2</mn>
+  <mo>=</mo>
+  <mn>4</mn>
+</math>. Its product basis is</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo fence="false" stretchy="false">{</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>00</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>,</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>01</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>,</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>10</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>,</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>11</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo fence="false" stretchy="false">}</mo>
+  <mo>,</mo>
+  <mstyle scriptlevel="0">
+    <mspace width="2em"></mspace>
+  </mstyle>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>i</mi>
+  <mi>j</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>i</mi>
+  <msub>
+    <mo fence="false" stretchy="false">&#x27E9;</mo>
+    <mi>A</mi>
+  </msub>
+  <mo>&#x2297;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>j</mi>
+  <msub>
+    <mo fence="false" stretchy="false">&#x27E9;</mo>
+    <mi>B</mi>
+  </msub>
+</math></div><p>A product state means that the two systems have their own separate pure state descriptions.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo stretchy="false">|</mo>
+  <mi>&#x3C8;</mi>
+  <msub>
+    <mo fence="false" stretchy="false">&#x27E9;</mo>
+    <mrow data-mjx-texclass="ORD">
+      <mi>A</mi>
+      <mi>B</mi>
+    </mrow>
+  </msub>
+  <mo>=</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>a</mi>
+  <msub>
+    <mo fence="false" stretchy="false">&#x27E9;</mo>
+    <mi>A</mi>
+  </msub>
+  <mo>&#x2297;</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mi>b</mi>
+  <msub>
+    <mo fence="false" stretchy="false">&#x27E9;</mo>
+    <mi>B</mi>
+  </msub>
+</math></div><p>For example, <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mo>+</mo>
+  <msub>
+    <mo fence="false" stretchy="false">&#x27E9;</mo>
+    <mi>A</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <msub>
+    <mo fence="false" stretchy="false">&#x27E9;</mo>
+    <mi>B</mi>
+  </msub>
+  <mo>=</mo>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>00</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>10</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <msqrt>
+    <mn>2</mn>
+  </msqrt>
+</math>. Not every joint ket can be written in this form. Consider</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mo stretchy="false">|</mo>
+  <msup>
+    <mi mathvariant="normal">&#x3A6;</mi>
+    <mo>+</mo>
+  </msup>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <mo stretchy="false">|</mo>
+      <mn>00</mn>
+      <mo fence="false" stretchy="false">&#x27E9;</mo>
+      <mo>+</mo>
+      <mrow data-mjx-texclass="ORD">
+        <mo stretchy="false">|</mo>
+      </mrow>
+      <mn>11</mn>
+      <mo fence="false" stretchy="false">&#x27E9;</mo>
+    </mrow>
+    <msqrt>
+      <mn>2</mn>
+    </msqrt>
+  </mfrac>
+</math></div><p>This is an entangled state. To see why, expand a hypothetical product <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">(</mo>
+  <mi>a</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mi>b</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+  <mo>&#x2297;</mo>
+  <mo stretchy="false">(</mo>
+  <mi>c</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mi>d</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+</math>. Its coefficients are <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>a</mi>
+  <mi>c</mi>
+  <mo>,</mo>
+  <mi>a</mi>
+  <mi>d</mi>
+  <mo>,</mo>
+  <mi>b</mi>
+  <mi>c</mi>
+  <mo>,</mo>
+  <mi>b</mi>
+  <mi>d</mi>
+</math>. Having both <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>a</mi>
+  <mi>c</mi>
+  <mo>&#x2260;</mo>
+  <mn>0</mn>
+</math> and <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>b</mi>
+  <mi>d</mi>
+  <mo>&#x2260;</mo>
+  <mn>0</mn>
+</math> forces both cross terms to be nonzero, contradicting the Bell state's zero cross terms.</p><div class="quiz" data-answer="1" data-explain="Dimensions multiply under the tensor product: 2 × 3 = 6."><span class="tag">Concept check 14</span><p>What is the dimension of a qubit combined with a three-level system?</p><div class="options"><button type="button" aria-pressed="false">5</button><button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">8</button></div><div class="feedback" role="status"></div></div><h3>Measuring a subsystem</h3><p>If Alice measures A while Bob does nothing, a local effect on A acts as <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>E</mi>
+    <mi>a</mi>
+  </msub>
+  <mo>&#x2297;</mo>
+  <msub>
+    <mi>I</mi>
+    <mi>B</mi>
+  </msub>
+</math> on the joint system. When both measure, the joint probability is</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>p</mi>
+  <mo stretchy="false">(</mo>
+  <mi>a</mi>
+  <mo>,</mo>
+  <mi>b</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <msub>
+    <mi>&#x3C8;</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>A</mi>
+      <mi>B</mi>
+    </mrow>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>E</mi>
+    <mi>a</mi>
+  </msub>
+  <mo>&#x2297;</mo>
+  <msub>
+    <mi>F</mi>
+    <mi>b</mi>
+  </msub>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msub>
+    <mi>&#x3C8;</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mi>A</mi>
+      <mi>B</mi>
+    </mrow>
+  </msub>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math></div><p>For the Bell state above, if both measure Z, only 00 and 11 occur, each with probability ½. Each local result is random, yet their results agree perfectly. The mixture of 00 and 11 reproduces these Z statistics, but not all statistics in other bases.</p><div class="demo"><h3>Compare product, mixed, and entangled states</h3><p class="small">Choose a preparation and a common measurement basis. The four bars show the joint probabilities. Compare Z measurements first, then X measurements.</p><div class="selectrow"><label for="jointstate">Preparation</label><select id="jointstate"><option value="bell">Bell state (|00⟩ + |11⟩)/√2</option><option value="mix">50:50 mixture of |00⟩ and |11⟩</option><option value="prod">Product state |+⟩|+⟩</option></select></div><div class="selectrow" style="margin-top:10px"><label for="jointbasis">Both measure</label><select id="jointbasis"><option value="Z">Z</option><option value="X">X</option></select></div><div class="statbars"><div class="barrow"><span>++</span><div class="track"><div class="fill" id="joint0-bar" style="width:0%"></div></div><output id="joint0-val">0%</output></div><div class="barrow"><span>+−</span><div class="track"><div class="fill alt" id="joint1-bar" style="width:0%"></div></div><output id="joint1-val">0%</output></div><div class="barrow"><span>−+</span><div class="track"><div class="fill alt" id="joint2-bar" style="width:0%"></div></div><output id="joint2-val">0%</output></div><div class="barrow"><span>−−</span><div class="track"><div class="fill" id="joint3-bar" style="width:0%"></div></div><output id="joint3-val">0%</output></div></div><div class="readout" id="joint-read" aria-live="polite"></div></div><div class="quiz" data-answer="1" data-explain="A sum of product kets is not necessarily a product state. Here the two nonzero diagonal coefficients and two zero cross coefficients cannot arise from a product."><span class="tag">Concept check 15</span><p>Is <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>00</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>+</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>11</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo stretchy="false">)</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <msqrt>
+    <mn>2</mn>
+  </msqrt>
+</math> a product of two single-qubit pure states?</p><div class="options"><button type="button" aria-pressed="false">Yes, because it contains two product kets.</button><button type="button" aria-pressed="false">No, the superposition cannot be factorized.</button></div><div class="feedback" role="status"></div></div><div class="quiz" data-answer="1" data-explain="The only joint outcomes are ++ and −−, each with probability 1/2. The local outcomes are not independent."><span class="tag">Concept check 16</span><p>In the Bell state above, both parties measure Z. What is the probability of ++?</p><div class="options"><button type="button" aria-pressed="false">1/4</button><button type="button" aria-pressed="false">1/2</button><button type="button" aria-pressed="false">1</button></div><div class="feedback" role="status"></div></div><details><summary>Extension: local density operator</summary><p>To describe one subsystem alone, take the partial trace of the joint density operator. For the Bell state,</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <msub>
+    <mi>&#x3C1;</mi>
+    <mi>A</mi>
+  </msub>
+  <mo>=</mo>
+  <msub>
+    <mi>Tr</mi>
+    <mi>B</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <msup>
+    <mi mathvariant="normal">&#x3A6;</mi>
+    <mo>+</mo>
+  </msup>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo fence="false" stretchy="false">&#x27E8;</mo>
+  <msup>
+    <mi mathvariant="normal">&#x3A6;</mi>
+    <mo>+</mo>
+  </msup>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mfrac>
+    <mn>1</mn>
+    <mn>2</mn>
+  </mfrac>
+  <msub>
+    <mi>I</mi>
+    <mi>A</mi>
+  </msub>
+</math></div><p>The full joint state is pure, but each individual subsystem has a mixed state. Its local statistics are exactly those of the maximally mixed qubit. The joint correlations cannot be recovered from the local density operators alone.</p></details></section><section id="practice"><span class="tag">Put the postulates together</span><h2>From preparation to prediction</h2><div class="example"><h3>Worked example: prepare, evolve, measure</h3><p>Prepare a qubit in <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>. Let <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>H</mi>
+  <mo>=</mo>
+  <mi data-mjx-alternate="1">&#x210F;</mi>
+  <mi>&#x3C9;</mi>
+  <mi>X</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mn>2</mn>
+</math> and evolve for <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>t</mi>
+  <mo>=</mo>
+  <mi>&#x3C0;</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo>/</mo>
+  </mrow>
+  <mo stretchy="false">(</mo>
+  <mn>2</mn>
+  <mi>&#x3C9;</mi>
+  <mo stretchy="false">)</mo>
+</math>. Then measure Z.</p><p><strong>Step 1: Find the unitary.</strong> Using <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>X</mi>
+    <mn>2</mn>
+  </msup>
+  <mo>=</mo>
+  <mi>I</mi>
+</math>, the exponential separates into even and odd powers.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>U</mi>
+  <mo>=</mo>
+  <msup>
+    <mi>e</mi>
+    <mrow data-mjx-texclass="ORD">
+      <mo>&#x2212;</mo>
+      <mi>i</mi>
+      <mi>&#x3C0;</mi>
+      <mi>X</mi>
+      <mrow data-mjx-texclass="ORD">
+        <mo>/</mo>
+      </mrow>
+      <mn>4</mn>
+    </mrow>
+  </msup>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <mi>I</mi>
+      <mo>&#x2212;</mo>
+      <mi>i</mi>
+      <mi>X</mi>
+    </mrow>
+    <msqrt>
+      <mn>2</mn>
+    </msqrt>
+  </mfrac>
+</math></div><p><strong>Step 2: Apply it to the initial state.</strong></p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>U</mi>
+  <mrow data-mjx-texclass="ORD">
+    <mo stretchy="false">|</mo>
+  </mrow>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <mo stretchy="false">|</mo>
+      <mn>0</mn>
+      <mo fence="false" stretchy="false">&#x27E9;</mo>
+      <mo>&#x2212;</mo>
+      <mi>i</mi>
+      <mrow data-mjx-texclass="ORD">
+        <mo stretchy="false">|</mo>
+      </mrow>
+      <mn>1</mn>
+      <mo fence="false" stretchy="false">&#x27E9;</mo>
+    </mrow>
+    <msqrt>
+      <mn>2</mn>
+    </msqrt>
+  </mfrac>
+</math></div><p><strong>Step 3: Apply Born’s rule.</strong> Both Z eigenstates have equal squared amplitudes.</p><div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>p</mi>
+  <mo stretchy="false">(</mo>
+  <mn>0</mn>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mi>p</mi>
+  <mo stretchy="false">(</mo>
+  <mn>1</mn>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mfrac>
+    <mn>1</mn>
+    <mn>2</mn>
+  </mfrac>
+</math></div><p><strong>Step 4: Update the state.</strong> If outcome 1 occurs, the post-measurement ray is <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>1</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>. A subsequent immediate ideal Z measurement returns 1 with certainty.</p></div><div class="quiz" data-answer="1" data-explain="X|0⟩ = |1⟩, the − eigenstate of Z."><span class="tag">Concept check 17</span><p>Prepare <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mn>0</mn>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math>, apply <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>X</mi>
+</math>, then measure <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>Z</mi>
+</math>. What is the result?</p><div class="options"><button type="button" aria-pressed="false">+ with certainty.</button><button type="button" aria-pressed="false">− with certainty.</button><button type="button" aria-pressed="false">Both with equal probability.</button></div><div class="feedback" role="status"></div></div><div class="quiz" data-answer="1" data-explain="The state and dynamics determine the input to the measurement; Born’s rule supplies probabilities and the instrument specifies the conditional update."><span class="tag">Concept check 18</span><p>What is the correct order for predicting a measurement after closed-system evolution?</p><div class="options"><button type="button" aria-pressed="false">Choose an eigenvalue, then find a state consistent with it.</button><button type="button" aria-pressed="false">Prepare a state, evolve it, apply the measurement probability rule, and condition if an outcome is known.</button><button type="button" aria-pressed="false">Calculate an expectation value and use it as the guaranteed outcome.</button></div><div class="feedback" role="status"></div></div><h3>Summary</h3><div class="table-wrap"><table><thead><tr><th>Postulate</th><th>Mathematical object</th><th>What it tells us</th></tr></thead><tbody><tr><td>1. States</td><td>Ray <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mi>&#x3C8;</mi>
+  <mo fence="false" stretchy="false">&#x27E9;</mo>
+</math> in <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow data-mjx-texclass="ORD">
+    <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">H</mi>
+  </mrow>
+</math></td><td>How we represent the preparation</td></tr><tr><td>2. Observables</td><td>Self-adjoint <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>A</mi>
+</math></td><td>Possible measurement values</td></tr><tr><td>3. Measurement</td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>M</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>,</mo>
+  <mtext>&#xA0;</mtext>
+  <msub>
+    <mi>E</mi>
+    <mi>m</mi>
+  </msub>
+  <mo>=</mo>
+  <msubsup>
+    <mi>M</mi>
+    <mi>m</mi>
+    <mo>&#x2020;</mo>
+  </msubsup>
+  <msub>
+    <mi>M</mi>
+    <mi>m</mi>
+  </msub>
+</math></td><td>Probabilities and state updates</td></tr><tr><td>4. Dynamics</td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mi>U</mi>
+    <mo>&#x2020;</mo>
+  </msup>
+  <mi>U</mi>
+  <mo>=</mo>
+  <mi>I</mi>
+</math>, Hamiltonian <math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>H</mi>
+</math></td><td>Time evolution of a closed system</td></tr><tr><td>5. Composite systems</td><td><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">H</mi>
+    </mrow>
+    <mi>A</mi>
+  </msub>
+  <mo>&#x2297;</mo>
+  <msub>
+    <mrow data-mjx-texclass="ORD">
+      <mi data-mjx-variant="-tex-calligraphic" mathvariant="script">H</mi>
+    </mrow>
+    <mi>B</mi>
+  </msub>
+</math></td><td>Joint states and correlations</td></tr></tbody></table></div><p>These rules form a framework rather than a set of disconnected formulas. Start with the state, identify the measurement or evolution, and apply the rule that answers your physical question.</p><p>For additional practice, visit the <a href="https://lidyalaw00.github.io/quantum-mechanics-lessons/lessons/QM-maths-exercises/">Quantum Mechanics Practice Studio</a>.</p></section></main><footer class="course-license-footer"><span>Educational content</span><div class="course-license-links"><a class="course-license-badge" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a href="/quantum-mechanics-lessons/license.html">Scope and third-party exceptions ↗</a></div><a href="#">Back to top ↑</a></footer><script>
+'use strict';const $=id=>document.getElementById(id),pi=Math.PI;
+function bar(id,p){p=Math.max(0,Math.min(1,p));$(id+'-bar').style.width=(100*p)+'%';$(id+'-val').textContent=(p*100).toFixed(1)+'%'}
+const solved=new Set();document.querySelectorAll('.quiz').forEach((q,i)=>{q.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>{const correct=j===Number(q.dataset.answer);q.querySelectorAll('button').forEach(x=>{x.classList.remove('chosen-right','chosen-wrong');x.setAttribute('aria-pressed','false')});b.classList.add(correct?'chosen-right':'chosen-wrong');b.setAttribute('aria-pressed','true');const f=q.querySelector('.feedback');f.className='feedback '+(correct?'good':'bad');f.textContent=(correct?'Correct! ':'Not quite. ')+q.dataset.explain;if(correct)solved.add(i);else solved.delete(i);$('progress').value=solved.size;$('progress-text').textContent=solved.size+' / '+document.querySelectorAll('.quiz').length+' concept checks solved'}))});
+function spin(){const t=Number($('theta').value)*pi,f=Number($('phi').value)*pi,k=$('basis').value;const mean=k==='Z'?Math.cos(t):k==='X'?Math.sin(t)*Math.cos(f):Math.sin(t)*Math.sin(f);const p=(1+mean)/2;$('theta-out').textContent=(t/pi).toFixed(2);$('phi-out').textContent=(f/pi).toFixed(2);bar('spinplus',p);bar('spinminus',1-p);$('spinmean').textContent='Expected Pauli outcome ⟨'+k+'⟩ = '+mean.toFixed(3);$('meas-result').textContent='Click to prepare this state and sample one outcome.';return [p,k]};['theta','phi','basis'].forEach(id=>$(id).addEventListener(id==='basis'?'change':'input',spin));$('measure').addEventListener('click',()=>{const [p,k]=spin(),plus=Math.random()<p;const ket=k==='Z'?(plus?'|0⟩':'|1⟩'):k==='X'?(plus?'|+⟩':'|−⟩'):(plus?'|+y⟩':'|−y⟩');$('meas-result').textContent='Outcome '+(plus?'+1':'−1')+'; after the ideal projective measurement: '+ket+'. An immediate repeat of the same measurement gives this outcome with certainty.'});spin();
+function dynamics(){const s=Number($('time').value),a=s*pi,x=95+57*Math.cos(a),y=80-57*Math.sin(a);$('time-out').textContent=s.toFixed(2);$('rot-arrow').setAttribute('x2',x);$('rot-arrow').setAttribute('y2',y);$('rot-tip').setAttribute('cx',x);$('rot-tip').setAttribute('cy',y);const p=(1+Math.cos(a))/2;bar('dx',p);bar('dz',.5);$('rot-dot').setAttribute('cx',235+190*s/2);$('rot-dot').setAttribute('cy',129-96*p);$('dyn-read').textContent='Relative phase = '+s.toFixed(2)+'π; Z probabilities stay 50:50.'};$('rot-curve').setAttribute('d',Array.from({length:101},(_,i)=>(i?'L':'M')+(235+190*i/100)+','+(129-48*(1+Math.cos(2*pi*i/100)))).join(' '));$('time').addEventListener('input',dynamics);dynamics();
+function joint(){const s=$('jointstate').value,b=$('jointbasis').value,p=s==='bell'||(s==='mix'&&b==='Z')?[.5,0,0,.5]:s==='prod'&&b==='X'?[1,0,0,0]:[.25,.25,.25,.25];p.forEach((v,i)=>bar('joint'+i,v));$('joint-read').textContent='P(A and B agree) = '+((p[0]+p[3])*100).toFixed(1)+'%; P(A = +) = '+((p[0]+p[1])*100).toFixed(1)+'%.'}['jointstate','jointbasis'].forEach(id=>$(id).addEventListener('change',joint));joint();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script></body></html>
