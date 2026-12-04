@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light" name="color-scheme"/><title>The Aharonov–Bohm Effect | Quantum Mechanics</title><style>
+:root{--ink:#172e3c;--muted:#516774;--navy:#133f53;--teal:#087c79;--light:#eaf6f4;--paper:#fff;--canvas:#f4f8f9;--line:#dbe6e9;--yellow:#fffbdf;--yellowline:#e1cc77;--orange:#b85f28;--shadow:0 8px 30px #153f5310}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.68 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--teal)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #159c9c;outline-offset:3px}header{background:linear-gradient(120deg,#123747,#155a64);color:white;padding:56px 22px 42px;position:relative;overflow:hidden}.wrap{max-width:990px;margin:auto}.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:#a8e6df}h1{font-size:clamp(2.2rem,5.6vw,3.8rem);line-height:1.08;letter-spacing:-.045em;margin:10px 0 16px}header p{max-width:700px;color:#e0eff0;font-size:1.12rem;margin:0}nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px #12374708}nav .wrap{display:flex;overflow-x:auto;padding:10px 16px;gap:7px}nav a{white-space:nowrap;text-decoration:none;font-size:.83rem;font-weight:650;padding:6px 9px;border-radius:7px;color:var(--navy)}nav a:hover{background:var(--light)}main{max-width:990px;margin:auto;padding:20px 16px 44px}section{background:#fff;border:1px solid var(--line);border-radius:18px;margin:20px 0;padding:clamp(16px,3.6vw,32px);box-shadow:var(--shadow)}h2{font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 14px;color:var(--navy)}h3{font-size:1.14rem;color:var(--navy);margin:24px 0 8px}h4{font-size:1rem;margin:12px 0 5px}p{margin:10px 0 14px}li{margin:5px 0}.small,.caption{font-size:.86rem;color:var(--muted);line-height:1.5}.tag{font-size:.75rem;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:8px}.eq{background:#f4f8f9;border:1px solid #e1eaed;border-radius:10px;margin:13px 0;padding:13px 10px;overflow-x:auto;text-align:center}.eq math{font-size:1.1em;min-width:max-content}math{font-family:math, "Cambria Math",serif;vertical-align:middle}.eq math[display=block]{margin:auto}.callout{background:var(--light);border-left:4px solid var(--teal);border-radius:8px;padding:13px 16px;margin:17px 0}.callout p:last-child{margin-bottom:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{border:1px solid var(--line);background:#fbfdfd;border-radius:12px;padding:15px;min-width:0}.panel h3{margin:0 0 9px}.demo{background:#f9fcfc;border:1px solid #b9d9d6;border-radius:14px;padding:16px;margin:20px 0}.demo h3{margin-top:0}.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap}.control{flex:1;min-width:180px}.control label{display:block;font-size:.88rem;font-weight:700;margin-bottom:4px}.control input[type=range]{width:100%;accent-color:var(--teal)}.readout{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin-top:9px;font-size:.9rem;font-variant-numeric:tabular-nums}.readout strong{color:var(--teal)}button,select{font:inherit;color:var(--ink);border:1px solid #b9c9cf;background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--teal);background:#f4fbfa}.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}.btnrow button{font-size:.85rem}.quiz{background:var(--yellow);border:1px solid var(--yellowline);border-radius:12px;padding:15px;margin:19px 0}.quiz .tag{color:#83691c}.quiz p{margin:0 0 10px;font-weight:650}.options{display:grid;gap:7px}.options button{text-align:left;background:#fffdf3;border-color:#dfd4a4;line-height:1.45;font-size:.94rem}.options button.chosen-right{background:#e4f4eb;border-color:#6bb595}.options button.chosen-wrong{background:#fff0e7;border-color:#d49c72}.feedback{margin-top:9px;font-size:.92rem;min-height:0;line-height:1.5}.feedback:empty{display:none}.feedback.good{color:#125d41}.feedback.bad{color:#8d411d}details{border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin:12px 0;background:#fbfdfd}summary{cursor:pointer;color:var(--navy);font-weight:700}details[open] summary{margin-bottom:10px}.table-wrap{overflow-x:auto;margin:14px 0}table{width:100%;border-collapse:collapse;min-width:500px;font-size:.93rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 12px;vertical-align:top}th{color:var(--navy);background:var(--light)}svg{max-width:100%;height:auto;display:block}svg text{font-family:system-ui,sans-serif;fill:var(--ink)}.diagram{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0}.diagram figcaption{padding:6px 8px}.legend{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:.86rem;color:var(--muted)}.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.teal{background:#087c79}.orange{background:#bd6c34}.blue{background:#4e73a9}.source{font-size:.86rem;color:var(--muted)}.progress{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}progress{accent-color:var(--teal);flex:1;max-width:220px;height:9px}footer{color:var(--muted);font-size:.85rem;text-align:center;padding:0 16px 28px}.twoeq{display:grid;grid-template-columns:1fr 1fr;gap:10px}.twoeq .eq{margin:0}.note-label{color:var(--teal);font-weight:700}.exercise{border:1px solid var(--line);border-radius:12px;padding:16px;margin:15px 0}.answer-input{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.answer-input input{width:110px;border:1px solid #9eafb6;border-radius:8px;padding:9px;font:inherit}.answer-input button{background:var(--teal);color:white;border-color:var(--teal)}@media(max-width:650px){body{font-size:15.5px}header{padding:39px 18px 32px}.grid,.twoeq{grid-template-columns:1fr}section{margin:14px 0;border-radius:14px}main{padding:8px 10px 30px}.demo{padding:11px}.eq{padding:11px 6px}.eq math{font-size:1em}.control{min-width:140px}.diagram{padding:3px}.panel{padding:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.home-link{display:inline-block;color:#d6f6f2;text-decoration:none;font-size:.88rem;margin:0 0 22px;font-weight:600}.home-link:hover{text-decoration:underline}.diagram{width:100%;max-width:100%;margin:14px 0}.diagram svg{width:100%}.timing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.timing div{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdfd}.timing strong{display:block;color:var(--teal);font-size:.9rem;margin-bottom:4px}.timing p{font-size:.91rem;margin:0}.strip{margin:10px 0;display:block;width:100%;background:white;border:1px solid var(--line);border-radius:9px}.strip text{font-size:12px}.mini-label{font-size:.86rem;color:var(--muted);font-weight:650;margin:12px 0 4px}.demo .diagram{margin:12px 0}.numeric-control{margin-top:10px}.summary-table{min-width:530px}.readout{overflow-wrap:anywhere}footer a{margin:0 5px}.eq math{min-width:max-content}math mo[stretchy="false"]{ }@media(max-width:650px){.timing{grid-template-columns:1fr}.timing div{padding:10px}.home-link{margin-bottom:16px}.strip text{font-size:14px}.control{min-width:0;flex-basis:100%}.btnrow button{flex-grow:1}.eq{overscroll-behavior-x:contain}}
+
+/* Keep the reading path short; longer proofs are optional. */
+.lesson-roadmap{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}.lesson-roadmap a{background:#eaf6f4;border-radius:7px;padding:6px 10px;font-size:.83rem;text-decoration:none;font-weight:650}.keyline{font-size:1.02rem}.eq math{max-width:100%;min-width:0!important}.eq{overflow-x:auto}.eq math[display=block]{width:max-content;max-width:none}.advanced{margin:18px 0}.advanced summary{font-size:.97rem}.advanced[open]{padding-bottom:16px}.note-label{font-weight:700}.pulse-plot{margin:12px 0}.notation{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:#fbfdfd}.notation p{margin:4px 0}.diagram text{dominant-baseline:auto}.eq math[display=block]{font-size:1.13em} @media(max-width:650px){.eq math[display=block]{font-size:1.02em}.lesson-roadmap{gap:5px}.timing{gap:7px}}.pulse-example table{min-width:0;table-layout:fixed}.pulse-example th,.pulse-example td{text-align:center;padding:10px 6px}.pulse-example th:first-child,.pulse-example td:first-child{text-align:left;width:38%}@media(max-width:650px){.pulse-example table{font-size:.84rem}.pulse-example th,.pulse-example td{padding:8px 4px}}
+</style><meta name="robots" content="noindex, nofollow, noarchive"><style id="course-navigation-style">
+.course-home-header{display:block!important;position:relative;z-index:5;margin:0!important;padding:12px 20px!important;border:0;border-bottom:1px solid #dbe5e6;border-radius:0;background:#f1f7f7;color:#225759;font:600 14px/1.5 system-ui,sans-serif;text-align:center;width:100%;box-sizing:border-box}
+.course-home-header a{color:inherit!important;text-decoration:none!important;display:inline-block;padding:3px 8px}.course-home-header a:hover{text-decoration:underline!important}
+.course-license-footer{display:flex!important;flex-direction:column;align-items:center;gap:12px;clear:both;position:relative;width:100%;box-sizing:border-box;margin:32px 0 0!important;padding:24px 20px!important;border:0;border-top:1px solid #dbe5e6;border-radius:0;background:#f1f7f7;color:#46676a;font:12px/1.6 system-ui,sans-serif;text-align:center}
+.course-license-footer .course-license-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px}.course-license-footer a{color:inherit!important;text-decoration:none!important}.course-license-footer a:hover{text-decoration:underline!important}.course-license-footer .course-license-badge{border:1px solid #b6cecf;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;letter-spacing:.04em}.course-home-header a:focus-visible,.course-license-footer a:focus-visible{outline:2px solid #087b76;outline-offset:4px}
+@media print{.course-home-header,.course-license-footer{display:none!important}}
+</style></head><body>
+<header id="top"><div class="wrap"><a class="home-link" href="https://lidyalaw00.github.io/quantum-mechanics-lessons/">← Quantum Mechanics lessons</a><div class="eyebrow">Quantum mechanics · Quantum dynamics</div><h1>The Aharonov–Bohm Effect</h1><p>An electron can acquire an observable relative phase without experiencing an electromagnetic force along either path. Follow the story from the Schrödinger equation to the interference pattern.</p></div></header>
+<nav aria-label="Lesson sections"><div class="wrap"><a href="#start">1 · Phase</a><a href="#potentials">2 · Potentials</a><a href="#electric">3 · Electric AB</a><a href="#magnetic">4 · Magnetic AB</a><a href="#gauge">5 · Gauge</a><a href="#current">6 · Current</a><a href="#angular">7 · Angular momentum</a><a href="#practice">8 · Practice</a></div></nav>
+<main>
+<section id="start"><span class="tag">01 · Start with the puzzle</span><h2>What can a phase do?</h2>
+<p>Imagine a coherent beam of electrons split into two paths, then recombined at a detector. The two wave packets can travel entirely through field-free regions, yet their interference pattern can change. How is that possible? First understand what a quantum phase does.</p>
+<p>Write a wavefunction as <math><mi>ψ</mi><mo>=</mo><mi>R</mi><msup><mi>e</mi><mrow><mi>i</mi><mi>φ</mi></mrow></msup></math>. The amplitude gives the probability density <math><mi>ρ</mi><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup></math>, but the phase also matters when amplitudes overlap.</p>
+<div class="lesson-roadmap"><a href="#electric">Electric: phase from time</a><a href="#magnetic">Magnetic: phase from space</a><a href="#gauge">Why gauge matters</a></div><h3>A common phase is invisible</h3><p>If we multiply the entire wavefunction by a real phase factor, the probability density does not change:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mo stretchy="false">|</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>α</mi></mrow></msup><mi>ψ</mi><mo stretchy="false">|</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mo stretchy="false">|</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>α</mi></mrow></msup><mo stretchy="false">|</mo></mrow><mn>2</mn></msup><msup><mrow><mo stretchy="false">|</mo><mi>ψ</mi><mo stretchy="false">|</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mo stretchy="false">|</mo><mi>ψ</mi><mo stretchy="false">|</mo></mrow><mn>2</mn></msup></math></div>
+<p>The same cancellation occurs in every expectation value, so multiplying a state by a global phase gives the same physical state.</p>
+<h3>A relative phase changes interference</h3><p>For two coherent amplitudes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>ψ</mi>
+<mn>1</mn>
+</msub>
+<mo>=</mo>
+<msub>
+<mi>r</mi>
+<mn>1</mn>
+</msub>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<msub>
+<mi>φ</mi>
+<mn>1</mn>
+</msub>
+</mrow>
+</msup>
+</math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>ψ</mi>
+<mn>2</mn>
+</msub>
+<mo>=</mo>
+<msub>
+<mi>r</mi>
+<mn>2</mn>
+</msub>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<msub>
+<mi>φ</mi>
+<mn>2</mn>
+</msub>
+</mrow>
+</msup>
+</math> at the detector, the amplitudes add before taking the squared modulus:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mtable columnalign="right left" columnspacing="0em" displaystyle="true" rowspacing="3pt">
+<mtr>
+<mtd>
+<mi>I</mi>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mo stretchy="false">|</mo>
+</mrow>
+<msub>
+<mi>ψ</mi>
+<mn>1</mn>
+</msub>
+<mo>+</mo>
+<msub>
+<mi>ψ</mi>
+<mn>2</mn>
+</msub>
+<msup>
+<mo stretchy="false">|</mo>
+<mn>2</mn>
+</msup>
+</mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<msubsup>
+<mi>r</mi>
+<mn>1</mn>
+<mn>2</mn>
+</msubsup>
+<mo>+</mo>
+<msubsup>
+<mi>r</mi>
+<mn>2</mn>
+<mn>2</mn>
+</msubsup>
+<mo>+</mo>
+<mn>2</mn>
+<msub>
+<mi>r</mi>
+<mn>1</mn>
+</msub>
+<msub>
+<mi>r</mi>
+<mn>2</mn>
+</msub>
+<mi>cos</mi>
+<mo data-mjx-texclass="NONE">⁡</mo>
+<mo stretchy="false">(</mo>
+<msub>
+<mi>φ</mi>
+<mn>1</mn>
+</msub>
+<mo>−</mo>
+<msub>
+<mi>φ</mi>
+<mn>2</mn>
+</msub>
+<mo stretchy="false">)</mo>
+<mo>.</mo>
+</mtd>
+</mtr>
+</mtable>
+</math></div>
+<p>Only the phase difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi mathvariant="normal">Δ</mi>
+<mi>φ</mi>
+<mo>=</mo>
+<msub>
+<mi>φ</mi>
+<mn>1</mn>
+</msub>
+<mo>−</mo>
+<msub>
+<mi>φ</mi>
+<mn>2</mn>
+</msub>
+</math> appears. With equal paths and an ideal 50:50 recombiner, the probability at one output is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>P</mi>
+<mo>+</mo>
+</msub>
+<mo>=</mo>
+<mstyle displaystyle="false" scriptlevel="0">
+<mfrac>
+<mn>1</mn>
+<mn>2</mn>
+</mfrac>
+</mstyle>
+<mo stretchy="false">(</mo>
+<mn>1</mn>
+<mo>+</mo>
+<mi>cos</mi>
+<mo data-mjx-texclass="NONE">⁡</mo>
+<mi mathvariant="normal">Δ</mi>
+<mi>φ</mi>
+<mo stretchy="false">)</mo>
+</math>, and at the other output <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>P</mi>
+<mo>−</mo>
+</msub>
+<mo>=</mo>
+<mn>1</mn>
+<mo>−</mo>
+<msub>
+<mi>P</mi>
+<mo>+</mo>
+</msub>
+</math>.</p>
+<div class="quiz" data-answer="1" data-explain="A common phase cancels in probabilities; a relative phase changes the interference term."><span class="tag">Concept check 1</span><p>Both paths acquire the same additional phase of π/2. What happens to the pattern?</p><div class="options"><button>It shifts by half a fringe.</button><button>It is unchanged.</button><button>Interference disappears.</button></div><div aria-live="polite" class="feedback"></div></div>
+</section>
+<section id="potentials"><span class="tag">02 · The electromagnetic description</span><h2>Fields, potentials, and momentum</h2><p>In classical mechanics, a particle of charge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>q</mi>
+</math> and mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>m</mi>
+</math> experiences the Lorentz force:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>m</mi>
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">v</mi>
+</mrow>
+<mo>˙</mo>
+</mover>
+</mrow>
+<mo>=</mo>
+<mi>q</mi>
+<mo stretchy="false">(</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">E</mi>
+</mrow>
+<mo>+</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">v</mi>
+</mrow>
+<mo>×</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">B</mi>
+</mrow>
+<mo stretchy="false">)</mo>
+<mo>.</mo>
+</math></div>
+<p>With no electric or magnetic field along the path, there is no electromagnetic force. To understand phase, however, it is useful to write the fields in terms of a voltage <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> and a vector potential <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">A</mi></math>.</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">E</mi>
+</mrow>
+<mo>=</mo>
+<mo>−</mo>
+<mi mathvariant="normal">∇</mi>
+<mi>u</mi>
+<mo>−</mo>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>,</mo>
+<mstyle scriptlevel="0">
+<mspace width="2em"></mspace>
+</mstyle>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">B</mi>
+</mrow>
+<mo>=</mo>
+<mi mathvariant="normal">∇</mi>
+<mo>×</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>.</mo>
+</math></div>
+<div class="callout"><strong>Notation used in this lesson (matching Quantum Dynamics 8, slides 6–7).</strong><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math> is potential <em>energy</em> (J or eV); <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>φ</mi></math> is quantum phase (radians), and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Φ</mi><mi>B</mi></msub></math> is magnetic flux. We use <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math> for voltage (volts) when needed, with <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi><mo>=</mo><mi>q</mi><mi>u</mi></math>. For an electron, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi><mo>=</mo><mo>−</mo><mi>e</mi></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>e</mi><mo>&gt;</mo><mn>0</mn></math> is the magnitude of the elementary charge.</p></div>
+<h3>The Schrödinger equation contains the potentials</h3>
+<p>For a particle of charge <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi></math> and mass <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>, the canonical momentum operator is <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">p</mi><mo>=</mo><mo>−</mo><mi>i</mi><mi>ℏ</mi><mo>∇</mo></math>. In quantum mechanics, the electromagnetic potentials enter the Hamiltonian directly:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mi>ψ</mi>
+<mo>=</mo>
+<mrow data-mjx-texclass="INNER">
+<mo data-mjx-texclass="OPEN">[</mo>
+<mfrac>
+<mrow>
+<mo stretchy="false">(</mo>
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi mathvariant="normal">∇</mi>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<msup>
+<mo stretchy="false">)</mo>
+<mn>2</mn>
+</msup>
+</mrow>
+<mrow>
+<mn>2</mn>
+<mi>m</mi>
+</mrow>
+</mfrac>
+<mo>+</mo>
+<mi>V</mi>
+<mo data-mjx-texclass="CLOSE">]</mo>
+</mrow>
+<mi>ψ</mi>
+<mo>.</mo>
+</math></div>
+<p>The square is an operator product: derivatives also act on <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">A</mi></math> when it depends on position. The important point is that the scalar potential energy <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi></math> and vector potential <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">A</mi></math> enter the evolution of the wavefunction. That is how a phase can change even in a field-free region.</p>
+<div class="table-wrap"><table><thead><tr><th>Quantity</th><th>Meaning</th></tr></thead><tbody><tr><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">p</mi>
+</mrow>
+</math></td><td>Canonical momentum; generates translations, represented by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi mathvariant="normal">∇</mi>
+</math>.</td></tr><tr><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi mathvariant="bold-italic">π</mi>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">p</mi>
+</mrow>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+</math></td><td>Kinetic momentum; equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>m</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">v</mi>
+</mrow>
+</math>, the momentum associated with motion.</td></tr><tr><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">E</mi>
+</mrow>
+<mo>,</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">B</mi>
+</mrow>
+</math></td><td>Physical electromagnetic fields, which enter the Lorentz force.</td></tr><tr><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>u</mi>
+<mo>,</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+</math></td><td>Potentials used to represent the fields and quantum evolution; not unique.</td></tr></tbody></table></div><details class="advanced"><summary>Optional derivation: from classical momentum to the Hamiltonian</summary><p>For a nonrelativistic charged particle (ignoring spin), the classical Lagrangian in an electromagnetic field is</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>L</mi>
+<mo>=</mo>
+<mstyle displaystyle="false" scriptlevel="0">
+<mfrac>
+<mn>1</mn>
+<mn>2</mn>
+</mfrac>
+</mstyle>
+<mi>m</mi>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">v</mi>
+</mrow>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>⋅</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">v</mi>
+</mrow>
+<mo>−</mo>
+<mi>V</mi>
+<mo>.</mo>
+</math></div><p>Take the derivative with respect to velocity to obtain the canonical momentum:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">p</mi>
+</mrow>
+<mo>=</mo>
+<mfrac>
+<mrow>
+<mi>∂</mi>
+<mi>L</mi>
+</mrow>
+<mrow>
+<mi>∂</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">v</mi>
+</mrow>
+</mrow>
+</mfrac>
+<mo>=</mo>
+<mi>m</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">v</mi>
+</mrow>
+<mo>+</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>.</mo>
+</math></div><p>Thus the mechanical (kinetic) momentum is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi mathvariant="bold-italic">π</mi>
+<mo>=</mo>
+<mi>m</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">v</mi>
+</mrow>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">p</mi>
+</mrow>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+</math>. The Hamiltonian follows from the Legendre transform:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mtable columnalign="right left" columnspacing="0em" displaystyle="true" rowspacing="3pt">
+<mtr>
+<mtd>
+<mi>H</mi>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">p</mi>
+</mrow>
+<mo>⋅</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">v</mi>
+</mrow>
+<mo>−</mo>
+<mi>L</mi>
+</mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<mstyle displaystyle="false" scriptlevel="0">
+<mfrac>
+<mn>1</mn>
+<mn>2</mn>
+</mfrac>
+</mstyle>
+<mi>m</mi>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">v</mi>
+</mrow>
+<mn>2</mn>
+</msup>
+<mo>+</mo>
+<mi>V</mi>
+</mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<mfrac>
+<mrow>
+<mo stretchy="false">(</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">p</mi>
+</mrow>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<msup>
+<mo stretchy="false">)</mo>
+<mn>2</mn>
+</msup>
+</mrow>
+<mrow>
+<mn>2</mn>
+<mi>m</mi>
+</mrow>
+</mfrac>
+<mo>+</mo>
+<mi>V</mi>
+<mo>.</mo>
+</mtd>
+</mtr>
+</mtable>
+</math></div></details>
+<div class="quiz" data-answer="2" data-explain="Zero field means no local electromagnetic force, but the potentials need not vanish. A nontrivial relative phase can still appear."><span class="tag">Concept check 2</span><p>At a point where E = B = 0, must the vector potential and scalar potential both be zero?</p><div class="options"><button>Yes, always.</button><button>Only the scalar potential must be zero.</button><button>No; zero fields constrain derivatives of the potentials.</button></div><div aria-live="polite" class="feedback"></div></div>
+</section>
+<section id="electric"><span class="tag">03 · Quantum Dynamics 8, slides 3–6</span><h2>Electric Aharonov–Bohm effect</h2><p class="small">Quantum Dynamics 8, slide 6. The goal is to change the relative phase without applying a local electric force.</p><h3>1 · Set up two conducting cages</h3><figure class="diagram"><svg aria-label="Two shielded metallic tubes receive separate wave packets; voltage applied only while packets inside" role="img" viewbox="0 0 620 230"><defs><marker id="ea" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#087c79"></path></marker></defs><path d="M20 115H95L153 55H450L512 115H595" fill="none" marker-end="url(#ea)" stroke="#087c79" stroke-width="3"></path><path d="M95 115L153 175H450L512 115" fill="none" stroke="#4e73a9" stroke-width="3"></path><rect fill="#e5f3ef" height="64" rx="10" stroke="#087c79" stroke-width="2" width="232" x="185" y="23"></rect><rect fill="#e8eef9" height="64" rx="10" stroke="#4e73a9" stroke-width="2" width="232" x="185" y="143"></rect><path d="M190 55H410M190 175H410" stroke="#9db6ba" stroke-dasharray="5 4"></path><ellipse cx="301" cy="55" fill="#087c79" opacity=".75" rx="22" ry="11"></ellipse><ellipse cx="301" cy="175" fill="#4e73a9" opacity=".75" rx="22" ry="11"></ellipse><text font-size="14" font-weight="650" text-anchor="middle" x="301" y="17">Cage 1 · energy V₁(t)</text><text font-size="14" font-weight="650" text-anchor="middle" x="301" y="136">Cage 2 · energy V₂(t)</text><text font-size="12" text-anchor="middle" x="302" y="101">E = 0 inside</text><text font-size="12" text-anchor="middle" x="302" y="221">E = 0 inside</text><text font-size="12" text-anchor="middle" x="56" y="101">split</text><text font-size="12" text-anchor="middle" x="556" y="101">recombine</text></svg><figcaption class="caption">A charged-particle wave packet is split coherently into two components, which travel through separate metallic cages (conducting tubes). Each packet is much smaller than its cage. The paths recombine after leaving the cages, forming interference fringes.</figcaption></figure><div aria-label="Timing of the electric AB experiment" class="timing"><div><strong>1 &middot; Enter the cages</strong><p>Both cages are at the same reference potential. The potential difference is off. Wait until both wave packets are fully inside.</p></div><div><strong>2 &middot; Apply different potentials</strong><p>While the packets are inside, set the two cage voltages to different values. Their potential energies are then V<sub>1</sub>(t) and V<sub>2</sub>(t), with V<sub>1</sub>(t) &ne; V<sub>2</sub>(t). Each is uniform inside its own cage.</p></div><div><strong>3 &middot; Switch off, then leave</strong><p>Return the cages to their common reference potential before either packet leaves. The accumulated extra phase difference remains as the packets recombine.</p></div></div><p><strong>Why switch only while the packets are inside?</strong> At the openings, the potential may vary with position, creating an electric field. By changing the voltages only while the packets are shielded inside, we avoid these forces in the ideal experiment. We use the same two cages throughout.</p><p>Remember the distinction: the two cages can have different energies, but within each cage the energy is the same at every position. The energies may still change with time:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mo>&nabla;</mo><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><mo>&nabla;</mo><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"/><msub><mi>V</mi><mn>1</mn></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>&ne;</mo><msub><mi>V</mi><mn>2</mn></msub><mo>(</mo><mi>t</mi><mo>)</mo></math></div><p>In the ideal shielded setup, the switching fields are excluded from the packets. In the scalar-potential gauge, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">E</mi><mo>=</mo><mo>&minus;</mo><mo>&nabla;</mo><mi>u</mi><mo>=</mo><mn>0</mn></math>, where <em>u</em> is the voltage and <em>V</em> = <em>qu</em> is the potential energy. There is no local electric force, but can the phase still change?</p><h3>2 · Why does a uniform energy shift change phase?</h3>
+<p>Recall that the Schrödinger equation gives the time evolution of a state. Adding the same spatially uniform potential energy <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>V</mi><mn>0</mn></msub><mo>(</mo><mi>t</mi><mo>)</mo></math> to the Hamiltonian changes the evolution only by a phase:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><menclose notation="box"><mrow><mrow><mo>|</mo><mi>ψ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>⟩</mo></mrow><mo>→</mo><mi mathvariant="normal">exp</mi><mo>[</mo><mo>−</mo><mfrac><mi>i</mi><mi>ℏ</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><msub><mi>V</mi><mn>0</mn></msub><mo>(</mo><msup><mi>t</mi><mo>′</mo></msup><mo>)</mo><mi>d</mi><msup><mi>t</mi><mo>′</mo></msup><mo>]</mo><mrow><mo>|</mo><mi>ψ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>⟩</mo></mrow></mrow></menclose></math></div><p>This is the equation at the top of slides 6 and 7. The extra phase depends on the energy offset and how long it is applied. If the same offset acts on the whole state, it is a global phase and cannot change measurement probabilities.</p><p>For a constant offset applied for duration <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>τ</mi></math>, the phase factor is <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><msub><mi>V</mi><mn>0</mn></msub><mi>τ</mi><mo>/</mo><mi>ℏ</mi></mrow></msup></math>. This is exact even for an otherwise time-dependent Hamiltonian, since the added energy is proportional to the identity.</p><details class="advanced"><summary>Optional derivation: why the extra phase is exact</summary><p>Recall that the initial state evolves according to</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">|</mo><mi>ψ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo stretchy="false">⟩</mo><mo>=</mo><mi>U</mi><mo>(</mo><mi>t</mi><mo>,</mo><mn>0</mn><mo>)</mo><mo stretchy="false">|</mo><mi>ψ</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo stretchy="false">⟩</mo></math></div><p>For a Hamiltonian that commutes with itself at different times,</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>U</mi><mo>(</mo><mi>t</mi><mo>,</mo><mn>0</mn><mo>)</mo><mo>=</mo><mi>exp</mi><mo>[</mo><mo>−</mo><mfrac><mi>i</mi><mi>ℏ</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>H</mi><mo>(</mo><mi>t</mi><mo>′</mo><mo>)</mo><mi>d</mi><mi>t</mi><mo>′</mo><mo>]</mo></math></div><p class="small">If Hamiltonians at different times do not commute, the general propagator requires time ordering. The scalar-offset result below is still exact. In classical mechanics, adding a spatially uniform offset to the potential energy does not change the force, because its spatial gradient is zero. Does it change quantum evolution?</p><p>Suppose we add a spatially uniform energy offset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>V</mi>
+<mn>0</mn>
+</msub>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+</math> to a Hamiltonian <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>H</mi>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+</math>:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi>H</mi>
+<mo>~</mo>
+</mover>
+</mrow>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+<mo>=</mo>
+<mi>H</mi>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+<mo>+</mo>
+<msub>
+<mi>V</mi>
+<mn>0</mn>
+</msub>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+<mi>I</mi>
+<mo>.</mo>
+</math></div><p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>ψ</mi>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+</math> solve the original Schrödinger equation and try a new solution <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi>ψ</mi>
+<mo>~</mo>
+</mover>
+</mrow>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>α</mi>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+</mrow>
+</msup>
+<mi>ψ</mi>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+</math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>α</mi>
+<mo stretchy="false">(</mo>
+<msub>
+<mi>t</mi>
+<mi>i</mi>
+</msub>
+<mo stretchy="false">)</mo>
+<mo>=</mo>
+<mn>0</mn>
+</math>. Differentiate:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mtable columnalign="right left" columnspacing="0em" displaystyle="true" rowspacing="3pt">
+<mtr>
+<mtd>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi>ψ</mi>
+<mo>~</mo>
+</mover>
+</mrow>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>α</mi>
+</mrow>
+</msup>
+<mo stretchy="false">[</mo>
+<mo>−</mo>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi>α</mi>
+<mo>˙</mo>
+</mover>
+</mrow>
+<mi>ψ</mi>
+<mo>+</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mi>ψ</mi>
+<mo stretchy="false">]</mo>
+</mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<mo stretchy="false">[</mo>
+<mi>H</mi>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+<mo>−</mo>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi>α</mi>
+<mo>˙</mo>
+</mover>
+</mrow>
+<mi>I</mi>
+<mo stretchy="false">]</mo>
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi>ψ</mi>
+<mo>~</mo>
+</mover>
+</mrow>
+<mo>.</mo>
+</mtd>
+</mtr>
+</mtable>
+</math></div><p>Comparing with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi>H</mi>
+<mo>~</mo>
+</mover>
+</mrow>
+</math>, we require <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mo>−</mo>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi>α</mi>
+<mo>˙</mo>
+</mover>
+</mrow>
+<mo>=</mo>
+<msub>
+<mi>V</mi>
+<mn>0</mn>
+</msub>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+</math>. Integrating gives</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<menclose notation="box">
+<mrow data-mjx-texclass="ORD">
+<mstyle displaystyle="true" scriptlevel="0">
+<mrow data-mjx-texclass="ORD">
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi>ψ</mi>
+<mo>~</mo>
+</mover>
+</mrow>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+<mo>=</mo>
+<mi>exp</mi>
+<mo data-mjx-texclass="NONE">⁡</mo>
+<mrow data-mjx-texclass="INNER">
+<mo data-mjx-texclass="OPEN">[</mo>
+<mo>−</mo>
+<mfrac>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mfrac>
+<msubsup>
+<mo data-mjx-texclass="OP">∫</mo>
+<mrow data-mjx-texclass="ORD">
+<msub>
+<mi>t</mi>
+<mi>i</mi>
+</msub>
+</mrow>
+<mrow data-mjx-texclass="ORD">
+<mi>t</mi>
+</mrow>
+</msubsup>
+<msub>
+<mi>V</mi>
+<mn>0</mn>
+</msub>
+<mo stretchy="false">(</mo>
+<msup>
+<mi>t</mi>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+<mo stretchy="false">)</mo>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<mi>d</mi>
+<msup>
+<mi>t</mi>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+<mo data-mjx-texclass="CLOSE">]</mo>
+</mrow>
+<mi>ψ</mi>
+<mo stretchy="false">(</mo>
+<mi>t</mi>
+<mo stretchy="false">)</mo>
+<mo>.</mo>
+</mrow>
+</mstyle>
+</mrow>
+</menclose>
+</math></div></details>
+<h3>3 · Subtract the phases of the two paths</h3><p>Now apply the same idea separately to each packet, using its own potential energy <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>V</mi><mn>1</mn></msub></math> or <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>V</mi><mn>2</mn></msub></math>. The additional phase on path <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> is</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>φ</mi><mi>j</mi></msub><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>ℏ</mi></mfrac><msubsup><mo>∫</mo><msub><mi>t</mi><mi>i</mi></msub><msub><mi>t</mi><mi>f</mi></msub></msubsup><msub><mi>V</mi><mi>j</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mi>d</mi><mi>t</mi></math></div>
+<p>When the packets recombine, the two individual phase changes combine into a relative phase. Subtract path 2 from path 1, as in the lecture:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><menclose notation="box"><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mi>ℏ</mi></mfrac><msubsup><mo>∫</mo><msub><mi>t</mi><mi>i</mi></msub><msub><mi>t</mi><mi>f</mi></msub></msubsup><mo>[</mo><msub><mi>V</mi><mn>2</mn></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>−</mo><msub><mi>V</mi><mn>1</mn></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>]</mo><mi>d</mi><mi>t</mi></mrow></menclose></math></div>
+<p>This is exactly the formula on slide 6. The phase difference changes the interference term even though the electrons did not experience a local electric force. We also write this extra electric AB phase as <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Δ</mi><msub><mi>φ</mi><mi>E</mi></msub><mo>=</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub></math>.</p><h3>4 &middot; One pulse: how does the phase build up?</h3><p>A <strong>pulse</strong> is a time interval during which we apply a potential difference while both packets are inside. For one rectangular pulse, the two energies are held at constant values V<sub>1</sub> and V<sub>2</sub> at the same time for a duration <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>&tau;</mi></math>. The integral then becomes</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><menclose notation="box"><mrow><mi>Δ</mi><msub><mi>φ</mi><mi>E</mi></msub><mo>=</mo><mfrac><mrow><mo>(</mo><msub><mi>V</mi><mn>2</mn></msub><mo>−</mo><msub><mi>V</mi><mn>1</mn></msub><mo>)</mo><mi>τ</mi></mrow><mi>ℏ</mi></mfrac></mrow></menclose></math></div><p>Neither energy needs to be nonzero individually. Only their difference matters. A common energy shift changes both phases equally. After switching off the difference, no further relative phase is added by the pulse, but the phase already accumulated is not erased.</p>
+<div class="table-wrap"><table style="min-width:300px"><thead><tr><th>V₁ (meV)</th><th>V₂ (meV)</th><th>V₂ − V₁ (meV)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>5</td><td>5</td><td>0</td></tr><tr><td>0</td><td>5</td><td>+5</td></tr><tr><td>5</td><td>10</td><td>+5</td></tr></tbody></table></div><p class="small">A voltage difference is related to the energy difference by V₂ − V₁ = q(u₂ − u₁), not by treating a voltage as an energy. For electrons, q = −e.</p><div class="quiz" data-answer="1" data-explain="Both paths gain the same phase if their energy histories are identical. The added relative phase is zero, whether the common energy is zero or nonzero."><span class="tag">Concept check 3</span><p>Both cages have V₁ = V₂ = 2 meV for the same duration. Does this pulse shift the pattern?</p><div class="options"><button type="button">Yes, because the energies are nonzero.</button><button type="button">No, because the phase changes are equal.</button><button type="button">Yes, but only for electrons.</button></div><div aria-live="polite" class="feedback"></div></div><div class="demo" id="rect-lab"><h3>Try it &middot; One pulse in the two cages</h3><p>V<sub>1</sub> and V<sub>2</sub> belong to the two different cages at the <strong>same time</strong>. Both packets are inside throughout the pulse. Change the two energies and the common duration &tau; to see how the signed area between the curves determines the fringe shift.</p><div class="controls"><div class="control"><label for="energy1">V₁: <output id="energy1-val">1.00 meV</output></label><input id="energy1" max="3" min="-3" step="0.05" type="range" value="1"/></div><div class="control"><label for="energy2">V₂: <output id="energy2-val">2.00 meV</output></label><input id="energy2" max="3" min="-3" step="0.05" type="range" value="2"/></div><div class="control"><label for="duration">Pulse duration τ: <output id="duration-value">1.00 ps</output></label><input id="duration" max="5" min="0" step="0.05" type="range" value="1"/></div></div><div class="btnrow"><button id="rect-equal" type="button">Same energy</button><button id="rect-reset" type="button">One energy is zero</button><button id="rect-period" type="button">Full phase period</button></div><div class="legend"><span><i class="swatch teal"></i>V₁</span><span><i class="swatch blue"></i>V₂</span><span>Shaded: area between curves</span></div><svg aria-label="Potential energies of the cages versus time" class="pulse-plot" id="energy-pulses" role="img" viewbox="0 0 640 210"></svg><svg aria-label="Reference interference fringes and fringes after a potential energy pulse" class="strip" id="elec-fringes" role="img" viewbox="0 0 640 210"></svg><div aria-live="polite" class="readout" id="rect-read"></div><p class="small">Example: a 1 meV energy difference lasting 1 ps gives about 1.52 rad. A whole phase period requires a signed energy-time area of h ≈ 4.136 meV·ps (or its negative).</p></div><h3>5 &middot; Two successive pulses: can the phases cancel?</h3>
+<p>We still use the same two cages and the same two wave packets. The only difference is that we change the voltages more than once <strong>while both packets are still inside</strong>. Two pulses means two successive time intervals, not two cages or two separate experiments.</p>
+<p>For example, start with both energies at zero. While the packets are inside, apply these two energy differences, each for a duration &tau;, where <em>V</em> is a positive energy:</p>
+<div class="table-wrap pulse-example"><table><thead><tr><th>Time interval</th><th>V<sub>1</sub></th><th>V<sub>2</sub></th><th>V<sub>2</sub> &minus; V<sub>1</sub></th></tr></thead><tbody><tr><td>First pulse (&tau;)</td><td>0</td><td>V</td><td>+V</td></tr><tr><td>Second pulse (&tau;)</td><td>V</td><td>0</td><td>&minus;V</td></tr></tbody></table></div>
+<p>Then return both cages to zero before the packets leave. The first pulse adds a positive relative phase; the second adds an equal negative relative phase.</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>&Delta;</mi><msub><mi>&phi;</mi><mi>E</mi></msub><mo>=</mo><mfrac><mrow><mi>V</mi><mi>&tau;</mi></mrow><mi>&hbar;</mi></mfrac><mo>+</mo><mfrac><mrow><mo>(</mo><mo>&minus;</mo><mi>V</mi><mo>)</mo><mi>&tau;</mi></mrow><mi>&hbar;</mi></mfrac><mo>=</mo><mn>0</mn></math></div>
+<p>So the phases cancel. When the packets recombine, there is no added fringe shift, even though the potentials were different while the packets were inside.</p>
+<div class="callout"><strong>Student question: can the two tubes briefly have different potentials but the final pattern remain unchanged?</strong><p>Yes. In addition to the cancellation example above, a nonzero accumulated phase can produce no visible shift if it is a whole multiple of 2&pi;. The general condition for an unchanged pattern is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mo data-mjx-texclass="OP">∫</mo>
+<mo stretchy="false">(</mo>
+<msub>
+<mi>V</mi>
+<mn>2</mn>
+</msub>
+<mo>−</mo>
+<msub>
+<mi>V</mi>
+<mn>1</mn>
+</msub>
+<mo stretchy="false">)</mo>
+<mi>d</mi>
+<mi>t</mi>
+<mo>=</mo>
+<mn>2</mn>
+<mi>π</mi>
+<mi>k</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mo>=</mo>
+<mi>k</mi>
+<mi>h</mi>
+</math>, with integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>k</mi>
+</math>, assuming other phases and amplitudes are unchanged. Even a nonzero integrated difference can correspond to a whole number of fringes.</p></div>
+<div class="quiz" data-answer="0" data-explain="The timing and shielding prevent local electric forces on the packets. The potential energy can still produce a phase."><span class="tag">Concept check 4</span><p>Why must the voltage difference be switched on only after the wave packets are fully inside the tubes?</p><div class="options"><button type="button">To prevent them from experiencing electric fields near the tube ends.</button><button type="button">Because phase can accumulate only when a particle is at rest.</button><button type="button">Because a nonzero voltage destroys the electron charge.</button></div><div aria-live="polite" class="feedback"></div></div><div class="quiz" data-answer="1" data-explain="The two signed phase contributions cancel. At recombination the added relative phase is zero, even though the voltage difference was nonzero earlier."><span class="tag">Concept check 5</span><p>While both packets remain inside the cages, V₂ − V₁ is +V for time τ and −V for another τ. What is the additional electric AB phase?</p><div class="options"><button>2Vτ/ℏ</button><button>0</button><button>Vτ/ℏ</button></div><div aria-live="polite" class="feedback"></div></div>
+<div class="quiz" data-answer="0" data-explain="A spatially uniform scalar potential does not create a local electric field through its gradient. In the ideal electric AB setup the packets are also shielded from the switching fields."><span class="tag">Concept check 6</span><p>How can a tube have a time-dependent voltage but no electric force on a packet inside it?</p><div class="options"><button>The potential is spatially uniform there and switching fields are excluded.</button><button>Any time-dependent voltage must exert a force.</button><button>The electron temporarily loses its charge.</button></div><div aria-live="polite" class="feedback"></div></div><div class="quiz" data-answer="1" data-explain="The energy-time area is approximately h, so the phase is approximately 2π. A whole phase period returns the pattern to its original appearance."><span class="tag">Concept check 7</span><p>The cages have V₂ − V₁ = 1 meV for approximately 4.136 ps. All other contributions are unchanged. What is the closest result?</p><div class="options"><button type="button">The two beams become incoherent.</button><button type="button">The phase is approximately 2π, so the pattern nearly repeats.</button><button type="button">The energy difference has no effect on phase at all.</button></div><div aria-live="polite" class="feedback"></div></div>
+</section>
+<section id="magnetic"><span class="tag">04 · Quantum Dynamics 8, slide 7</span><h2>Magnetic Aharonov–Bohm effect</h2><p>Now replace the two voltage tubes by a long, ideal solenoid. Its magnetic flux is confined to a region the electrons cannot enter. Outside it, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">B</mi>
+</mrow>
+<mo>=</mo>
+<mn>0</mn>
+</math>, but the vector potential need not be zero. Take the flux to be static during each electron's transit, so there is no induced electric field from changing the flux during the experiment.</p><figure class="diagram"><svg aria-label="Electron beam splits into two paths outside a solenoid, recombines at a detector. The enclosed magnetic flux changes relative phase." role="img" viewbox="0 0 640 285"><defs><marker id="arrow" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10z" fill="#087c79"></path></marker><pattern height="14" id="dots" patternunits="userSpaceOnUse" width="14"><circle cx="7" cy="7" fill="#b85f28" r="2"></circle></pattern></defs><rect fill="#eaf6f4" height="45" rx="9" stroke="#087c79" width="78" x="17" y="112"></rect><text font-size="13" font-weight="650" text-anchor="middle" x="56" y="130">electron</text><text font-size="13" text-anchor="middle" x="56" y="147">source</text><path d="M95 135H148" marker-end="url(#arrow)" stroke="#087c79" stroke-width="3"></path><path d="M148 135 C205 40 390 40 468 135" fill="none" marker-end="url(#arrow)" stroke="#087c79" stroke-width="4"></path><path d="M148 135 C205 230 390 230 468 135" fill="none" stroke="#4e73a9" stroke-width="4"></path><circle cx="305" cy="135" fill="#fae9db" r="44" stroke="#b85f28" stroke-width="2"></circle><circle cx="305" cy="135" fill="url(#dots)" r="38"></circle><text font-size="16" font-weight="750" text-anchor="middle" x="305" y="130">B ≠ 0</text><text font-size="12" text-anchor="middle" x="305" y="149">Φ<tspan baseline-shift="sub" font-size="9">B</tspan> (⊙)</text><text fill="#087c79" font-size="15" font-weight="650" text-anchor="middle" x="304" y="29">Path 1 · B = 0</text><text fill="#4e73a9" font-size="15" font-weight="650" text-anchor="middle" x="304" y="253">Path 2 · B = 0</text><path d="M468 135H526" marker-end="url(#arrow)" stroke="#087c79" stroke-width="3"></path><rect fill="#dae9e7" height="135" rx="5" stroke="#087c79" width="20" x="537" y="68"></rect><g fill="#087c79"><rect height="7" opacity=".25" rx="3" width="16" x="539" y="77"></rect><rect height="8" opacity=".65" rx="3" width="16" x="539" y="97"></rect><rect height="10" rx="3" width="16" x="539" y="122"></rect><rect height="8" opacity=".7" rx="3" width="16" x="539" y="151"></rect><rect height="7" opacity=".3" rx="3" width="16" x="539" y="176"></rect></g><text font-size="13" text-anchor="middle" x="548" y="226">screen</text><text font-size="12" text-anchor="middle" x="148" y="165">split</text><text font-size="12" text-anchor="middle" x="468" y="165">recombine</text></svg><figcaption class="caption">Idealized magnetic AB experiment. The electrons travel outside the inaccessible flux region. Changing the confined, static magnetic flux between experimental runs changes the interference pattern. Path 1 is the upper path; path 2 is the lower path. The positive flux is out of the page.</figcaption></figure>
+<h3>How does the enclosed flux create a relative phase?</h3>
+<p>Just as the scalar potential energy changes phase over time, the vector potential changes phase along a spatial path. The additional phase on path <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> is</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>φ</mi><mi>j</mi></msub><mo>=</mo><mfrac><mi>q</mi><mi>ℏ</mi></mfrac><msub><mo>∫</mo><msub><mi>C</mi><mi>j</mi></msub></msub><mi mathvariant="bold">A</mi><mo>⋅</mo><mi>d</mi><mi mathvariant="bold">r</mi></math></div><p>Both paths start and end at the same points. To calculate <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub></math>, follow the upper path 1 forward and the lower path 2 backward. This forms a clockwise loop <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi><mo>=</mo><msub><mi>C</mi><mn>1</mn></msub><mo>−</mo><msub><mi>C</mi><mn>2</mn></msub></math>.</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Δ</mi><msub><mi>φ</mi><mi>B</mi></msub><mo>=</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>=</mo><mfrac><mi>q</mi><mi>ℏ</mi></mfrac><msub><mo>∮</mo><mi>C</mi></msub><mi mathvariant="bold">A</mi><mo>⋅</mo><mi>d</mi><mi mathvariant="bold">r</mi></math></div>
+<p>Define positive <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Φ</mi><mi>B</mi></msub></math> as magnetic flux pointing <strong>out of the page</strong> (⊙), with a counterclockwise boundary. Our path-1-minus-path-2 loop is clockwise, opposite to that boundary. With the surface normal pointing out of the page, Stokes’ theorem gives</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mo>∮</mo><mi>C</mi></msub><mi mathvariant="bold">A</mi><mo>⋅</mo><mi>d</mi><mi mathvariant="bold">r</mi><mo>=</mo><mo>−</mo><msub><mo>∫</mo><mi>Σ</mi></msub><mi mathvariant="bold">B</mi><mo>⋅</mo><mi>d</mi><mi mathvariant="bold">S</mi><mo>=</mo><mo>−</mo><msub><mi>Φ</mi><mi>B</mi></msub></math></div>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><menclose notation="box"><mrow><mi>Δ</mi><mi>ϕ</mi><mo>=</mo><mi>Δ</mi><msub><mi>φ</mi><mi>B</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>q</mi><msub><mi>Φ</mi><mi>B</mi></msub></mrow><mi>ℏ</mi></mfrac><mo>=</mo><mfrac><mrow><mi>e</mi><msub><mi>Φ</mi><mi>B</mi></msub></mrow><mi>ℏ</mi></mfrac></mrow></menclose></math></div>
+<p>This gives precisely the electron formula on slide 7, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Δ</mi><mi>ϕ</mi><mo>=</mo><mfrac><mrow><mi>e</mi><msub><mi>Φ</mi><mi>B</mi></msub></mrow><mi>ℏ</mi></mfrac></math>. Here <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Δ</mi><mi>ϕ</mi></math> is the same relative phase as <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Δ</mi><msub><mi>φ</mi><mi>B</mi></msub></math>. The positive sign comes from the electron charge <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi><mo>=</mo><mo>−</mo><mi>e</mi></math> and the clockwise path subtraction. Reversing the flux or swapping the path labels reverses the phase.</p><details class="advanced"><summary>Optional derivation: the phase from the Schrödinger equation</summary><p>In a small, simply connected region with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">B</mi>
+</mrow>
+<mo>=</mo>
+<mi mathvariant="normal">∇</mi>
+<mo>×</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>=</mo>
+<mn>0</mn>
+</math>, we can write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>=</mo>
+<mi mathvariant="normal">∇</mi>
+<mi>f</mi>
+</math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>ψ</mi>
+<mn>0</mn>
+</msub>
+</math> be a solution without the vector potential. Try</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>ψ</mi>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>q</mi>
+<mi>f</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mrow>
+</msup>
+<msub>
+<mi>ψ</mi>
+<mn>0</mn>
+</msub>
+<mo>.</mo>
+</math></div><p>Apply the kinetic momentum operator, using the product rule:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mtable columnalign="right left" columnspacing="0em" displaystyle="true" rowspacing="3pt">
+<mtr>
+<mtd></mtd>
+<mtd>
+<mi></mi>
+<mo stretchy="false">(</mo>
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi mathvariant="normal">∇</mi>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo stretchy="false">)</mo>
+<mi>ψ</mi>
+</mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>q</mi>
+<mi>f</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mrow>
+</msup>
+<mo stretchy="false">[</mo>
+<mi>q</mi>
+<mi mathvariant="normal">∇</mi>
+<mi>f</mi>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<msub>
+<mi>ψ</mi>
+<mn>0</mn>
+</msub>
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi mathvariant="normal">∇</mi>
+<msub>
+<mi>ψ</mi>
+<mn>0</mn>
+</msub>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<msub>
+<mi>ψ</mi>
+<mn>0</mn>
+</msub>
+<mo stretchy="false">]</mo>
+</mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>q</mi>
+<mi>f</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mrow>
+</msup>
+<mo stretchy="false">(</mo>
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi mathvariant="normal">∇</mi>
+<msub>
+<mi>ψ</mi>
+<mn>0</mn>
+</msub>
+<mo stretchy="false">)</mo>
+<mo>.</mo>
+</mtd>
+</mtr>
+</mtable>
+</math></div><p>Apply it a second time to see that the kinetic-energy term transforms in the same way. For static <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>f</mi>
+</math>, the time derivative also just picks up the same phase. Therefore this is a valid local solution. The accumulated additional phase along a path <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>C</mi>
+<mi>j</mi>
+</msub>
+</math> from the splitter to the recombiner is</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<msubsup>
+<mi>φ</mi>
+<mi>j</mi>
+<mrow data-mjx-texclass="ORD">
+<mo stretchy="false">(</mo>
+<mi>A</mi>
+<mo stretchy="false">)</mo>
+</mrow>
+</msubsup>
+<mo>=</mo>
+<mfrac>
+<mi>q</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mfrac>
+<msub>
+<mo data-mjx-texclass="OP">∫</mo>
+<mrow data-mjx-texclass="ORD">
+<msub>
+<mi>C</mi>
+<mi>j</mi>
+</msub>
+</mrow>
+</msub>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>⋅</mo>
+<mi>d</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">r</mi>
+</mrow>
+<mo>.</mo>
+</math></div></details>
+<h3>But if B = 0, why is the integral not zero?</h3><p>Because the field vanishes <em>on the paths</em>, not everywhere on the surface between them. Every surface spanning a loop that winds once around an ideal infinitely long solenoid must intersect the flux region. Outside the solenoid the accessible region has a hole, so a curl-free vector potential need not be the gradient of one single-valued function on the whole region.</p>
+<div class="grid"><div class="panel"><h3>No enclosed flux</h3><svg aria-label="Closed loop not surrounding flux" role="img" viewbox="0 0 260 180"><rect fill="#fff" height="174" rx="12" width="254" x="3" y="3"></rect><circle cx="170" cy="89" fill="#fae9db" r="28" stroke="#b85f28" stroke-width="2"></circle><text font-size="14" text-anchor="middle" x="170" y="94">B ≠ 0</text><ellipse cx="72" cy="89" fill="#eaf6f4" rx="46" ry="56" stroke="#087c79" stroke-width="3"></ellipse><text font-size="12" text-anchor="middle" x="72" y="93">B = 0</text></svg><p class="small">The loop bounds a surface entirely in the field-free region. The flux integral is zero.</p></div><div class="panel"><h3>Enclosed flux</h3><svg aria-label="Closed loop encircling flux region" role="img" viewbox="0 0 260 180"><ellipse cx="130" cy="89" fill="#eaf6f4" rx="91" ry="68" stroke="#087c79" stroke-width="3"></ellipse><circle cx="130" cy="89" fill="#fae9db" r="30" stroke="#b85f28" stroke-width="2"></circle><text font-size="14" text-anchor="middle" x="130" y="94">B ≠ 0</text><text font-size="11" text-anchor="middle" x="130" y="36">B = 0 outside</text></svg><p class="small">The path itself stays outside the flux, but the surface encloses a region where the field is not zero.</p></div></div>
+<details><summary>Work out a concrete vector potential</summary><p>For a cylindrically symmetric ideal solenoid, one convenient exterior gauge is</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo stretchy="false">(</mo>
+<mi>r</mi>
+<mo stretchy="false">)</mo>
+<mo>=</mo>
+<mfrac>
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mi>B</mi>
+</msub>
+<mrow>
+<mn>2</mn>
+<mi>π</mi>
+<mi>r</mi>
+</mrow>
+</mfrac>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi mathvariant="bold-italic">ϑ</mi>
+<mo stretchy="false">^</mo>
+</mover>
+</mrow>
+<mo>,</mo>
+<mstyle scriptlevel="0">
+<mspace width="2em"></mspace>
+</mstyle>
+<mi>r</mi>
+<mo>&gt;</mo>
+<mi>R</mi>
+<mo>.</mo>
+</math></div><p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>r</mi>
+</math> is distance from the axis and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>R</mi>
+</math> is the solenoid radius. Calculate its curl:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>B</mi>
+<mi>z</mi>
+</msub>
+<mo>=</mo>
+<mfrac>
+<mn>1</mn>
+<mi>r</mi>
+</mfrac>
+<mfrac>
+<mi>d</mi>
+<mrow>
+<mi>d</mi>
+<mi>r</mi>
+</mrow>
+</mfrac>
+<mo stretchy="false">(</mo>
+<mi>r</mi>
+<msub>
+<mi>A</mi>
+<mi>ϑ</mi>
+</msub>
+<mo stretchy="false">)</mo>
+<mo>=</mo>
+<mfrac>
+<mn>1</mn>
+<mi>r</mi>
+</mfrac>
+<mfrac>
+<mi>d</mi>
+<mrow>
+<mi>d</mi>
+<mi>r</mi>
+</mrow>
+</mfrac>
+<mrow data-mjx-texclass="INNER">
+<mo data-mjx-texclass="OPEN">(</mo>
+<mfrac>
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mi>B</mi>
+</msub>
+<mrow>
+<mn>2</mn>
+<mi>π</mi>
+</mrow>
+</mfrac>
+<mo data-mjx-texclass="CLOSE">)</mo>
+</mrow>
+<mo>=</mo>
+<mn>0.</mn>
+</math></div><p>For a counterclockwise circular loop of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>r</mi>
+<mo>&gt;</mo>
+<mi>R</mi>
+</math>, however, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>d</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">r</mi>
+</mrow>
+<mo>=</mo>
+<mi>r</mi>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<mi>d</mi>
+<mi>ϑ</mi>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi mathvariant="bold-italic">ϑ</mi>
+<mo stretchy="false">^</mo>
+</mover>
+</mrow>
+</math>, so</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mo data-mjx-texclass="OP">∮</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>⋅</mo>
+<mi>d</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">r</mi>
+</mrow>
+<mo>=</mo>
+<msubsup>
+<mo data-mjx-texclass="OP">∫</mo>
+<mn>0</mn>
+<mrow data-mjx-texclass="ORD">
+<mn>2</mn>
+<mi>π</mi>
+</mrow>
+</msubsup>
+<mfrac>
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mi>B</mi>
+</msub>
+<mrow>
+<mn>2</mn>
+<mi>π</mi>
+<mi>r</mi>
+</mrow>
+</mfrac>
+<mi>r</mi>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<mi>d</mi>
+<mi>ϑ</mi>
+<mo>=</mo>
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mi>B</mi>
+</msub>
+<mo>.</mo>
+</math></div><p>Locally <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>f</mi>
+<mo>=</mo>
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mi>B</mi>
+</msub>
+<mi>ϑ</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mo stretchy="false">(</mo>
+<mn>2</mn>
+<mi>π</mi>
+<mo stretchy="false">)</mo>
+</math>, but the angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>ϑ</mi>
+</math> changes by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mn>2</mn>
+<mi>π</mi>
+</math> on going around the solenoid. That is why we cannot simply discard the loop integral by using one globally single-valued <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>f</mi>
+</math>.</p></details>
+<h3>How much flux shifts the fringes?</h3><p>For charge magnitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mo stretchy="false">|</mo>
+<mi>q</mi>
+<mo stretchy="false">|</mo>
+</math>, define one flux period <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mn>0</mn>
+</msub>
+<mo>=</mo>
+<mi>h</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mrow data-mjx-texclass="ORD">
+<mo stretchy="false">|</mo>
+</mrow>
+<mi>q</mi>
+<mo stretchy="false">|</mo>
+</math>. Changing the flux by one period adds a relative phase of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mn>2</mn>
+<mi>π</mi>
+</math> in magnitude, so the interference pattern repeats. For an electron, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mn>0</mn>
+</msub>
+<mo>=</mo>
+<mi>h</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi>e</mi>
+</math> (not the superconducting flux quantum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>h</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mo stretchy="false">(</mo>
+<mn>2</mn>
+<mi>e</mi>
+<mo stretchy="false">)</mo>
+</math>, which corresponds to charge magnitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mn>2</mn>
+<mi>e</mi>
+</math>).</p>
+<div class="demo"><h3>Change the magnetic flux</h3><p class="small">Keep the flux static while the electron travels. Positive flux points out of the page (⊙), as defined above, and the added phase is +2π times ΦB/(h/e). Compare the shifted pattern with the reference.</p><div class="controls"><div class="control"><label for="flux">Flux ΦB / (h/e): <output id="flux-val">0.25</output></label><input id="flux" max="2" min="-1" step="0.025" type="range" value="0.25"/></div></div><div class="btnrow"><button data-flux="0">Zero flux</button><button data-flux="0.5">Half a period</button><button data-flux="1">One period</button><button data-flux="-0.25">Reverse sign</button></div><div class="grid"><svg aria-label="Flux inside solenoid and field-free electron paths" role="img" viewbox="0 0 320 205"><path d="M19 103H55Q160 -22 265 103H301M55 103Q160 228 265 103" fill="none" stroke="#087c79" stroke-width="3"></path><circle cx="160" cy="103" fill="#fae9db" id="flux-circle" r="37" stroke="#b85f28" stroke-width="2"></circle><text font-size="25" id="flux-symbol" text-anchor="middle" x="160" y="111">⊙</text><text font-size="12" text-anchor="middle" x="160" y="22">B = 0 along both paths</text><text font-size="12" id="flux-label" text-anchor="middle" x="160" y="157">Positive flux</text><text font-size="11" x="19" y="124">in</text><text font-size="11" text-anchor="end" x="301" y="124">out</text></svg><svg aria-label="Magnetic AB fringe shift" role="img" viewbox="0 0 350 198"><path d="M36 18V160H333" fill="none" stroke="#9cb0b6"></path><text font-size="11" x="23" y="22">I</text><text font-size="11" text-anchor="end" x="333" y="179">detector position</text><path fill="none" id="magnetic-ref" stroke="#94a8b0" stroke-dasharray="5 4" stroke-width="2"></path><path fill="none" id="magnetic-shift" stroke="#087c79" stroke-width="3"></path></svg></div><p class="mini-label">What the interference fringes look like on the detector</p><svg aria-label="Reference and flux-shifted interference fringes" class="strip" id="mag-fringes" role="img" viewbox="0 0 640 210"></svg><div aria-live="polite" class="readout" id="flux-read"></div></div>
+<div class="quiz" data-answer="2" data-explain="Stokes' theorem relates the loop integral to flux through the enclosed surface. The magnetic field is zero on the paths but nonzero in the inaccessible interior."><span class="tag">Concept check 8</span><p>Why does Stokes' theorem not imply a zero AB phase?</p><div class="options"><button>Stokes' theorem fails in quantum mechanics.</button><button>The electrons secretly enter the solenoid.</button><button>The spanning surface includes magnetic flux even though the paths do not.</button></div><div aria-live="polite" class="feedback"></div></div>
+<div class="quiz" data-answer="1" data-explain="The phase has changed by a whole 2π (with a sign depending on charge and loop direction). The interference pattern repeats; it does not imply the flux is zero."><span class="tag">Concept check 9</span><p>The magnetic flux increases by h/e for electrons. What happens to the ideal pattern?</p><div class="options"><button>It becomes completely dark everywhere.</button><button>It returns to the same pattern.</button><button>It shifts by half a fringe.</button></div><div aria-live="polite" class="feedback"></div></div>
+</section>
+<section id="gauge"><span class="tag">05 · Why the potentials are not unique</span><h2>Gauge transformations: changing the description, not the physics</h2><p>Potentials are not unique. A gauge transformation changes the potentials together with the wavefunction without changing the fields or measurable predictions. But equal fields along the electron paths alone do not imply that two physical configurations are gauge equivalent: their enclosed fluxes can differ.</p>
+<h3>Step 1 · Transform the potentials</h3><p>A gauge transformation changes the potentials using a smooth, real function <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>χ</mi><mo>(</mo><mi mathvariant="bold">r</mi><mo>,</mo><mi>t</mi><mo>)</mo></math>. The physical fields stay the same if we also transform the wavefunction consistently:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><menclose notation="box"><mrow><msup><mi mathvariant="bold">A</mi><mo>′</mo></msup><mo>=</mo><mi mathvariant="bold">A</mi><mo>+</mo><mo>∇</mo><mi>χ</mi><mo>,</mo><mspace width="1em"></mspace><msup><mi>u</mi><mo>′</mo></msup><mo>=</mo><mi>u</mi><mo>−</mo><msub><mi>∂</mi><mi>t</mi></msub><mi>χ</mi></mrow></menclose></math></div><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>V</mi><mo>′</mo></msup><mo>=</mo><mi>V</mi><mo>−</mo><mi>q</mi><msub><mi>∂</mi><mi>t</mi></msub><mi>χ</mi><mo>,</mo><mspace width="1em"></mspace><msup><mi>ψ</mi><mo>′</mo></msup><mo>=</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>q</mi><mi>χ</mi><mo>/</mo><mi>ℏ</mi></mrow></msup><mi>ψ</mi></math></div>
+<details class="advanced"><summary>Optional proof: the fields and Schrödinger equation are unchanged</summary><p>Calculate the new fields:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mtable columnalign="right left" columnspacing="0em" displaystyle="true" rowspacing="3pt">
+<mtr>
+<mtd>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">B</mi>
+</mrow>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<mi mathvariant="normal">∇</mi>
+<mo>×</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>+</mo>
+<mi mathvariant="normal">∇</mi>
+<mo>×</mo>
+<mi mathvariant="normal">∇</mi>
+<mi>χ</mi>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">B</mi>
+</mrow>
+<mo>,</mo>
+</mtd>
+</mtr>
+<mtr>
+<mtd>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">E</mi>
+</mrow>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<mo>−</mo>
+<mi mathvariant="normal">∇</mi>
+<mi>u</mi>
+<mo>+</mo>
+<mi mathvariant="normal">∇</mi>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mi>χ</mi>
+<mo>−</mo>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>−</mo>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mi mathvariant="normal">∇</mi>
+<mi>χ</mi>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">E</mi>
+</mrow>
+<mo>.</mo>
+</mtd>
+</mtr>
+</mtable>
+</math></div><p>The two extra terms in the electric field cancel because spatial and time derivatives commute for smooth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>χ</mi>
+</math>.</p><h3>Step 2 · Transform the state consistently</h3><p>We must also change the wavefunction as</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<menclose notation="box">
+<mrow data-mjx-texclass="ORD">
+<mstyle displaystyle="true" scriptlevel="0">
+<mrow data-mjx-texclass="ORD">
+<msup>
+<mi>ψ</mi>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>q</mi>
+<mi>χ</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mrow>
+</msup>
+<mi>ψ</mi>
+<mo>.</mo>
+</mrow>
+</mstyle>
+</mrow>
+</menclose>
+</math></div><p>Why this particular phase? Apply the new kinetic momentum operator:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mtable columnalign="right left" columnspacing="0em" displaystyle="true" rowspacing="3pt">
+<mtr>
+<mtd></mtd>
+<mtd>
+<mi></mi>
+<mo stretchy="false">(</mo>
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi mathvariant="normal">∇</mi>
+<mo>−</mo>
+<mi>q</mi>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+<mo stretchy="false">)</mo>
+<msup>
+<mi>ψ</mi>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+</mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>q</mi>
+<mi>χ</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mrow>
+</msup>
+<mo stretchy="false">[</mo>
+<mo stretchy="false">(</mo>
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi mathvariant="normal">∇</mi>
+<mo>+</mo>
+<mi>q</mi>
+<mi mathvariant="normal">∇</mi>
+<mi>χ</mi>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>−</mo>
+<mi>q</mi>
+<mi mathvariant="normal">∇</mi>
+<mi>χ</mi>
+<mo stretchy="false">)</mo>
+<mi>ψ</mi>
+<mo stretchy="false">]</mo>
+</mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>q</mi>
+<mi>χ</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mrow>
+</msup>
+<mo stretchy="false">(</mo>
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi mathvariant="normal">∇</mi>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo stretchy="false">)</mo>
+<mi>ψ</mi>
+<mo>.</mo>
+</mtd>
+</mtr>
+</mtable>
+</math></div><p>Meanwhile, the time derivative obeys</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<msup>
+<mi>ψ</mi>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>q</mi>
+<mi>χ</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mrow>
+</msup>
+<mo stretchy="false">(</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mi>ψ</mi>
+<mo>−</mo>
+<mi>q</mi>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mi>χ</mi>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<mi>ψ</mi>
+<mo stretchy="false">)</mo>
+<mo>.</mo>
+</math></div><p>Substitute the original Schrödinger equation. The new kinetic term is the transformed old kinetic term, and the extra time derivative changes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>V</mi>
+</math> into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msup>
+<mi>V</mi>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+</math>. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msup>
+<mi>ψ</mi>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+</math> solves the transformed Schrödinger equation. In other words, the transformed quantities describe the same physics. The density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mo stretchy="false">|</mo>
+<msup>
+<mi>ψ</mi>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mo stretchy="false">|</mo>
+</mrow>
+<mn>2</mn>
+</msup>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mo stretchy="false">|</mo>
+</mrow>
+<mi>ψ</mi>
+<msup>
+<mo stretchy="false">|</mo>
+<mn>2</mn>
+</msup>
+</math> is unchanged.</p></details><h3>Step 3 · Check the AB phase</h3><p>Under a smooth, single-valued gauge change, an open-path integral changes by an endpoint term:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mo data-mjx-texclass="OP">∫</mo>
+<mrow data-mjx-texclass="ORD">
+<msub>
+<mi>C</mi>
+<mi>j</mi>
+</msub>
+</mrow>
+</msub>
+<mi mathvariant="normal">∇</mi>
+<mi>χ</mi>
+<mo>⋅</mo>
+<mi>d</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">r</mi>
+</mrow>
+<mo>=</mo>
+<mi>χ</mi>
+<mo stretchy="false">(</mo>
+<msub>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">r</mi>
+</mrow>
+<mi>f</mi>
+</msub>
+<mo stretchy="false">)</mo>
+<mo>−</mo>
+<mi>χ</mi>
+<mo stretchy="false">(</mo>
+<msub>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">r</mi>
+</mrow>
+<mi>i</mi>
+</msub>
+<mo stretchy="false">)</mo>
+<mstyle scriptlevel="0">
+<mspace width="1em"></mspace>
+</mstyle>
+<mtext>(static gauge)</mtext>
+<mo>.</mo>
+</math></div>
+<p>The two paths have identical endpoints, so this extra term cancels in their difference. Equivalently, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mo data-mjx-texclass="OP">∮</mo>
+<mi>C</mi>
+</msub>
+<mi mathvariant="normal">∇</mi>
+<mi>χ</mi>
+<mo>⋅</mo>
+<mi>d</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">r</mi>
+</mrow>
+<mo>=</mo>
+<mn>0</mn>
+</math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi mathvariant="normal">Δ</mi>
+<msub>
+<mi>φ</mi>
+<mi>B</mi>
+</msub>
+</math> is gauge invariant under these transformations. More generally, the physical loop phase factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi mathvariant="normal">Δ</mi>
+<msub>
+<mi>φ</mi>
+<mi>B</mi>
+</msub>
+</mrow>
+</msup>
+</math> is invariant; phase angles are defined modulo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mn>2</mn>
+<mi>π</mi>
+</math>.</p>
+<h3>The unified electric and magnetic phase</h3><p>The electromagnetic part of the action along a prescribed space-time path is obtained from the Lagrangian in section 2:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>S</mi><mi>EM</mi></msub><mo>=</mo><mo>∫</mo><mo>(</mo><mi>q</mi><mi mathvariant="bold">A</mi><mo>⋅</mo><mi>d</mi><mi mathvariant="bold">r</mi><mo>−</mo><mi>V</mi><mi>d</mi><mi>t</mi><mo>)</mo></math></div>
+<p>The corresponding relative phase contribution is</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><menclose notation="box"><mrow><mi>Δ</mi><msub><mi>φ</mi><mi>EM</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>ℏ</mi></mfrac><mo>∮</mo><mo>(</mo><mi>q</mi><mi mathvariant="bold">A</mi><mo>⋅</mo><mi>d</mi><mi mathvariant="bold">r</mi><mo>−</mo><mi>V</mi><mi>d</mi><mi>t</mi><mo>)</mo></mrow></menclose></math></div>
+<p>The loop is in space-time: follow path 1 from the initial event to the final event, then follow path 2 in reverse. The full interference phase also contains any kinetic or other contributions. Under a gauge transformation the integrand changes by <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi><mo>(</mo><mo>∇</mo><mi>χ</mi><mo>⋅</mo><mi>d</mi><mi mathvariant="bold">r</mi><mo>+</mo><msub><mi>∂</mi><mi>t</mi></msub><mi>χ</mi><mi>d</mi><mi>t</mi><mo>)</mo><mo>=</mo><mi>q</mi><mi>d</mi><mi>χ</mi></math>, whose closed-loop integral is zero. The electric and magnetic results are the two special cases we have just studied.</p>
+<div class="callout"><strong>Important interpretation.</strong> The AB effect does not show that a particular numerical value of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+</math> is directly observable. It shows that the electromagnetic potentials enter quantum phase evolution and that their gauge-invariant circulation (or space-time loop phase) can affect measurable interference. Changing the physical enclosed flux is not the same thing as changing gauge.</div>
+<div class="quiz" data-answer="1" data-explain="The potentials and wavefunction change together. The relative phase and all physical predictions remain unchanged; a change of gauge is not a change of the physical flux."><span class="tag">Concept check 10</span><p>We change A to A + ∇χ and consistently transform the scalar potential and state. What happens to the interference pattern?</p><div class="options"><button>It shifts because the vector potential has changed.</button><button>It is unchanged.</button><button>It depends on how large χ is.</button></div><div aria-live="polite" class="feedback"></div></div>
+<p class="small">A nonzero circulation cannot be removed by a globally smooth single-valued real χ. If the flux is an integer multiple of h/|q|, the phase factor around the loop is nevertheless 1. In that special case, a single-valued U(1) phase transformation (whose real phase angle may wind) can give a globally equivalent field-free description on the exterior. Nontrivial loop phase cannot be removed this way.</p><div class="quiz" data-answer="2" data-explain="Zero curl guarantees a local gradient in a simply connected patch, not a globally single-valued gradient on a region with a hole. A nontrivial loop phase cannot be gauged away globally."><span class="tag">Concept check 11</span><p>Can we always set A = 0 everywhere outside a solenoid by one single-valued real gauge function?</p><div class="options"><button>Yes, because B = 0 there.</button><button>Yes, if the particle is slow.</button><button>No; nonzero circulation can prevent this globally.</button></div><div aria-live="polite" class="feedback"></div></div>
+</section>
+<section id="current"><span class="tag">06 · Connection to Quantum Dynamics 7</span><h2>Wavefunction phase and probability current</h2><p class="small"><strong>Optional connection:</strong> You already have the main AB result. Use this section to connect it with probability current and momentum.</p><p>A wavefunction’s phase carries information that its probability density alone does not reveal. This connects the AB effect to the continuity equation in Quantum Dynamics 7. Two details matter: phase is not the same as a momentum eigenvalue, and with a vector potential the phase gradient alone does not determine the physical current.</p>
+<h3>Without an electromagnetic vector potential</h3><p>Write the wavefunction using the polar form (the slides use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>S</mi>
+</math>, an action with units of angular momentum):</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>ψ</mi>
+<mo>=</mo>
+<msqrt>
+<mi>ρ</mi>
+</msqrt>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>S</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mrow>
+</msup>
+<mo>=</mo>
+<msqrt>
+<mi>ρ</mi>
+</msqrt>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>φ</mi>
+</mrow>
+</msup>
+<mo>,</mo>
+<mstyle scriptlevel="0">
+<mspace width="2em"></mspace>
+</mstyle>
+<mi>φ</mi>
+<mo>=</mo>
+<mi>S</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mo>.</mo>
+</math></div>
+<p>The probability density is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>ρ</mi>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mo stretchy="false">|</mo>
+</mrow>
+<mi>ψ</mi>
+<msup>
+<mo stretchy="false">|</mo>
+<mn>2</mn>
+</msup>
+</math>. For a real scalar potential, the continuity equation and current are</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mi>ρ</mi>
+<mo>+</mo>
+<mi mathvariant="normal">∇</mi>
+<mo>⋅</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">j</mi>
+</mrow>
+<mo>=</mo>
+<mn>0</mn>
+<mo>,</mo>
+<mstyle scriptlevel="0">
+<mspace width="2em"></mspace>
+</mstyle>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">j</mi>
+</mrow>
+<mo>=</mo>
+<mfrac>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi>m</mi>
+</mfrac>
+<mi>Im</mi>
+<mo stretchy="false">(</mo>
+<msup>
+<mi>ψ</mi>
+<mo>∗</mo>
+</msup>
+<mi mathvariant="normal">∇</mi>
+<mi>ψ</mi>
+<mo stretchy="false">)</mo>
+<mo>.</mo>
+</math></div>
+<p>Differentiate the polar form:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mtable columnalign="right left" columnspacing="0em" displaystyle="true" rowspacing="3pt">
+<mtr>
+<mtd>
+<mi mathvariant="normal">∇</mi>
+<mi>ψ</mi>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>φ</mi>
+</mrow>
+</msup>
+<mo stretchy="false">(</mo>
+<mi mathvariant="normal">∇</mi>
+<msqrt>
+<mi>ρ</mi>
+</msqrt>
+<mo>+</mo>
+<mi>i</mi>
+<msqrt>
+<mi>ρ</mi>
+</msqrt>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<mi mathvariant="normal">∇</mi>
+<mi>φ</mi>
+<mo stretchy="false">)</mo>
+<mo>,</mo>
+</mtd>
+</mtr>
+<mtr>
+<mtd>
+<msup>
+<mi>ψ</mi>
+<mo>∗</mo>
+</msup>
+<mi mathvariant="normal">∇</mi>
+<mi>ψ</mi>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<msqrt>
+<mi>ρ</mi>
+</msqrt>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<mi mathvariant="normal">∇</mi>
+<msqrt>
+<mi>ρ</mi>
+</msqrt>
+<mo>+</mo>
+<mi>i</mi>
+<mi>ρ</mi>
+<mstyle scriptlevel="0">
+<mspace width="0.167em"></mspace>
+</mstyle>
+<mi mathvariant="normal">∇</mi>
+<mi>φ</mi>
+<mo>.</mo>
+</mtd>
+</mtr>
+</mtable>
+</math></div>
+<p>Only the second term contributes to the imaginary part. Therefore</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<menclose notation="box">
+<mrow data-mjx-texclass="ORD">
+<mstyle displaystyle="true" scriptlevel="0">
+<mrow data-mjx-texclass="ORD">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">j</mi>
+</mrow>
+<mo>=</mo>
+<mfrac>
+<mrow>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi>ρ</mi>
+</mrow>
+<mi>m</mi>
+</mfrac>
+<mi mathvariant="normal">∇</mi>
+<mi>φ</mi>
+<mo>=</mo>
+<mfrac>
+<mi>ρ</mi>
+<mi>m</mi>
+</mfrac>
+<mi mathvariant="normal">∇</mi>
+<mi>S</mi>
+<mo>.</mo>
+</mrow>
+</mstyle>
+</mrow>
+</menclose>
+</math></div>
+<p>Where the current is nonzero, it is normal to a surface of constant phase. Its magnitude also depends on the density, not only on how quickly the phase changes. In the Bohmian interpretation, the velocity field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">j</mi>
+</mrow>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi>ρ</mi>
+</math> guides trajectories; standard quantum mechanics does not require assigning definite trajectories.</p>
+<h3>Same density does not mean same momentum eigenstate</h3><p>For example, at a fixed time take two normalized wavefunctions on a periodic one-dimensional domain of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>L</mi>
+</math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>k</mi>
+<mo>=</mo>
+<mn>2</mn>
+<mi>π</mi>
+<mi>n</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi>L</mi>
+</math>:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>ψ</mi>
+<mn>1</mn>
+</msub>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<mo>=</mo>
+<mfrac>
+<mn>1</mn>
+<msqrt>
+<mi>L</mi>
+</msqrt>
+</mfrac>
+<mo>,</mo>
+<mstyle scriptlevel="0">
+<mspace width="2em"></mspace>
+</mstyle>
+<msub>
+<mi>ψ</mi>
+<mn>2</mn>
+</msub>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<mo>=</mo>
+<mfrac>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>k</mi>
+<mi>x</mi>
+</mrow>
+</msup>
+<msqrt>
+<mi>L</mi>
+</msqrt>
+</mfrac>
+<mo>.</mo>
+</math></div>
+<p>Both have the same constant density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mn>1</mn>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi>L</mi>
+</math>, but applying <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<msub>
+<mi>∂</mi>
+<mi>x</mi>
+</msub>
+</math> yields eigenvalues 0 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi>k</mi>
+</math>. Here the two are indeed momentum eigenstates. Now take a wave packet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>ψ</mi>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<mo>=</mo>
+<mi>f</mi>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>k</mi>
+<mi>x</mi>
+</mrow>
+</msup>
+</math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>f</mi>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+</math> is a real nonconstant envelope:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mover>
+<mi>p</mi>
+<mo stretchy="false">^</mo>
+</mover>
+</mrow>
+<mi>ψ</mi>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>k</mi>
+<mi>x</mi>
+</mrow>
+</msup>
+<mo stretchy="false">[</mo>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi>k</mi>
+<mi>f</mi>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<msup>
+<mi>f</mi>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+<mo stretchy="false">(</mo>
+<mi>x</mi>
+<mo stretchy="false">)</mo>
+<mo stretchy="false">]</mo>
+<mo>.</mo>
+</math></div>
+<p>In general this is not a constant multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>ψ</mi>
+</math>. The state may have a nonzero mean momentum and current but does not have a single definite momentum. A different spatial phase can change the current or momentum distribution; it does not guarantee that either state is a momentum eigenstate.</p>
+<h3>With a vector potential: use kinetic momentum</h3>
+<details class="advanced"><summary>Optional derivation: continuity equation with a vector potential</summary><p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">D</mi>
+</mrow>
+<mo>=</mo>
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi mathvariant="normal">∇</mi>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+</math>. Multiply the minimally coupled Schrödinger equation by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msup>
+<mi>ψ</mi>
+<mo>∗</mo>
+</msup>
+</math> and subtract its complex conjugate. The real scalar-potential terms cancel:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mi>ρ</mi>
+<mo>=</mo>
+<mfrac>
+<mn>1</mn>
+<mrow>
+<mn>2</mn>
+<mi>m</mi>
+</mrow>
+</mfrac>
+<mrow data-mjx-texclass="INNER">
+<mo data-mjx-texclass="OPEN">[</mo>
+<msup>
+<mi>ψ</mi>
+<mo>∗</mo>
+</msup>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">D</mi>
+</mrow>
+<mn>2</mn>
+</msup>
+<mi>ψ</mi>
+<mo>−</mo>
+<mi>ψ</mi>
+<mo stretchy="false">(</mo>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">D</mi>
+</mrow>
+<mn>2</mn>
+</msup>
+<mi>ψ</mi>
+<msup>
+<mo stretchy="false">)</mo>
+<mo>∗</mo>
+</msup>
+<mo data-mjx-texclass="CLOSE">]</mo>
+</mrow>
+<mo>.</mo>
+</math></div><p>To see the divergence, expand the square acting on a wavefunction:</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mtable columnalign="right left" columnspacing="0em" displaystyle="true" rowspacing="3pt">
+<mtr>
+<mtd>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">D</mi>
+</mrow>
+<mn>2</mn>
+</msup>
+<mi>ψ</mi>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD"></mrow>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>−</mo>
+<msup>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mn>2</mn>
+</msup>
+<msup>
+<mi mathvariant="normal">∇</mi>
+<mn>2</mn>
+</msup>
+<mi>ψ</mi>
+<mo>+</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi>q</mi>
+<mo stretchy="false">(</mo>
+<mi mathvariant="normal">∇</mi>
+<mo>⋅</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo stretchy="false">)</mo>
+<mi>ψ</mi>
+</mtd>
+</mtr>
+<mtr>
+<mtd></mtd>
+<mtd>
+<mi></mi>
+<mo>+</mo>
+<mn>2</mn>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>⋅</mo>
+<mi mathvariant="normal">∇</mi>
+<mi>ψ</mi>
+<mo>+</mo>
+<msup>
+<mi>q</mi>
+<mn>2</mn>
+</msup>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mn>2</mn>
+</msup>
+<mi>ψ</mi>
+<mo>.</mo>
+</mtd>
+</mtr>
+</mtable>
+</math></div><p>On subtraction, the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msup>
+<mi>q</mi>
+<mn>2</mn>
+</msup>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mn>2</mn>
+</msup>
+</math> terms cancel, the Laplacians combine using the product rule, and the remaining terms combine into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi mathvariant="normal">∇</mi>
+<mo>⋅</mo>
+<mo stretchy="false">(</mo>
+<mi>ρ</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo stretchy="false">)</mo>
+</math>. Dividing by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+</math> gives</p><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mtable columnalign="right left" columnspacing="0em" displaystyle="true" rowspacing="3pt">
+<mtr>
+<mtd>
+<msub>
+<mi>∂</mi>
+<mi>t</mi>
+</msub>
+<mi>ρ</mi>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<mo>−</mo>
+<mi mathvariant="normal">∇</mi>
+<mo>⋅</mo>
+<mrow data-mjx-texclass="INNER">
+<mo data-mjx-texclass="OPEN">[</mo>
+<mfrac>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi>m</mi>
+</mfrac>
+<mi>Im</mi>
+<mo stretchy="false">(</mo>
+<msup>
+<mi>ψ</mi>
+<mo>∗</mo>
+</msup>
+<mi mathvariant="normal">∇</mi>
+<mi>ψ</mi>
+<mo stretchy="false">)</mo>
+<mo>−</mo>
+<mfrac>
+<mi>q</mi>
+<mi>m</mi>
+</mfrac>
+<mi>ρ</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo data-mjx-texclass="CLOSE">]</mo>
+</mrow>
+<mo>,</mo>
+</mtd>
+</mtr>
+<mtr>
+<mtd>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">j</mi>
+</mrow>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<mfrac>
+<mn>1</mn>
+<mi>m</mi>
+</mfrac>
+<mi>Re</mi>
+<mo stretchy="false">(</mo>
+<msup>
+<mi>ψ</mi>
+<mo>∗</mo>
+</msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">D</mi>
+</mrow>
+<mi>ψ</mi>
+<mo stretchy="false">)</mo>
+<mo>.</mo>
+</mtd>
+</mtr>
+</mtable>
+</math></div></details><p>In the presence of a vector potential, use the kinetic momentum, not just the canonical momentum. The probability current is</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<menclose notation="box">
+<mrow data-mjx-texclass="ORD">
+<mstyle displaystyle="true" scriptlevel="0">
+<mrow data-mjx-texclass="ORD">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">j</mi>
+</mrow>
+<mo>=</mo>
+<mfrac>
+<mi>ρ</mi>
+<mi>m</mi>
+</mfrac>
+<mo stretchy="false">(</mo>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi mathvariant="normal">∇</mi>
+<mi>φ</mi>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo stretchy="false">)</mo>
+<mo>=</mo>
+<mfrac>
+<mi>ρ</mi>
+<mi>m</mi>
+</mfrac>
+<mo stretchy="false">(</mo>
+<mi mathvariant="normal">∇</mi>
+<mi>S</mi>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo stretchy="false">)</mo>
+<mo>.</mo>
+</mrow>
+</mstyle>
+</mrow>
+</menclose>
+</math></div>
+<p>Under a gauge transformation, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msup>
+<mi>S</mi>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+<mo>=</mo>
+<mi>S</mi>
+<mo>+</mo>
+<mi>q</mi>
+<mi>χ</mi>
+</math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>+</mo>
+<mi mathvariant="normal">∇</mi>
+<mi>χ</mi>
+</math>. The combination is invariant:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi mathvariant="normal">∇</mi>
+<msup>
+<mi>S</mi>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+<mo>−</mo>
+<mi>q</mi>
+<msup>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo data-mjx-alternate="1">′</mo>
+</msup>
+<mo>=</mo>
+<mi mathvariant="normal">∇</mi>
+<mi>S</mi>
+<mo>+</mo>
+<mi>q</mi>
+<mi mathvariant="normal">∇</mi>
+<mi>χ</mi>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>−</mo>
+<mi>q</mi>
+<mi mathvariant="normal">∇</mi>
+<mi>χ</mi>
+<mo>=</mo>
+<mi mathvariant="normal">∇</mi>
+<mi>S</mi>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo>.</mo>
+</math></div>
+<p>Therefore the physical current is unchanged, although the phase gradient and canonical momentum may change. With a vector potential, the current is not generally perpendicular to constant-phase surfaces.</p>
+<div class="demo"><h3>Gauge-change laboratory</h3><p class="small">In one dimension at a point where ρ is fixed, use dimensionless units. Set the initial canonical phase gradient ∇S to 1 and qA to 0.4. A gauge change adds the same amount g to both. Observe what happens to the kinetic momentum and current.</p><div class="controls"><div class="control"><label for="gauge-slide">Gauge shift g: <output id="gauge-val">0.0</output></label><input id="gauge-slide" max="2" min="-2" step="0.1" type="range" value="0"/></div></div><svg aria-label="Canonical phase gradient and vector potential change but their difference is fixed" role="img" viewbox="0 0 540 173"><path d="M258 18V151" stroke="#cad8db"></path><g font-size="12"><text x="6" y="35">Phase gradient</text><text x="6" y="83">qA</text><text x="6" y="131">Kinetic momentum</text></g><g stroke-linecap="round" stroke-width="13"><line id="gbar1" stroke="#4e73a9" x1="258" x2="323" y1="31" y2="31"></line><line id="gbar2" stroke="#b85f28" x1="258" x2="284" y1="79" y2="79"></line><line id="gbar3" stroke="#087c79" x1="258" x2="297" y1="127" y2="127"></line></g><g font-size="13" font-weight="700"><text id="gnum1" text-anchor="end" x="524" y="35">1.0</text><text id="gnum2" text-anchor="end" x="524" y="83">0.4</text><text id="gnum3" text-anchor="end" x="524" y="131">0.6</text></g></svg><div aria-live="polite" class="readout" id="gauge-read"></div></div>
+<div class="quiz" data-answer="0" data-explain="Same probability density does not imply the same current or momentum distribution. Different phases may give different currents, but a general wave packet need not be a momentum eigenstate."><span class="tag">Concept check 12</span><p>Two wavefunctions have the same density but different spatial phases. Which statement is safest?</p><div class="options"><button>They can have different currents or momentum distributions.</button><button>They must be eigenstates of momentum with different eigenvalues.</button><button>They must be the same physical state.</button></div><div aria-live="polite" class="feedback"></div></div>
+<div class="quiz" data-answer="2" data-explain="The gauge-dependent changes in ℏ∇θ and qA cancel in their difference. The current uses kinetic momentum, not the phase gradient by itself."><span class="tag">Concept check 13</span><p>In an electromagnetic field, which combination determines the current at fixed nonzero density?</p><div class="options"><button>Only ℏ∇φ.</button><button>Only qA.</button><button>ℏ∇φ − qA.</button></div><div aria-live="polite" class="feedback"></div></div>
+</section>
+<section id="angular"><span class="tag">07 · Extension from Theory of Angular Momentum</span><h2>Extension · Orbital angular momentum and a ring</h2><p>In <em>Theory of Angular Momentum 5</em>, the orbital angular momentum is written <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">L</mi>
+</mrow>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">r</mi>
+</mrow>
+<mo>×</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">p</mi>
+</mrow>
+</math>, using the canonical momentum with its canonical commutation relations. In electromagnetic fields, distinguish the canonical angular momentum from the mechanical angular momentum:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">L</mi>
+</mrow>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="normal">c</mi>
+<mi mathvariant="normal">a</mi>
+<mi mathvariant="normal">n</mi>
+</mrow>
+</msub>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">r</mi>
+</mrow>
+<mo>×</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">p</mi>
+</mrow>
+<mo>,</mo>
+<mstyle scriptlevel="0">
+<mspace width="2em"></mspace>
+</mstyle>
+<msub>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">L</mi>
+</mrow>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="normal">m</mi>
+<mi mathvariant="normal">e</mi>
+<mi mathvariant="normal">c</mi>
+<mi mathvariant="normal">h</mi>
+</mrow>
+</msub>
+<mo>=</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">r</mi>
+</mrow>
+<mo>×</mo>
+<mo stretchy="false">(</mo>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">p</mi>
+</mrow>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo stretchy="false">)</mo>
+<mo>.</mo>
+</math></div>
+<p>The latter corresponds to the angular momentum associated with the velocity. The canonical generator has the usual angular momentum algebra; the mechanical one does not generally obey that same algebra in a magnetic field. This distinction is the rotational version of what we learned about momentum.</p>
+<h3>An illustrative extension: a charged particle on a ring</h3><p>Constrain a particle to an ideal ring of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>R</mi>
+</math>, surrounding a static flux. The field at the ring is zero. In a gauge where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>A</mi>
+<mi>ϑ</mi>
+</msub>
+<mo>=</mo>
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mi>B</mi>
+</msub>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mo stretchy="false">(</mo>
+<mn>2</mn>
+<mi>π</mi>
+<mi>R</mi>
+<mo stretchy="false">)</mo>
+</math>, the canonical angular momentum operator is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>L</mi>
+<mi>z</mi>
+</msub>
+<mo>=</mo>
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<msub>
+<mi>∂</mi>
+<mi>ϑ</mi>
+</msub>
+</math>. The kinetic angular momentum is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msubsup>
+<mi>L</mi>
+<mi>z</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="normal">m</mi>
+<mi mathvariant="normal">e</mi>
+<mi mathvariant="normal">c</mi>
+<mi mathvariant="normal">h</mi>
+</mrow>
+</msubsup>
+<mo>=</mo>
+<msub>
+<mi>L</mi>
+<mi>z</mi>
+</msub>
+<mo>−</mo>
+<mi>q</mi>
+<mi>R</mi>
+<msub>
+<mi>A</mi>
+<mi>ϑ</mi>
+</msub>
+</math>. Thus the ring Hamiltonian is</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>H</mi>
+<mo>=</mo>
+<mfrac>
+<mn>1</mn>
+<mrow>
+<mn>2</mn>
+<mi>m</mi>
+<msup>
+<mi>R</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</mfrac>
+<msup>
+<mrow data-mjx-texclass="INNER">
+<mo data-mjx-texclass="OPEN">(</mo>
+<mo>−</mo>
+<mi>i</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mfrac>
+<mi>∂</mi>
+<mrow>
+<mi>∂</mi>
+<mi>ϑ</mi>
+</mrow>
+</mfrac>
+<mo>−</mo>
+<mfrac>
+<mrow>
+<mi>q</mi>
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mi>B</mi>
+</msub>
+</mrow>
+<mrow>
+<mn>2</mn>
+<mi>π</mi>
+</mrow>
+</mfrac>
+<mo data-mjx-texclass="CLOSE">)</mo>
+</mrow>
+<mn>2</mn>
+</msup>
+<mo>.</mo>
+</math></div>
+<p>The periodic boundary condition <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>ψ</mi>
+<mo stretchy="false">(</mo>
+<mi>ϑ</mi>
+<mo>+</mo>
+<mn>2</mn>
+<mi>π</mi>
+<mo stretchy="false">)</mo>
+<mo>=</mo>
+<mi>ψ</mi>
+<mo stretchy="false">(</mo>
+<mi>ϑ</mi>
+<mo stretchy="false">)</mo>
+</math> gives eigenfunctions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msub>
+<mi>ψ</mi>
+<mi>ℓ</mi>
+</msub>
+<mo>=</mo>
+<msup>
+<mi>e</mi>
+<mrow data-mjx-texclass="ORD">
+<mi>i</mi>
+<mi>ℓ</mi>
+<mi>ϑ</mi>
+</mrow>
+</msup>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<msqrt>
+<mn>2</mn>
+<mi>π</mi>
+</msqrt>
+</math>, with integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>ℓ</mi>
+</math> (normalized with respect to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>d</mi>
+<mi>ϑ</mi>
+</math>). Apply the Hamiltonian directly:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mtable columnalign="right left" columnspacing="0em" displaystyle="true" rowspacing="3pt">
+<mtr>
+<mtd>
+<msub>
+<mi>L</mi>
+<mi>z</mi>
+</msub>
+<msub>
+<mi>ψ</mi>
+<mi>ℓ</mi>
+</msub>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mi>ℓ</mi>
+<msub>
+<mi>ψ</mi>
+<mi>ℓ</mi>
+</msub>
+<mo>,</mo>
+</mtd>
+</mtr>
+<mtr>
+<mtd>
+<msub>
+<mi>E</mi>
+<mi>ℓ</mi>
+</msub>
+<mo stretchy="false">(</mo>
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mi>B</mi>
+</msub>
+<mo stretchy="false">)</mo>
+</mtd>
+<mtd>
+<mi></mi>
+<mo>=</mo>
+<mfrac>
+<msup>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mn>2</mn>
+</msup>
+<mrow>
+<mn>2</mn>
+<mi>m</mi>
+<msup>
+<mi>R</mi>
+<mn>2</mn>
+</msup>
+</mrow>
+</mfrac>
+<msup>
+<mrow data-mjx-texclass="INNER">
+<mo data-mjx-texclass="OPEN">(</mo>
+<mi>ℓ</mi>
+<mo>−</mo>
+<mfrac>
+<mrow>
+<mi>q</mi>
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mi>B</mi>
+</msub>
+</mrow>
+<mi>h</mi>
+</mfrac>
+<mo data-mjx-texclass="CLOSE">)</mo>
+</mrow>
+<mn>2</mn>
+</msup>
+<mo>.</mo>
+</mtd>
+</mtr>
+</mtable>
+</math></div>
+<p>Even though the particle never enters a region of magnetic field, the energy spectrum depends on the enclosed flux. Increasing the flux by one signed period relabels the integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>ℓ</mi>
+</math>; the set of energy levels repeats.</p>
+<div class="demo"><h3>Flux and the ring energy levels</h3><p class="small">Here use the signed dimensionless flux <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>f</mi>
+<mo>=</mo>
+<mi>q</mi>
+<msub>
+<mi mathvariant="normal">Φ</mi>
+<mi>B</mi>
+</msub>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi>h</mi>
+</math>. Energies are in units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<msup>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mn>2</mn>
+</msup>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mo stretchy="false">(</mo>
+<mn>2</mn>
+<mi>m</mi>
+<msup>
+<mi>R</mi>
+<mn>2</mn>
+</msup>
+<mo stretchy="false">)</mo>
+</math>. The marked points show the energies at the chosen flux.</p><div class="controls"><div class="control"><label for="ring">Signed flux f: <output id="ring-val">0.25</output></label><input id="ring" max="1" min="-1" step="0.025" type="range" value="0.25"/></div></div><svg aria-label="Five parabolic ring energy branches versus flux" role="img" viewbox="0 0 440 250"><path d="M43 18V211H417" fill="none" stroke="#9cb0b6"></path><g fill="none" id="ring-lines" stroke-width="2"></g><line id="ring-marker" stroke="#243a48" stroke-dasharray="4 4" x1="0" x2="0" y1="18" y2="211"></line><g id="ring-dots"></g><g font-size="11"><text x="19" y="20">E</text><text text-anchor="middle" x="43" y="228">−1</text><text text-anchor="middle" x="230" y="228">0</text><text text-anchor="middle" x="417" y="228">1</text><text text-anchor="end" x="420" y="243">f</text><text text-anchor="end" x="37" y="214">0</text><text text-anchor="end" x="37" y="23">9</text></g></svg><div aria-live="polite" class="readout" id="ring-read"></div></div>
+<div class="quiz" data-answer="1" data-explain="The canonical angular momentum has eigenvalues ℏℓ. The kinetic angular momentum includes the vector potential, so the energy depends on ℓ − qΦ/h."><span class="tag">Concept check 14</span><p>For a fixed integer ℓ on a ring, can the energy depend on enclosed flux even when B = 0 on the ring?</p><div class="options"><button>No; field-free means flux cannot matter.</button><button>Yes; the Hamiltonian contains the kinetic angular momentum.</button><button>Only if the particle has spin.</button></div><div aria-live="polite" class="feedback"></div></div>
+<p class="small"><strong>Related concept:</strong> Some students also mentioned Berry phase. Both effects highlight observable relative phases and the importance of closed loops. The AB phase here is due to electromagnetic potentials in real space or space-time. A Berry phase usually arises from adiabatic transport of a quantum eigenstate around a loop in parameter space. They are related ideas about geometric phases, not interchangeable formulas.</p>
+</section>
+<section id="practice"><span class="tag">08 · Put the ideas together</span><h2>Practice and summary</h2><p>Try these questions before opening the explanations. Focus on what changes physically and what changes only the mathematical description.</p>
+<div class="exercise"><h3 style="margin-top:0">Exercise A · Electric phase</h3><p>For two paths, the integrated energy difference (V₂ − V₁) in the first pulse is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mn>3</mn>
+<mi>π</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mn>2</mn>
+</math>. The second pulse contributes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi>π</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mn>2</mn>
+</math>. All other relative phases are unchanged. Find the total added relative phase in units of π. Does the interference pattern shift compared with zero added phase?</p><div class="answer-input"><label for="ans-a">Δφ / π =</label><input id="ans-a" placeholder="number" step="any" type="number"/><button data-num="a" type="button">Check phase</button></div><div aria-live="polite" class="feedback" id="num-a"></div><details><summary>Show reasoning</summary><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<mi mathvariant="normal">Δ</mi>
+<msub>
+<mi>φ</mi>
+<mi>E</mi>
+</msub>
+<mo>=</mo>
+<mfrac>
+<mn>1</mn>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mfrac>
+<mrow data-mjx-texclass="INNER">
+<mo data-mjx-texclass="OPEN">(</mo>
+<mfrac>
+<mrow>
+<mn>3</mn>
+<mi>π</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo>+</mo>
+<mfrac>
+<mrow>
+<mi>π</mi>
+<mi data-mjx-alternate="1">ℏ</mi>
+</mrow>
+<mn>2</mn>
+</mfrac>
+<mo data-mjx-texclass="CLOSE">)</mo>
+</mrow>
+<mo>=</mo>
+<mn>2</mn>
+<mi>π</mi>
+<mo>.</mo>
+</math></div><p>The phase is a full period, so the interference pattern returns to its original position even though the integrated potential-energy difference was nonzero.</p></details></div>
+<div class="exercise"><h3 style="margin-top:0">Exercise B · Magnetic phase</h3><p>An electron interferometer encloses positive (out-of-page) flux <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Φ</mi><mi>B</mi></msub><mo>=</mo><mfrac><mi>h</mi><mrow><mn>4</mn><mi>e</mi></mrow></mfrac></math>. Using the slide 7 convention, find the signed added phase in units of π.</p><div class="answer-input"><label for="ans-b">Δφ / π =</label><input id="ans-b" placeholder="number" step="any" type="number"/><button data-num="b" type="button">Check phase</button></div><div aria-live="polite" class="feedback" id="num-b"></div><details><summary>Show reasoning</summary><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Δ</mi><msub><mi>φ</mi><mi>B</mi></msub><mo>=</mo><mfrac><mrow><mi>e</mi><msub><mi>Φ</mi><mi>B</mi></msub></mrow><mi>ℏ</mi></mfrac><mo>=</mo><mfrac><mi>e</mi><mi>ℏ</mi></mfrac><mfrac><mi>h</mi><mrow><mn>4</mn><mi>e</mi></mrow></mfrac><mo>=</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></math></div><p>The phase is +π/2, a quarter of a fringe period in magnitude. With the chosen plot convention, the pattern moves toward smaller detector positions. Reversing the flux reverses the shift.</p></details></div>
+<div class="quiz" data-answer="1" data-explain="Different phases between coherent paths affect the interference term. If path coherence is destroyed, the phase-sensitive cross term vanishes, so an ordinary AB interference shift is no longer visible."><span class="tag">Concept check 15</span><p>What if the two paths are completely incoherent before recombination?</p><div class="options"><button>The usual phase-sensitive fringe shift is still visible.</button><button>The interference cross term disappears.</button><button>The enclosed flux must disappear.</button></div><div aria-live="polite" class="feedback"></div></div>
+<div class="quiz" data-answer="2" data-explain="Changing the physical magnetic flux changes the field in the solenoid and the gauge-invariant loop phase. A consistent gauge transformation changes only the description."><span class="tag">Concept check 16</span><p>Which action can change the AB interference pattern?</p><div class="options"><button>Add a common phase to both paths.</button><button>Perform a consistent gauge transformation.</button><button>Change the physical enclosed flux by half a flux period.</button></div><div aria-live="polite" class="feedback"></div></div>
+<div class="progress"><progress id="quiz-progress" max="16" value="0"></progress><span id="quiz-count">0 / 16 concept checks solved</span><button id="reset-quizzes" type="button">Reset checks</button></div>
+<h3>Summary</h3><div class="table-wrap"><table class="summary-table"><thead><tr><th>Compare</th><th>Electric AB</th><th>Magnetic AB</th></tr></thead><tbody><tr><td>Setup</td><td>Two conducting cages with timed voltage pulses</td><td>Two paths around a confined, static flux</td></tr><tr><td>Field along paths</td><td>E = 0 (ideal shielding and timing)</td><td>B = 0 (static confined flux)</td></tr><tr><td>Relevant potential</td><td>Scalar potential energy <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>V</mi><mo>=</mo><mi>q</mi><mi>u</mi></math></td><td>Vector potential <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">A</mi></math></td></tr><tr><td>Additional phase</td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mi>ℏ</mi></mfrac><mo>∫</mo><mo>(</mo><msub><mi>V</mi><mn>2</mn></msub><mo>−</mo><msub><mi>V</mi><mn>1</mn></msub><mo>)</mo><mi>d</mi><mi>t</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Δ</mi><mi>ϕ</mi><mo>=</mo><mfrac><mrow><mi>e</mi><msub><mi>Φ</mi><mi>B</mi></msub></mrow><mi>ℏ</mi></mfrac></math></td></tr><tr><td>No fringe shift</td><td>Integrated energy difference = kh</td><td>Flux <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>Φ</mi><mi>B</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><mi>h</mi></mrow><mi>e</mi></mfrac></math> (electron)</td></tr><tr><td>Observable</td><td colspan="2">A relative-phase-dependent interference pattern, periodic in 2π (other contributions fixed).</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Concept</th><th>What to remember</th></tr></thead><tbody><tr><td>Global phase</td><td>Does not change measurement probabilities.</td></tr><tr><td>Relative phase</td><td>Can change interference if the paths remain coherent.</td></tr><tr><td>Gauge transformation</td><td>Changes potentials and the state together; physical predictions are unchanged.</td></tr><tr><td>Probability current</td><td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">j</mi>
+</mrow>
+<mo>=</mo>
+<mi>ρ</mi>
+<mo stretchy="false">(</mo>
+<mi mathvariant="normal">∇</mi>
+<mi>S</mi>
+<mo>−</mo>
+<mi>q</mi>
+<mrow data-mjx-texclass="ORD">
+<mi mathvariant="bold">A</mi>
+</mrow>
+<mo stretchy="false">)</mo>
+<mrow data-mjx-texclass="ORD">
+<mo>/</mo>
+</mrow>
+<mi>m</mi>
+</math>, not just a phase gradient in general.</td></tr></tbody></table></div><div class="callout"><strong>The main lesson:</strong> A region with zero local electromagnetic fields can still participate in a quantum interference experiment with a nontrivial gauge-invariant phase difference. The AB effect is about this relative phase, not a hidden local force or an independently observable vector potential.</div>
+<h3>Lecture connections</h3><p class="source">Core notation and experimental setups: Quantum Dynamics 8, slides 6–7 (provided lecture slides). The continuity-equation, gauge, and angular-momentum sections extend the same ideas. The ring model and detailed derivations are supplementary explanations. Original AB paper: Y. Aharonov and D. Bohm, <i>Physical Review</i> 115, 485 (1959).</p>
+<p class="source">For more practice with quantum-mechanical mathematics, see the <a href="https://lidyalaw00.github.io/quantum-mechanics-lessons/lessons/QM-maths-exercises/">Quantum Mechanics Practice Studio</a>.</p>
+</section></main><footer class="course-license-footer"><span>Educational content</span><div class="course-license-links"><a class="course-license-badge" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a href="/quantum-mechanics-lessons/license.html">Scope and third-party exceptions ↗</a></div><a href="#">Back to top ↑</a></footer>
+<script>
+'use strict';const $=id=>document.getElementById(id);const val=id=>Number($(id).value);const fmt=(x,n=2)=>Math.abs(x)<Math.pow(10,-n)/2?(0).toFixed(n):x.toFixed(n);const pi=Math.PI;
+function set(id,attr,v){$(id).setAttribute(attr,String(v));}
+function curve(phase){let points=[];for(let j=0;j<=180;j++){let u=j/180,x=36+297*u,y=160-132*(1+Math.cos(6*pi*u+phase))/2;points.push((j?'L':'M')+x.toFixed(2)+' '+y.toFixed(2));}return points.join(' ');}
+function periodic(x){return Math.abs(x-2*Math.round(x/2))<1e-8;}
+function drawFlux(){let f=val('flux'),d=2*pi*f;$('flux-val').textContent=fmt(f);$('flux-symbol').textContent=f>0?'⊙':f<0?'⊗':'0';$('flux-label').textContent=f>0?'Positive flux':f<0?'Negative flux':'Zero flux';set('flux-circle','fill',Math.abs(f)<1e-9?'#f4f8f9':'#fae9db');set('magnetic-ref','d',curve(0));set('magnetic-shift','d',curve(d));drawFringes('mag-fringes',d);$('flux-read').innerHTML='Added phase: <strong>'+fmt(d/pi)+'π</strong> · '+(periodic(d/pi)?'Pattern unchanged (modulo 2π).':'Signed fringe displacement: '+fmt(-d/(2*pi))+' periods (for the plotted convention).');}
+function drawGauge(){let g=val('gauge-slide'),a=1+g,b=.4+g,c=a-b;$('gauge-val').textContent=fmt(g,1);for(const [i,v] of [[1,a],[2,b],[3,c]]){set('gbar'+i,'x2',258+65*v);$('gnum'+i).textContent=fmt(v,1);}$('gauge-read').innerHTML='Kinetic momentum = '+fmt(a,1)+' − ('+fmt(b,1)+') = <strong>'+fmt(c,1)+'</strong>. The physical current is unchanged.';}
+const NS='http://www.w3.org/2000/svg';const colors=['#92a9b8','#4e73a9','#087c79','#b85f28','#9f82b8'];function ringX(f){return 43+187*(f+1);}function ringY(e){return 211-193*e/9;}function ringInit(){for(let l=-2;l<=2;l++){let d=[];for(let j=0;j<=100;j++){let f=-1+j/50;d.push((j?'L':'M')+ringX(f).toFixed(2)+' '+ringY((l-f)**2).toFixed(2));}let p=document.createElementNS(NS,'path');p.setAttribute('d',d.join(' '));p.setAttribute('stroke',colors[l+2]);$('ring-lines').append(p);let c=document.createElementNS(NS,'circle');c.setAttribute('id','ringdot'+(l+2));c.setAttribute('r','4.5');c.setAttribute('fill',colors[l+2]);$('ring-dots').append(c);}}
+function drawRing(){let f=val('ring');$('ring-val').textContent=fmt(f);set('ring-marker','x1',ringX(f));set('ring-marker','x2',ringX(f));let s=[];for(let l=-2;l<=2;l++){let e=(l-f)**2;set('ringdot'+(l+2),'cx',ringX(f));set('ringdot'+(l+2),'cy',ringY(e));s.push('ℓ = '+l+': '+fmt(e));}$('ring-read').textContent=s.join(' · ');}
+$('flux').addEventListener('input',drawFlux);$('gauge-slide').addEventListener('input',drawGauge);$('ring').addEventListener('input',drawRing);for(const b of document.querySelectorAll('[data-flux]'))b.addEventListener('click',()=>{$('flux').value=b.dataset.flux;drawFlux();});
+const quizzes=Array.from(document.querySelectorAll('.quiz'));const solved=new Set();function progress(){$('quiz-progress').value=solved.size;$('quiz-count').textContent=solved.size+' / '+quizzes.length+' concept checks solved';}quizzes.forEach((q,i)=>{let buttons=Array.from(q.querySelectorAll('.options button')),feedback=q.querySelector('.feedback');buttons.forEach((b,j)=>b.addEventListener('click',()=>{buttons.forEach(x=>{x.classList.remove('chosen-right','chosen-wrong');x.setAttribute('aria-pressed','false');});let correct=j===Number(q.dataset.answer);b.classList.add(correct?'chosen-right':'chosen-wrong');b.setAttribute('aria-pressed','true');feedback.className='feedback '+(correct?'good':'bad');feedback.textContent=(correct?'Correct. ':'Not quite. ')+q.dataset.explain;if(correct)solved.add(i);else solved.delete(i);progress();}));});$('reset-quizzes').addEventListener('click',()=>{solved.clear();for(const q of quizzes){q.querySelector('.feedback').textContent='';q.querySelectorAll('button').forEach(x=>{x.classList.remove('chosen-right','chosen-wrong');x.setAttribute('aria-pressed','false');});}progress();});for(const b of document.querySelectorAll('[data-num]'))b.addEventListener('click',()=>{let id=b.dataset.num,inp=$('ans-'+id),f=$('num-'+id),v=Number(inp.value),target=id==='a'?2:.5;let ok=inp.value.trim()!==''&&Number.isFinite(v)&&Math.abs(v-target)<1e-8;f.className='feedback '+(ok?'good':'bad');f.textContent=ok?(id==='a'?'Correct. The added phase is a full 2π, so the pattern repeats.':'Correct. In the lecture convention the phase is positive.'):(id==='a'?'Try adding the two signed pulse areas and dividing by ℏ.':'Use Δφ = eΦB/ℏ and h = 2πℏ. Keep the sign.');});
+function drawFringes(id,phase){
+ const svg=$(id), x0=42, w=556, h=35, bins=230, k=6*pi;
+ let s='<title>Interference fringe intensity before and after an electromagnetic phase difference</title>';
+ for(const [i,delta] of [[0,0],[1,phase]]){
+  const y=i===0?32:112, label=i===0?'Reference (no extra phase)':'With AB phase';
+  s+=`<text x="${x0}" y="${y-10}" font-weight="600">${label}</text>`;
+  for(let j=0;j<bins;j++){
+   const t=(j+.5)/bins, intensity=(1+Math.cos(k*t+delta))/2;
+   const gray=Math.round(32+218*intensity);
+   s+=`<rect x="${(x0+j*w/bins).toFixed(3)}" y="${y}" width="${(w/bins+.06).toFixed(3)}" height="${h}" fill="rgb(${gray},${gray},${gray})"/>`;
+  }
+  s+=`<rect x="${x0}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#9babb8" stroke-width=".7"/>`;
+ }
+ s+=`<line x1="${x0}" x2="${x0+w}" y1="163" y2="163" class="axis"/><text x="${x0+w/2}" y="185" text-anchor="middle">Position on screen</text><text x="${x0+w}" y="201" text-anchor="end" style="font-size:10px;fill:#506579">Bright = high detection probability</text>`;
+ svg.innerHTML=s;
+}
+
+let exactRect=false;
+const hbarMeVPs=0.6582119569;
+function drawRect(){
+ const a=val('energy1'), b=val('energy2'), t=val('duration'), diff=b-a, d=diff*t/hbarMeVPs;
+ $('energy1-val').textContent=fmt(a)+' meV'; $('energy2-val').textContent=fmt(b)+' meV';
+ $('duration-value').textContent=(exactRect?t.toFixed(6):fmt(t))+' ps';
+ const x0=55, x1=600, y0=104, yTop=20, yBottom=180, start=135, end=start+82*t;
+ const y=v=>y0-24*v;
+ let g='<title>One pulse: simultaneous potential energies in two conducting cages</title>';
+ for(let j=-3;j<=3;j++){g+=`<line x1="${x0}" x2="${x1}" y1="${y(j)}" y2="${y(j)}" stroke="#e1e9eb"/><text x="${x0-8}" y="${y(j)+4}" text-anchor="end" font-size="11">${j}</text>`;}
+ g+=`<rect x="${start}" y="${y(Math.max(a,b))}" width="${end-start}" height="${24*Math.abs(diff)}" fill="#087c79" opacity=".16"/><path d="M${x0} ${yTop}V${yBottom}H${x1}" fill="none" stroke="#94a8b0"/><path d="M${x0} ${y0}H${start}V${y(a)}H${end}V${y0}H${x1}" stroke="#087c79" stroke-width="3" fill="none"/><path d="M${x0} ${y0}H${start}V${y(b)}H${end}V${y0}H${x1}" stroke="#4e73a9" stroke-width="2.5" stroke-dasharray="7 4" fill="none"/><text x="${x0}" y="13" font-size="12">Energy (meV)</text><text x="${start}" y="195" text-anchor="middle" font-size="11">0 (on)</text><text x="${Math.max(start+60,end)}" y="195" text-anchor="middle" font-size="11">τ = ${fmt(t,2)} (off)</text><text x="${x1}" y="200" text-anchor="end" font-size="11">Time (ps)</text>`;
+ $('energy-pulses').innerHTML=g;drawFringes('elec-fringes',d);
+ $('rect-read').innerHTML='V₂ − V₁ = '+fmt(diff)+' meV · area = '+fmt(diff*t,3)+' meV·ps<br>Added phase φ₁ − φ₂ = <strong>'+fmt(d,3)+' rad ('+fmt(d/pi,3)+'π)</strong> · '+(periodic(d/pi)?'Pattern unchanged (modulo 2π).':'Fringes shifted.');
+}
+for(const id of ['energy1','energy2','duration'])$(id).addEventListener('input',()=>{if(exactRect && id==='duration'){$('duration').step='0.05';$('duration').value=Math.round(val('duration')/0.05)*0.05;}exactRect=false;drawRect();});
+function setRect(a,b,t,exact=false){exactRect=exact;$('duration').step=exact?'any':'0.05';$('energy1').value=a;$('energy2').value=b;$('duration').value=t;drawRect();}
+$('rect-equal').addEventListener('click',()=>setRect(2,2,1));$('rect-reset').addEventListener('click',()=>setRect(0,1,1));$('rect-period').addEventListener('click',()=>setRect(0,1,2*pi*hbarMeVPs,true));
+
+ringInit();drawFlux();drawGauge();drawRing();drawRect();progress();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"6ec2ae94e53b455283675075dbb7ed6a"}'></script></body></html>
