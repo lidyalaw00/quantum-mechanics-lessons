@@ -32,7 +32,7 @@ footer .footer-back-top{display:block;width:fit-content;margin:18px auto 0;color
 </style>
 </head>
 <body>
-<header class="site-header"><div class="wrap"><a class="brand" href="./" aria-label="Quantum mechanics lessons home"><span class="brand-mark" aria-hidden="true">ψ</span> Quantum mechanics</a><nav class="site-nav" aria-label="Main navigation"><a href="#practice">Practice</a><a href="#lessons">Lessons</a></nav></div></header>
+<header class="site-header"><div class="wrap"><a class="brand" href="./" aria-label="Quantum mechanics lessons home"><span class="brand-mark" aria-hidden="true">ψ</span> Quantum mechanics</a><nav class="site-nav" aria-label="Main navigation"><a href="#practice">Practice</a><a href="#lessons">Lessons</a><a href="#advanced">Advanced</a></nav></div></header>
 <main>
 <section class="hero" aria-labelledby="page-title"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow">Quantum mechanics, made intuitive</p><h1 id="page-title">Get Comfortable<br> with <em>QM</em></h1><p>Quantum mechanics makes more sense when you can see an idea move, try it yourself, and check what you’ve understood.</p><div class="hero-actions"><a class="primary" href="#lessons">Explore lessons</a><a class="secondary" href="#practice">Try the practice studio</a></div></div>
@@ -43,7 +43,7 @@ footer .footer-back-top{display:block;width:fit-content;margin:18px auto 0;color
 <div class="content wrap">
 <div class="course-search" role="search" hidden>
   <label for="lesson-search">Search lessons by keyword</label>
-  <input type="search" id="lesson-search" placeholder="Try density matrix, spin, or uncertainty" aria-controls="practice lessons" autocomplete="off">
+  <input type="search" id="lesson-search" placeholder="Try density matrix, spin, or uncertainty" aria-controls="practice lessons advanced" autocomplete="off">
   <p id="search-status" role="status" aria-live="polite"></p>
 </div>
 <section class="section" id="practice" aria-labelledby="practice-title"><div class="section-heading"><div><span class="label">Learn by doing</span><h2 id="practice-title">Practice studio</h2></div><p>Work through the math and test each step at your own pace.</p></div><div class="practice-grid">
@@ -66,13 +66,13 @@ footer .footer-back-top{display:block;width:fit-content;margin:18px auto 0;color
 <a class="card" href="lessons/ladder-operators/" data-keywords="harmonic oscillator raising lowering creation annihilation number states"><span class="glyph" aria-hidden="true"><span>a<sup>†</sup></span></span><h3>Ladder Operators</h3><p>Climb the harmonic oscillator’s energy levels one quantum at a time.</p><span class="open">Explore the lesson</span></a>
 <a class="card blue" href="lessons/coherent-state-wave-packet/" data-keywords="Gaussian uncertainty displaced harmonic oscillator classical motion"><span class="glyph" aria-hidden="true">ψ(x)</span><h3>Coherent-State Wave Packets</h3><p>Watch a displaced Gaussian move while its minimum uncertainty survives.</p><span class="open">Explore the lesson</span></a>
 <a class="card purple" href="lessons/coherent-states-phase-space/" data-keywords="Gaussian displacement harmonic oscillator free evolution quadratures annihilation operator Fock number state"><span class="glyph" aria-hidden="true">x,p</span><h3>Coherent States in Phase Space</h3><p>Displace a wave packet, compare oscillator and free motion, and test your understanding.</p><span class="open">Explore the lesson</span></a>
-</div></section></div></main>
+</div></section><section class="section" id="advanced" aria-labelledby="advanced-title"><div class="section-heading"><div><span class="label">Beyond the core lessons</span><h2 id="advanced-title">Advanced material</h2></div><p>Explore deeper connections and mathematical subtleties beyond the core topics.</p></div><div class="grid"><a class="card purple" href="lessons/classical-to-quantum-phase-space.html" data-keywords="classical quantum phase space quantization Weyl Moyal Wigner Poisson Liouville Groenewold van Hove entropy covariance Hamiltonian symplectic"><span class="glyph" aria-hidden="true">q,p</span><h3>From Classical to Quantum Phase Space</h3><p>Explore quantization, Wigner functions, Moyal brackets, and what quantum evolution preserves.</p><span class="open">Explore the lesson</span></a></div></section></div></main>
 <footer style="padding:24px 0"><div class="license-notice"><span>Educational content</span><div class="license-links"><a class="license-badge" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a><a class="license-scope" href="license.html">Scope and third-party exceptions <span aria-hidden="true">↗</span></a></div></div><a class="footer-back-top" href="#">Back to top ↑</a></footer>
 <script>
 (()=>{
   const search = document.getElementById('lesson-search');
   const status = document.getElementById('search-status');
-  const groups = Array.from(document.querySelectorAll('#practice, #lessons'));
+  const groups = Array.from(document.querySelectorAll('#practice, #lessons, #advanced'));
   const normalize = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const entries = Array.from(document.querySelectorAll('a.card'), card => ({
     card,
